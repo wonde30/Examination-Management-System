@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "Upcoming discovery contains metadata without fetching paper or bank endpoints",
+    "All five types saved with real booleans, partial matching and exact whitespace; student DTO excludes keys and grades",
+    "Reload resumes the persisted order, deadline and acknowledged answers",
+    "Real offline/reconnect retains unsent local text and requires acknowledged saves",
+    "Two real tabs receive 409 and reconcile by explicitly choosing server or local answer",
+    "Final submission flushes pending work first, sends an empty body, and renders a receipt without paper or scores",
+    "Another student cannot load this attempt or enter staff monitoring",
+    "Monotonic display reaches zero and the real server auto-submits without accepting unsent late text",
+    "Monitoring-only direct grant discovers records without examination-authoring rights or student identity disclosure",
+    "Read-only instructor cannot void; scoped administrator confirms an audited void and student paper clears on status read",
+    "A retake requires explicit allocation and a revoked session clears the live paper instead of blocking login navigation"
+  ],
+  "browser": "156.0.8078.47",
+  "uncaught_errors": [],
+  "student_bank_or_key_requests": 0
+}

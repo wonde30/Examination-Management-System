@@ -1,0 +1,16 @@
+# Optional: needed when deploying actual queued work. Current in-app notification writes are synchronous.
+[Unit]
+Description=Wollo examination Laravel queue worker
+After=network.target
+[Service]
+Type=simple
+User=wu-exam
+Group=wu-exam
+WorkingDirectory=/srv/wu-examination/current/server
+ExecStart=/usr/bin/php8.4 artisan queue:work database --sleep=3 --tries=3 --timeout=60 --max-time=3600
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=90
+[Install]
+WantedBy=multi-user.target

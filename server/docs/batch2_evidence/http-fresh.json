@@ -1,0 +1,12 @@
+{
+  "mode": "fresh",
+  "checks": {
+    "missing_csrf_rejected": true,
+    "real_cookie_login": true,
+    "cookie_session_reads_identity": true,
+    "authorized_academic_endpoint": true,
+    "logout_revokes_identity": true,
+    "credential_reset_revokes_held_cookie": true
+  },
+  "cookies_and_credentials_omitted": true
+}

@@ -1,0 +1,20 @@
+{
+  "mode": "fresh",
+  "checks": {
+    "real_cookie_login": true,
+    "missing_csrf_rejected": true,
+    "own_schedule_metadata": true,
+    "duplicate_start_resumes": true,
+    "student_keys_never_delivered": true,
+    "typed_save_and_false_roundtrip": true,
+    "exact_whitespace_preserved": true,
+    "retry_idempotency": true,
+    "stale_write_rejected": true,
+    "bank_access_denied": true,
+    "submission_idempotency": true,
+    "closed_receipt_hides_paper": true,
+    "old_start_retry_cannot_allocate_retake": true,
+    "logout_revokes_identity": true
+  },
+  "credentials_and_cookies_omitted": true
+}

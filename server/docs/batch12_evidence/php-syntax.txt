@@ -1,0 +1,1 @@
+Linted 297 PHP files; 0 failures.

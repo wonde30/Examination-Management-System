@@ -1,0 +1,17 @@
+{
+  "mode": "fresh",
+  "checks": {
+    "missing_csrf_rejected": true,
+    "real_cookie_login": true,
+    "category_and_key_creation": true,
+    "regular_read_hides_keys": true,
+    "explicit_key_read": true,
+    "paper_composition": true,
+    "self_review_rejected": true,
+    "independent_approval": true,
+    "scheduled_release": true,
+    "eligibility_decision": true,
+    "logout_revokes_identity": true
+  },
+  "credentials_and_cookies_omitted": true
+}

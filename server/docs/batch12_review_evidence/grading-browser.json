@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    "Results-only direct unit grant lands in its workspace without dashboard/script rights, identity or answers",
+    "Unpublished results are absent and student staff-route navigation is denied before private requests",
+    "Five-type frozen script preserves false and exposes pinned keys only through an explicit separately authorized read",
+    "All three manual types record confirmed decimal-string marks and automatic retry preserves all existing grades",
+    "Over-mark is blocked; two real marking tabs produce 409 with retained draft, deliberate reload and append-only correction history",
+    "Exact calculation and submission succeed while the calculator/manual marker cannot review their own selected inputs",
+    "Independent request-changes history is escaped and retained; a new version needs fresh approval and a separate publication capability",
+    "Student uses the stable result ID and public totals only; another student cannot retrieve the published result",
+    "Post-publication correction leaves the old snapshot visible until a newly reviewed version atomically replaces it",
+    "Reasoned revocation clears the student display and does not fall back to an older revoked publication or permit republishing the same version",
+    "A real stale result-status conflict retains comments and freezes resubmission until explicit reload; fresh publication uses a new reviewed version",
+    "Grading and result workspaces contain 390px layouts and render private answers/feedback/comments as text",
+    "Session loss clears a dirty private marking draft and reaches login without a blocking discard prompt"
+  ],
+  "browser": "156.0.8078.47",
+  "uncaught_errors": [],
+  "student_private_endpoint_requests": 0
+}

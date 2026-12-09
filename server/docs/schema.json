@@ -1,0 +1,2861 @@
+[
+  {
+    "name": "users",
+    "purpose": "Authentication identities; deactivate instead of deleting academic history.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ],
+      [
+        "email",
+        "string('email', 254)",
+        "email"
+      ],
+      [
+        "email_verified_at",
+        "dateTime('email_verified_at', 6)->nullable()",
+        "email verified at (UTC)"
+      ],
+      [
+        "password",
+        "string('password', 255)",
+        "Hashed using Laravel Hash; never plaintext"
+      ],
+      [
+        "remember_token",
+        "rememberToken()",
+        "Laravel remember-me token"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ],
+      [
+        "auth_version",
+        "unsignedInteger('auth_version')->default(1)",
+        "Session revocation generation; introduced by Batch 2 additive migration"
+      ]
+    ],
+    "unique": [
+      [
+        "email"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000001_create_users_table.php"
+  },
+  {
+    "name": "roles",
+    "purpose": "The eight proposal actors.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 50)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000002_create_roles_table.php"
+  },
+  {
+    "name": "permissions",
+    "purpose": "Named capabilities enforced through Laravel policies.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 100)",
+        "code"
+      ],
+      [
+        "description",
+        "string('description', 255)",
+        "description"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000003_create_permissions_table.php"
+  },
+  {
+    "name": "permission_role",
+    "purpose": "Many-to-many capability grants.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "role_id",
+        "unsignedBigInteger('role_id')",
+        "References roles.id",
+        "roles"
+      ],
+      [
+        "permission_id",
+        "unsignedBigInteger('permission_id')",
+        "References permissions.id",
+        "permissions"
+      ]
+    ],
+    "unique": [
+      [
+        "role_id",
+        "permission_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000004_create_permission_role_table.php"
+  },
+  {
+    "name": "role_user",
+    "purpose": "A user may hold multiple roles; academic scope is recorded separately.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "user_id",
+        "unsignedBigInteger('user_id')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "role_id",
+        "unsignedBigInteger('role_id')",
+        "References roles.id",
+        "roles"
+      ],
+      [
+        "scope_mode",
+        "enum('scope_mode', ['global', 'unit', 'assigned', 'self'])",
+        "Allowed values: global|unit|assigned|self"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "user_id",
+        "role_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000005_create_role_user_table.php"
+  },
+  {
+    "name": "academic_unit_types",
+    "purpose": "Reference types for colleges and departments.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000006_create_academic_unit_types_table.php"
+  },
+  {
+    "name": "academic_units",
+    "purpose": "University academic hierarchy.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "parent_id",
+        "unsignedBigInteger('parent_id')->nullable()",
+        "References academic_units.id",
+        "academic_units"
+      ],
+      [
+        "academic_unit_type_id",
+        "unsignedBigInteger('academic_unit_type_id')",
+        "References academic_unit_types.id",
+        "academic_unit_types"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000007_create_academic_units_table.php"
+  },
+  {
+    "name": "user_unit_scopes",
+    "purpose": "Units accessible through one role assignment.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "role_user_id",
+        "unsignedBigInteger('role_user_id')",
+        "References role_user.id",
+        "role_user"
+      ],
+      [
+        "academic_unit_id",
+        "unsignedBigInteger('academic_unit_id')",
+        "References academic_units.id",
+        "academic_units"
+      ]
+    ],
+    "unique": [
+      [
+        "role_user_id",
+        "academic_unit_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000008_create_user_unit_scopes_table.php"
+  },
+  {
+    "name": "programs",
+    "purpose": "Programs owned by an academic unit.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "academic_unit_id",
+        "unsignedBigInteger('academic_unit_id')",
+        "References academic_units.id",
+        "academic_units"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000009_create_programs_table.php"
+  },
+  {
+    "name": "academic_years",
+    "purpose": "Academic year date boundaries.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 30)",
+        "code"
+      ],
+      [
+        "starts_on",
+        "date('starts_on')",
+        "starts on"
+      ],
+      [
+        "ends_on",
+        "date('ends_on')",
+        "ends on"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [
+      "ends_on >= starts_on"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000010_create_academic_years_table.php"
+  },
+  {
+    "name": "semesters",
+    "purpose": "Semesters within academic years.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "academic_year_id",
+        "unsignedBigInteger('academic_year_id')",
+        "References academic_years.id",
+        "academic_years"
+      ],
+      [
+        "code",
+        "string('code', 30)",
+        "code"
+      ],
+      [
+        "starts_on",
+        "date('starts_on')",
+        "starts on"
+      ],
+      [
+        "ends_on",
+        "date('ends_on')",
+        "ends on"
+      ]
+    ],
+    "unique": [
+      [
+        "academic_year_id",
+        "code"
+      ]
+    ],
+    "checks": [
+      "ends_on >= starts_on"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000011_create_semesters_table.php"
+  },
+  {
+    "name": "courses",
+    "purpose": "Reusable course catalogue.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "academic_unit_id",
+        "unsignedBigInteger('academic_unit_id')",
+        "References academic_units.id",
+        "academic_units"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000012_create_courses_table.php"
+  },
+  {
+    "name": "program_courses",
+    "purpose": "Courses available to programs; permits shared courses.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "program_id",
+        "unsignedBigInteger('program_id')",
+        "References programs.id",
+        "programs"
+      ],
+      [
+        "course_id",
+        "unsignedBigInteger('course_id')",
+        "References courses.id",
+        "courses"
+      ]
+    ],
+    "unique": [
+      [
+        "program_id",
+        "course_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000013_create_program_courses_table.php"
+  },
+  {
+    "name": "sections",
+    "purpose": "Student groups in a program.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "program_id",
+        "unsignedBigInteger('program_id')",
+        "References programs.id",
+        "programs"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "cohort_year",
+        "unsignedInteger('cohort_year')",
+        "cohort year"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ]
+    ],
+    "unique": [
+      [
+        "program_id",
+        "code",
+        "cohort_year"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000014_create_sections_table.php"
+  },
+  {
+    "name": "student_profiles",
+    "purpose": "Student-specific identity without duplicated course or department names.",
+    "cols": [
+      [
+        "user_id",
+        "unsignedBigInteger('user_id')->primary()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "student_number",
+        "string('student_number', 60)",
+        "student number"
+      ]
+    ],
+    "unique": [
+      [
+        "student_number"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000015_create_student_profiles_table.php"
+  },
+  {
+    "name": "instructor_profiles",
+    "purpose": "Instructor-specific identity; teaching responsibility is separate.",
+    "cols": [
+      [
+        "user_id",
+        "unsignedBigInteger('user_id')->primary()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "employee_number",
+        "string('employee_number', 60)",
+        "employee number"
+      ]
+    ],
+    "unique": [
+      [
+        "employee_number"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000016_create_instructor_profiles_table.php"
+  },
+  {
+    "name": "student_program_enrollments",
+    "purpose": "Student admission/enrollment into a program.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "student_id",
+        "unsignedBigInteger('student_id')",
+        "References student_profiles.id",
+        "student_profiles"
+      ],
+      [
+        "program_id",
+        "unsignedBigInteger('program_id')",
+        "References programs.id",
+        "programs"
+      ],
+      [
+        "entry_year",
+        "unsignedInteger('entry_year')",
+        "entry year"
+      ],
+      [
+        "status",
+        "enum('status', ['active', 'completed', 'withdrawn'])->default('active')",
+        "Allowed values: active|completed|withdrawn"
+      ]
+    ],
+    "unique": [
+      [
+        "student_id",
+        "program_id",
+        "entry_year"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000017_create_student_program_enrollments_table.php"
+  },
+  {
+    "name": "section_memberships",
+    "purpose": "Section membership for a semester.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "student_program_enrollment_id",
+        "unsignedBigInteger('student_program_enrollment_id')",
+        "References student_program_enrollments.id",
+        "student_program_enrollments"
+      ],
+      [
+        "section_id",
+        "unsignedBigInteger('section_id')",
+        "References sections.id",
+        "sections"
+      ],
+      [
+        "semester_id",
+        "unsignedBigInteger('semester_id')",
+        "References semesters.id",
+        "semesters"
+      ]
+    ],
+    "unique": [
+      [
+        "student_program_enrollment_id",
+        "semester_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000018_create_section_memberships_table.php"
+  },
+  {
+    "name": "course_offerings",
+    "purpose": "One course offered to one section in one semester.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "course_id",
+        "unsignedBigInteger('course_id')",
+        "References courses.id",
+        "courses"
+      ],
+      [
+        "section_id",
+        "unsignedBigInteger('section_id')",
+        "References sections.id",
+        "sections"
+      ],
+      [
+        "semester_id",
+        "unsignedBigInteger('semester_id')",
+        "References semesters.id",
+        "semesters"
+      ],
+      [
+        "status",
+        "enum('status', ['active', 'closed'])->default('active')",
+        "Allowed values: active|closed"
+      ]
+    ],
+    "unique": [
+      [
+        "course_id",
+        "section_id",
+        "semester_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000019_create_course_offerings_table.php"
+  },
+  {
+    "name": "course_enrollments",
+    "purpose": "Students registered for a specific course offering.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "course_offering_id",
+        "unsignedBigInteger('course_offering_id')",
+        "References course_offerings.id",
+        "course_offerings"
+      ],
+      [
+        "student_id",
+        "unsignedBigInteger('student_id')",
+        "References student_profiles.id",
+        "student_profiles"
+      ],
+      [
+        "status",
+        "enum('status', ['active', 'withdrawn', 'completed'])->default('active')",
+        "Allowed values: active|withdrawn|completed"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "course_offering_id",
+        "student_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000020_create_course_enrollments_table.php"
+  },
+  {
+    "name": "instructor_assignments",
+    "purpose": "Teaching responsibilities for course offerings.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "course_offering_id",
+        "unsignedBigInteger('course_offering_id')",
+        "References course_offerings.id",
+        "course_offerings"
+      ],
+      [
+        "instructor_id",
+        "unsignedBigInteger('instructor_id')",
+        "References instructor_profiles.id",
+        "instructor_profiles"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "course_offering_id",
+        "instructor_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000021_create_instructor_assignments_table.php"
+  },
+  {
+    "name": "question_categories",
+    "purpose": "Course question-bank categories with optional hierarchy.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "course_id",
+        "unsignedBigInteger('course_id')",
+        "References courses.id",
+        "courses"
+      ],
+      [
+        "parent_id",
+        "unsignedBigInteger('parent_id')->nullable()",
+        "References question_categories.id",
+        "question_categories"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ]
+    ],
+    "unique": [
+      [
+        "course_id",
+        "name"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000022_create_question_categories_table.php"
+  },
+  {
+    "name": "question_types",
+    "purpose": "Exactly the five question types specified in the proposal.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 30)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000023_create_question_types_table.php"
+  },
+  {
+    "name": "questions",
+    "purpose": "Reusable bank item identity; revisions hold question content.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "question_category_id",
+        "unsignedBigInteger('question_category_id')",
+        "References question_categories.id",
+        "question_categories"
+      ],
+      [
+        "author_id",
+        "unsignedBigInteger('author_id')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "status",
+        "enum('status', ['active', 'archived'])->default('active')",
+        "Allowed values: active|archived"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000024_create_questions_table.php"
+  },
+  {
+    "name": "question_versions",
+    "purpose": "Immutable version of a question once included in a reviewed examination.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "question_id",
+        "unsignedBigInteger('question_id')",
+        "References questions.id",
+        "questions"
+      ],
+      [
+        "version_no",
+        "unsignedInteger('version_no')",
+        "version no"
+      ],
+      [
+        "question_type_id",
+        "unsignedBigInteger('question_type_id')",
+        "References question_types.id",
+        "question_types"
+      ],
+      [
+        "prompt",
+        "text('prompt')",
+        "prompt"
+      ],
+      [
+        "explanation",
+        "text('explanation')->nullable()",
+        "Restricted answer explanation"
+      ],
+      [
+        "created_at",
+        "dateTime('created_at', 6)",
+        "created at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "question_id",
+        "version_no"
+      ]
+    ],
+    "checks": [
+      "version_no > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000025_create_question_versions_table.php"
+  },
+  {
+    "name": "question_options",
+    "purpose": "MCQ options; option order is explicit.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "position",
+        "unsignedInteger('position')",
+        "position"
+      ],
+      [
+        "body",
+        "text('body')",
+        "body"
+      ]
+    ],
+    "unique": [
+      [
+        "question_version_id",
+        "position"
+      ]
+    ],
+    "checks": [
+      "position > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000026_create_question_options_table.php"
+  },
+  {
+    "name": "question_choice_settings",
+    "purpose": "MCQ settings; one row per MCQ version.",
+    "cols": [
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')->primary()",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "allow_multiple",
+        "boolean('allow_multiple')->default(false)",
+        "allow multiple"
+      ],
+      [
+        "grading_method",
+        "enum('grading_method', ['exact_set'])->default('exact_set')",
+        "Allowed values: exact_set"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000027_create_question_choice_settings_table.php"
+  },
+  {
+    "name": "question_choice_keys",
+    "purpose": "Correct MCQ option set. No comma-separated option IDs.",
+    "cols": [
+      [
+        "question_option_id",
+        "unsignedBigInteger('question_option_id')->primary()",
+        "References question_options.id",
+        "question_options"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000028_create_question_choice_keys_table.php"
+  },
+  {
+    "name": "question_boolean_keys",
+    "purpose": "Correct answer for true/false questions.",
+    "cols": [
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')->primary()",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "correct_answer",
+        "boolean('correct_answer')->default(false)",
+        "correct answer"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000029_create_question_boolean_keys_table.php"
+  },
+  {
+    "name": "question_matching_settings",
+    "purpose": "Matching layout and explicitly configured grading method.",
+    "cols": [
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')->primary()",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "allow_right_reuse",
+        "boolean('allow_right_reuse')->default(false)",
+        "allow right reuse"
+      ],
+      [
+        "grading_method",
+        "enum('grading_method', ['manual', 'exact_pairs', 'per_pair'])->default('manual')",
+        "Allowed values: manual|exact_pairs|per_pair"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000030_create_question_matching_settings_table.php"
+  },
+  {
+    "name": "matching_left_items",
+    "purpose": "Matching prompts.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "position",
+        "unsignedInteger('position')",
+        "position"
+      ],
+      [
+        "body",
+        "text('body')",
+        "body"
+      ]
+    ],
+    "unique": [
+      [
+        "question_version_id",
+        "position"
+      ]
+    ],
+    "checks": [
+      "position > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000031_create_matching_left_items_table.php"
+  },
+  {
+    "name": "matching_right_items",
+    "purpose": "Matching candidate answers.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "position",
+        "unsignedInteger('position')",
+        "position"
+      ],
+      [
+        "body",
+        "text('body')",
+        "body"
+      ]
+    ],
+    "unique": [
+      [
+        "question_version_id",
+        "position"
+      ]
+    ],
+    "checks": [
+      "position > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000032_create_matching_right_items_table.php"
+  },
+  {
+    "name": "matching_keys",
+    "purpose": "Correct right item for each left item.",
+    "cols": [
+      [
+        "left_item_id",
+        "unsignedBigInteger('left_item_id')->primary()",
+        "References matching_left_items.id",
+        "matching_left_items"
+      ],
+      [
+        "right_item_id",
+        "unsignedBigInteger('right_item_id')",
+        "References matching_right_items.id",
+        "matching_right_items"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000033_create_matching_keys_table.php"
+  },
+  {
+    "name": "grading_scales",
+    "purpose": "Versioned grading-scale identity; freeze when referenced.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "version_no",
+        "unsignedInteger('version_no')",
+        "version no"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ]
+    ],
+    "unique": [
+      [
+        "code",
+        "version_no"
+      ]
+    ],
+    "checks": [
+      "version_no > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000034_create_grading_scales_table.php"
+  },
+  {
+    "name": "grading_bands",
+    "purpose": "Grade labels and percentage bands; no invented university thresholds.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "grading_scale_id",
+        "unsignedBigInteger('grading_scale_id')",
+        "References grading_scales.id",
+        "grading_scales"
+      ],
+      [
+        "label",
+        "string('label', 30)",
+        "label"
+      ],
+      [
+        "lower_percent",
+        "decimal('lower_percent', 12, 4)",
+        "lower percent"
+      ],
+      [
+        "upper_percent",
+        "decimal('upper_percent', 12, 4)",
+        "upper percent"
+      ]
+    ],
+    "unique": [
+      [
+        "grading_scale_id",
+        "label"
+      ]
+    ],
+    "checks": [
+      "lower_percent >= 0 AND upper_percent <= 100 AND upper_percent > lower_percent"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000035_create_grading_bands_table.php"
+  },
+  {
+    "name": "examination_types",
+    "purpose": "Configurable examination types; university supplies values.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "code",
+        "string('code', 40)",
+        "code"
+      ],
+      [
+        "name",
+        "string('name', 120)",
+        "name"
+      ],
+      [
+        "is_active",
+        "boolean('is_active')->default(true)",
+        "is active"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000036_create_examination_types_table.php"
+  },
+  {
+    "name": "examinations",
+    "purpose": "Stable examination identity for a course offering.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "course_offering_id",
+        "unsignedBigInteger('course_offering_id')",
+        "References course_offerings.id",
+        "course_offerings"
+      ],
+      [
+        "code",
+        "string('code', 60)",
+        "code"
+      ],
+      [
+        "created_by",
+        "unsignedBigInteger('created_by')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000037_create_examinations_table.php"
+  },
+  {
+    "name": "examination_revisions",
+    "purpose": "Versioned paper, delivery settings, and scheduling approval state.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_id",
+        "unsignedBigInteger('examination_id')",
+        "References examinations.id",
+        "examinations"
+      ],
+      [
+        "revision_no",
+        "unsignedInteger('revision_no')",
+        "revision no"
+      ],
+      [
+        "title",
+        "string('title', 255)",
+        "title"
+      ],
+      [
+        "instructions",
+        "text('instructions')",
+        "instructions"
+      ],
+      [
+        "examination_type_id",
+        "unsignedBigInteger('examination_type_id')",
+        "References examination_types.id",
+        "examination_types"
+      ],
+      [
+        "starts_at",
+        "dateTime('starts_at', 6)",
+        "starts at (UTC)"
+      ],
+      [
+        "ends_at",
+        "dateTime('ends_at', 6)",
+        "ends at (UTC)"
+      ],
+      [
+        "duration_seconds",
+        "unsignedInteger('duration_seconds')",
+        "duration seconds"
+      ],
+      [
+        "attempt_limit",
+        "unsignedInteger('attempt_limit')->default(1)",
+        "attempt limit"
+      ],
+      [
+        "question_order",
+        "enum('question_order', ['fixed', 'random'])->default('fixed')",
+        "Allowed values: fixed|random"
+      ],
+      [
+        "weight_percent",
+        "decimal('weight_percent', 12, 4)",
+        "weight percent"
+      ],
+      [
+        "grading_scale_id",
+        "unsignedBigInteger('grading_scale_id')->nullable()",
+        "References grading_scales.id",
+        "grading_scales"
+      ],
+      [
+        "rounding_places",
+        "unsignedInteger('rounding_places')->default(2)",
+        "rounding places"
+      ],
+      [
+        "status",
+        "enum('status', ['draft', 'in_review', 'approved', 'rejected', 'scheduled', 'published', 'unpublished', 'cancelled', 'superseded'])->default('draft')",
+        "Allowed values: draft|in_review|approved|rejected|scheduled|published|unpublished|cancelled|superseded"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_id",
+        "revision_no"
+      ]
+    ],
+    "checks": [
+      "revision_no > 0",
+      "ends_at > starts_at",
+      "duration_seconds > 0 AND attempt_limit > 0",
+      "weight_percent > 0 AND weight_percent <= 100",
+      "rounding_places <= 4"
+    ],
+    "indexes": [
+      [
+        "status",
+        "starts_at",
+        "ends_at"
+      ]
+    ],
+    "file": "2026_10_27_000038_create_examination_revisions_table.php"
+  },
+  {
+    "name": "examination_questions",
+    "purpose": "Paper composition binds an exact immutable question version.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_revision_id",
+        "unsignedBigInteger('examination_revision_id')",
+        "References examination_revisions.id",
+        "examination_revisions"
+      ],
+      [
+        "question_version_id",
+        "unsignedBigInteger('question_version_id')",
+        "References question_versions.id",
+        "question_versions"
+      ],
+      [
+        "position",
+        "unsignedInteger('position')",
+        "position"
+      ],
+      [
+        "max_mark",
+        "decimal('max_mark', 12, 4)",
+        "max mark"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_revision_id",
+        "question_version_id"
+      ],
+      [
+        "examination_revision_id",
+        "position"
+      ]
+    ],
+    "checks": [
+      "position > 0 AND max_mark > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000039_create_examination_questions_table.php"
+  },
+  {
+    "name": "examination_reviews",
+    "purpose": "Append-only review decisions for an exact examination revision.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_revision_id",
+        "unsignedBigInteger('examination_revision_id')",
+        "References examination_revisions.id",
+        "examination_revisions"
+      ],
+      [
+        "reviewer_id",
+        "unsignedBigInteger('reviewer_id')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "decision",
+        "enum('decision', ['approve', 'reject', 'request_changes'])",
+        "Allowed values: approve|reject|request_changes"
+      ],
+      [
+        "comments",
+        "text('comments')->nullable()",
+        "comments"
+      ],
+      [
+        "reviewed_at",
+        "dateTime('reviewed_at', 6)",
+        "reviewed at (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000040_create_examination_reviews_table.php"
+  },
+  {
+    "name": "examination_eligibilities",
+    "purpose": "Explicit eligibility decision for a registered student.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_id",
+        "unsignedBigInteger('examination_id')",
+        "References examinations.id",
+        "examinations"
+      ],
+      [
+        "course_enrollment_id",
+        "unsignedBigInteger('course_enrollment_id')",
+        "References course_enrollments.id",
+        "course_enrollments"
+      ],
+      [
+        "status",
+        "enum('status', ['eligible', 'ineligible'])",
+        "Allowed values: eligible|ineligible"
+      ],
+      [
+        "reason",
+        "text('reason')->nullable()",
+        "reason"
+      ],
+      [
+        "decided_by",
+        "unsignedBigInteger('decided_by')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "decided_at",
+        "dateTime('decided_at', 6)",
+        "decided at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_id",
+        "course_enrollment_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000041_create_examination_eligibilities_table.php"
+  },
+  {
+    "name": "examination_attempts",
+    "purpose": "Timed attempt bound to one released paper revision.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_eligibility_id",
+        "unsignedBigInteger('examination_eligibility_id')",
+        "References examination_eligibilities.id",
+        "examination_eligibilities"
+      ],
+      [
+        "examination_revision_id",
+        "unsignedBigInteger('examination_revision_id')",
+        "References examination_revisions.id",
+        "examination_revisions"
+      ],
+      [
+        "attempt_no",
+        "unsignedInteger('attempt_no')",
+        "attempt no"
+      ],
+      [
+        "started_at",
+        "dateTime('started_at', 6)",
+        "started at (UTC)"
+      ],
+      [
+        "deadline_at",
+        "dateTime('deadline_at', 6)",
+        "deadline at (UTC)"
+      ],
+      [
+        "submitted_at",
+        "dateTime('submitted_at', 6)->nullable()",
+        "submitted at (UTC)"
+      ],
+      [
+        "status",
+        "enum('status', ['in_progress', 'submitted', 'auto_submitted', 'voided'])->default('in_progress')",
+        "Allowed values: in_progress|submitted|auto_submitted|voided"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_eligibility_id",
+        "attempt_no"
+      ]
+    ],
+    "checks": [
+      "attempt_no > 0",
+      "deadline_at > started_at",
+      "submitted_at IS NULL OR submitted_at >= started_at"
+    ],
+    "indexes": [
+      [
+        "status",
+        "deadline_at"
+      ]
+    ],
+    "file": "2026_10_27_000042_create_examination_attempts_table.php"
+  },
+  {
+    "name": "attempt_questions",
+    "purpose": "Persisted question order seen in an attempt.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_attempt_id",
+        "unsignedBigInteger('examination_attempt_id')",
+        "References examination_attempts.id",
+        "examination_attempts"
+      ],
+      [
+        "examination_question_id",
+        "unsignedBigInteger('examination_question_id')",
+        "References examination_questions.id",
+        "examination_questions"
+      ],
+      [
+        "position",
+        "unsignedInteger('position')",
+        "position"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_attempt_id",
+        "examination_question_id"
+      ],
+      [
+        "examination_attempt_id",
+        "position"
+      ]
+    ],
+    "checks": [
+      "position > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000043_create_attempt_questions_table.php"
+  },
+  {
+    "name": "responses",
+    "purpose": "One autosaved response aggregate per displayed attempt question.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "attempt_question_id",
+        "unsignedBigInteger('attempt_question_id')",
+        "References attempt_questions.id",
+        "attempt_questions"
+      ],
+      [
+        "save_revision",
+        "unsignedInteger('save_revision')->default(1)",
+        "save revision"
+      ],
+      [
+        "saved_at",
+        "dateTime('saved_at', 6)",
+        "saved at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "attempt_question_id"
+      ]
+    ],
+    "checks": [
+      "save_revision > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000044_create_responses_table.php"
+  },
+  {
+    "name": "response_texts",
+    "purpose": "Short-answer and essay text.",
+    "cols": [
+      [
+        "response_id",
+        "unsignedBigInteger('response_id')->primary()",
+        "References responses.id",
+        "responses"
+      ],
+      [
+        "answer",
+        "longText('answer')",
+        "Student answer; may be empty"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000045_create_response_texts_table.php"
+  },
+  {
+    "name": "response_booleans",
+    "purpose": "True/false response; absence means unanswered.",
+    "cols": [
+      [
+        "response_id",
+        "unsignedBigInteger('response_id')->primary()",
+        "References responses.id",
+        "responses"
+      ],
+      [
+        "answer",
+        "boolean('answer')->default(false)",
+        "answer"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000046_create_response_booleans_table.php"
+  },
+  {
+    "name": "response_choices",
+    "purpose": "Selected MCQ options.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "response_id",
+        "unsignedBigInteger('response_id')",
+        "References responses.id",
+        "responses"
+      ],
+      [
+        "question_option_id",
+        "unsignedBigInteger('question_option_id')",
+        "References question_options.id",
+        "question_options"
+      ]
+    ],
+    "unique": [
+      [
+        "response_id",
+        "question_option_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000047_create_response_choices_table.php"
+  },
+  {
+    "name": "response_matches",
+    "purpose": "Selected right item for each answered matching prompt.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "response_id",
+        "unsignedBigInteger('response_id')",
+        "References responses.id",
+        "responses"
+      ],
+      [
+        "left_item_id",
+        "unsignedBigInteger('left_item_id')",
+        "References matching_left_items.id",
+        "matching_left_items"
+      ],
+      [
+        "right_item_id",
+        "unsignedBigInteger('right_item_id')",
+        "References matching_right_items.id",
+        "matching_right_items"
+      ]
+    ],
+    "unique": [
+      [
+        "response_id",
+        "left_item_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000048_create_response_matches_table.php"
+  },
+  {
+    "name": "grade_revisions",
+    "purpose": "Append-only per-response grading and correction history.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "response_id",
+        "unsignedBigInteger('response_id')",
+        "References responses.id",
+        "responses"
+      ],
+      [
+        "revision_no",
+        "unsignedInteger('revision_no')",
+        "revision no"
+      ],
+      [
+        "score",
+        "decimal('score', 12, 4)",
+        "score"
+      ],
+      [
+        "method",
+        "enum('method', ['automatic', 'manual'])",
+        "Allowed values: automatic|manual"
+      ],
+      [
+        "graded_by",
+        "unsignedBigInteger('graded_by')->nullable()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "feedback",
+        "text('feedback')->nullable()",
+        "feedback"
+      ],
+      [
+        "graded_at",
+        "dateTime('graded_at', 6)",
+        "graded at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "response_id",
+        "revision_no"
+      ]
+    ],
+    "checks": [
+      "revision_no > 0 AND score >= 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000049_create_grade_revisions_table.php"
+  },
+  {
+    "name": "results",
+    "purpose": "Stable result aggregate for an attempt.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "examination_attempt_id",
+        "unsignedBigInteger('examination_attempt_id')",
+        "References examination_attempts.id",
+        "examination_attempts"
+      ]
+    ],
+    "unique": [
+      [
+        "examination_attempt_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000050_create_results_table.php"
+  },
+  {
+    "name": "result_versions",
+    "purpose": "Result version identity and workflow metadata; scores and band derive from its immutable grade/paper inputs.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "result_id",
+        "unsignedBigInteger('result_id')",
+        "References results.id",
+        "results"
+      ],
+      [
+        "version_no",
+        "unsignedInteger('version_no')",
+        "version no"
+      ],
+      [
+        "status",
+        "enum('status', ['draft', 'in_review', 'approved', 'rejected', 'published', 'superseded'])->default('draft')",
+        "Allowed values: draft|in_review|approved|rejected|published|superseded"
+      ],
+      [
+        "calculated_by",
+        "unsignedBigInteger('calculated_by')->nullable()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "calculated_at",
+        "dateTime('calculated_at', 6)",
+        "calculated at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "result_id",
+        "version_no"
+      ]
+    ],
+    "checks": [
+      "version_no > 0"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000051_create_result_versions_table.php"
+  },
+  {
+    "name": "result_version_grades",
+    "purpose": "Exact immutable grade-revision inputs to a result version; totals calculated from these references.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "result_version_id",
+        "unsignedBigInteger('result_version_id')",
+        "References result_versions.id",
+        "result_versions"
+      ],
+      [
+        "grade_revision_id",
+        "unsignedBigInteger('grade_revision_id')",
+        "References grade_revisions.id",
+        "grade_revisions"
+      ]
+    ],
+    "unique": [
+      [
+        "result_version_id",
+        "grade_revision_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000052_create_result_version_grades_table.php"
+  },
+  {
+    "name": "result_reviews",
+    "purpose": "Approval history bound to a calculated result version.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "result_version_id",
+        "unsignedBigInteger('result_version_id')",
+        "References result_versions.id",
+        "result_versions"
+      ],
+      [
+        "reviewer_id",
+        "unsignedBigInteger('reviewer_id')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "decision",
+        "enum('decision', ['approve', 'reject', 'request_changes'])",
+        "Allowed values: approve|reject|request_changes"
+      ],
+      [
+        "comments",
+        "text('comments')->nullable()",
+        "comments"
+      ],
+      [
+        "reviewed_at",
+        "dateTime('reviewed_at', 6)",
+        "reviewed at (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000053_create_result_reviews_table.php"
+  },
+  {
+    "name": "result_publications",
+    "purpose": "Publication and revocation audit for an approved result version.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "result_version_id",
+        "unsignedBigInteger('result_version_id')",
+        "References result_versions.id",
+        "result_versions"
+      ],
+      [
+        "published_by",
+        "unsignedBigInteger('published_by')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "published_at",
+        "dateTime('published_at', 6)",
+        "published at (UTC)"
+      ],
+      [
+        "revoked_by",
+        "unsignedBigInteger('revoked_by')->nullable()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "revoked_at",
+        "dateTime('revoked_at', 6)->nullable()",
+        "revoked at (UTC)"
+      ],
+      [
+        "revocation_reason",
+        "text('revocation_reason')->nullable()",
+        "revocation reason"
+      ]
+    ],
+    "unique": [
+      [
+        "result_version_id"
+      ]
+    ],
+    "checks": [
+      "revoked_at IS NULL OR revoked_at >= published_at"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000054_create_result_publications_table.php"
+  },
+  {
+    "name": "announcements",
+    "purpose": "Announcements with explicit global or targeted audience.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "created_by",
+        "unsignedBigInteger('created_by')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "title",
+        "string('title', 255)",
+        "title"
+      ],
+      [
+        "body",
+        "text('body')",
+        "body"
+      ],
+      [
+        "audience_mode",
+        "enum('audience_mode', ['global', 'targeted'])",
+        "Allowed values: global|targeted"
+      ],
+      [
+        "published_at",
+        "dateTime('published_at', 6)->nullable()",
+        "published at (UTC)"
+      ],
+      [
+        "expires_at",
+        "dateTime('expires_at', 6)->nullable()",
+        "expires at (UTC)"
+      ],
+      [
+        "created_at, updated_at",
+        "timestamps(6)",
+        "Laravel creation and last update timestamps (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [
+      "expires_at IS NULL OR published_at IS NULL OR expires_at > published_at"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000055_create_announcements_table.php"
+  },
+  {
+    "name": "announcement_roles",
+    "purpose": "Relational announcement audience membership.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "announcement_id",
+        "unsignedBigInteger('announcement_id')",
+        "References announcements.id",
+        "announcements"
+      ],
+      [
+        "role_id",
+        "unsignedBigInteger('role_id')",
+        "References roles.id",
+        "roles"
+      ]
+    ],
+    "unique": [
+      [
+        "announcement_id",
+        "role_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000056_create_announcement_roles_table.php"
+  },
+  {
+    "name": "announcement_units",
+    "purpose": "Relational announcement audience membership.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "announcement_id",
+        "unsignedBigInteger('announcement_id')",
+        "References announcements.id",
+        "announcements"
+      ],
+      [
+        "academic_unit_id",
+        "unsignedBigInteger('academic_unit_id')",
+        "References academic_units.id",
+        "academic_units"
+      ]
+    ],
+    "unique": [
+      [
+        "announcement_id",
+        "academic_unit_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000057_create_announcement_units_table.php"
+  },
+  {
+    "name": "announcement_courses",
+    "purpose": "Relational announcement audience membership.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "announcement_id",
+        "unsignedBigInteger('announcement_id')",
+        "References announcements.id",
+        "announcements"
+      ],
+      [
+        "course_offering_id",
+        "unsignedBigInteger('course_offering_id')",
+        "References course_offerings.id",
+        "course_offerings"
+      ]
+    ],
+    "unique": [
+      [
+        "announcement_id",
+        "course_offering_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000058_create_announcement_courses_table.php"
+  },
+  {
+    "name": "user_notifications",
+    "purpose": "Per-user in-app delivery and read state; deduplicates event delivery.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "user_id",
+        "unsignedBigInteger('user_id')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "event_key",
+        "string('event_key', 150)",
+        "event key"
+      ],
+      [
+        "type",
+        "string('type', 80)",
+        "type"
+      ],
+      [
+        "subject",
+        "string('subject', 255)",
+        "subject"
+      ],
+      [
+        "body",
+        "text('body')",
+        "body"
+      ],
+      [
+        "examination_id",
+        "unsignedBigInteger('examination_id')->nullable()",
+        "References examinations.id",
+        "examinations"
+      ],
+      [
+        "announcement_id",
+        "unsignedBigInteger('announcement_id')->nullable()",
+        "References announcements.id",
+        "announcements"
+      ],
+      [
+        "read_at",
+        "dateTime('read_at', 6)->nullable()",
+        "read at (UTC)"
+      ],
+      [
+        "created_at",
+        "dateTime('created_at', 6)",
+        "created at (UTC)"
+      ]
+    ],
+    "unique": [
+      [
+        "user_id",
+        "event_key"
+      ]
+    ],
+    "checks": [],
+    "indexes": [
+      [
+        "user_id",
+        "read_at",
+        "created_at"
+      ]
+    ],
+    "file": "2026_10_27_000059_create_user_notifications_table.php"
+  },
+  {
+    "name": "audit_logs",
+    "purpose": "Append-only activity evidence; logical subject reference is deliberately polymorphic.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "actor_id",
+        "unsignedBigInteger('actor_id')->nullable()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "action",
+        "string('action', 100)",
+        "action"
+      ],
+      [
+        "subject_table",
+        "string('subject_table', 64)",
+        "subject table"
+      ],
+      [
+        "subject_key",
+        "string('subject_key', 100)",
+        "subject key"
+      ],
+      [
+        "request_id",
+        "string('request_id', 100)->nullable()",
+        "request id"
+      ],
+      [
+        "before_data",
+        "json('before_data')->nullable()",
+        "Structured metadata; never core relational answers"
+      ],
+      [
+        "after_data",
+        "json('after_data')->nullable()",
+        "Structured metadata; never core relational answers"
+      ],
+      [
+        "metadata",
+        "json('metadata')->nullable()",
+        "Structured metadata; never core relational answers"
+      ],
+      [
+        "created_at",
+        "dateTime('created_at', 6)",
+        "created at (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [
+      [
+        "subject_table",
+        "subject_key",
+        "created_at"
+      ],
+      [
+        "actor_id",
+        "created_at"
+      ]
+    ],
+    "file": "2026_10_27_000100_create_audit_logs_table.php"
+  },
+  {
+    "name": "system_settings",
+    "purpose": "Non-relational application configuration only.",
+    "cols": [
+      [
+        "key",
+        "string('key', 120)->primary()",
+        "Unique configuration name"
+      ],
+      [
+        "value",
+        "json('value')",
+        "Structured metadata; never core relational answers"
+      ],
+      [
+        "updated_by",
+        "unsignedBigInteger('updated_by')->nullable()",
+        "References users.id",
+        "users"
+      ],
+      [
+        "updated_at",
+        "dateTime('updated_at', 6)",
+        "updated at (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000101_create_system_settings_table.php"
+  },
+  {
+    "name": "backup_runs",
+    "purpose": "Metadata about actual backup/restore operations; does not itself perform backup.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "operation",
+        "enum('operation', ['backup', 'restore'])",
+        "Allowed values: backup|restore"
+      ],
+      [
+        "source_backup_id",
+        "unsignedBigInteger('source_backup_id')->nullable()",
+        "References backup_runs.id",
+        "backup_runs"
+      ],
+      [
+        "artifact_reference",
+        "string('artifact_reference', 255)->nullable()",
+        "artifact reference"
+      ],
+      [
+        "sha256",
+        "string('sha256', 64)->nullable()",
+        "sha256"
+      ],
+      [
+        "status",
+        "enum('status', ['queued', 'running', 'succeeded', 'failed'])->default('queued')",
+        "Allowed values: queued|running|succeeded|failed"
+      ],
+      [
+        "requested_by",
+        "unsignedBigInteger('requested_by')",
+        "References users.id",
+        "users"
+      ],
+      [
+        "started_at",
+        "dateTime('started_at', 6)->nullable()",
+        "started at (UTC)"
+      ],
+      [
+        "completed_at",
+        "dateTime('completed_at', 6)->nullable()",
+        "completed at (UTC)"
+      ],
+      [
+        "error_message",
+        "text('error_message')->nullable()",
+        "error message"
+      ]
+    ],
+    "unique": [],
+    "checks": [
+      "completed_at IS NULL OR (started_at IS NOT NULL AND completed_at >= started_at)"
+    ],
+    "indexes": [],
+    "file": "2026_10_27_000102_create_backup_runs_table.php"
+  },
+  {
+    "name": "password_reset_tokens",
+    "purpose": "Laravel password broker storage.",
+    "cols": [
+      [
+        "email",
+        "string('email', 254)->primary()",
+        "Account email; conventional broker key"
+      ],
+      [
+        "token",
+        "string('token', 255)",
+        "token"
+      ],
+      [
+        "created_at",
+        "dateTime('created_at', 6)->nullable()",
+        "created at (UTC)"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000103_create_password_reset_tokens_table.php"
+  },
+  {
+    "name": "sessions",
+    "purpose": "Laravel database session driver.",
+    "cols": [
+      [
+        "id",
+        "string('id', 255)->primary()",
+        "Session identifier"
+      ],
+      [
+        "user_id",
+        "unsignedBigInteger('user_id')->nullable()->index()",
+        "Optional authenticated user ID; Laravel-compatible logical reference"
+      ],
+      [
+        "ip_address",
+        "string('ip_address', 45)->nullable()",
+        "ip address"
+      ],
+      [
+        "user_agent",
+        "text('user_agent')->nullable()",
+        "user agent"
+      ],
+      [
+        "payload",
+        "longText('payload')",
+        "Encoded Laravel session payload"
+      ],
+      [
+        "last_activity",
+        "integer('last_activity')->index()",
+        "Unix time"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000104_create_sessions_table.php"
+  },
+  {
+    "name": "cache",
+    "purpose": "Laravel database cache driver.",
+    "cols": [
+      [
+        "key",
+        "string('key', 255)->primary()",
+        "Cache key"
+      ],
+      [
+        "value",
+        "mediumText('value')",
+        "Serialized cached value"
+      ],
+      [
+        "expiration",
+        "integer('expiration')",
+        "Unix expiry time"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000105_create_cache_table.php"
+  },
+  {
+    "name": "cache_locks",
+    "purpose": "Laravel database cache locks.",
+    "cols": [
+      [
+        "key",
+        "string('key', 255)->primary()",
+        "Lock key"
+      ],
+      [
+        "owner",
+        "string('owner', 255)",
+        "owner"
+      ],
+      [
+        "expiration",
+        "integer('expiration')",
+        "Unix expiry time"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000106_create_cache_locks_table.php"
+  },
+  {
+    "name": "jobs",
+    "purpose": "Laravel database queue driver.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "queue",
+        "string('queue')->index()",
+        "Queue name"
+      ],
+      [
+        "payload",
+        "longText('payload')",
+        "Serialized job"
+      ],
+      [
+        "attempts",
+        "unsignedTinyInteger('attempts')",
+        "Delivery attempt count"
+      ],
+      [
+        "reserved_at",
+        "unsignedInteger('reserved_at')->nullable()",
+        "Unix reservation time"
+      ],
+      [
+        "available_at",
+        "unsignedInteger('available_at')",
+        "available at"
+      ],
+      [
+        "created_at",
+        "unsignedInteger('created_at')",
+        "created at"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000107_create_jobs_table.php"
+  },
+  {
+    "name": "job_batches",
+    "purpose": "Laravel batch queue metadata.",
+    "cols": [
+      [
+        "id",
+        "string('id')->primary()",
+        "Batch ID"
+      ],
+      [
+        "name",
+        "string('name', 255)",
+        "name"
+      ],
+      [
+        "total_jobs",
+        "integer('total_jobs')",
+        "Batch size"
+      ],
+      [
+        "pending_jobs",
+        "integer('pending_jobs')",
+        "Pending count"
+      ],
+      [
+        "failed_jobs",
+        "integer('failed_jobs')",
+        "Failure count"
+      ],
+      [
+        "failed_job_ids",
+        "longText('failed_job_ids')",
+        "Framework-managed serialization"
+      ],
+      [
+        "options",
+        "mediumText('options')->nullable()",
+        "Framework-managed batch options"
+      ],
+      [
+        "cancelled_at",
+        "integer('cancelled_at')->nullable()",
+        "Unix cancellation time"
+      ],
+      [
+        "created_at",
+        "integer('created_at')",
+        "Unix creation time"
+      ],
+      [
+        "finished_at",
+        "integer('finished_at')->nullable()",
+        "Unix completion time"
+      ]
+    ],
+    "unique": [],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000108_create_job_batches_table.php"
+  },
+  {
+    "name": "failed_jobs",
+    "purpose": "Laravel failed queue delivery storage.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "uuid",
+        "string('uuid', 255)",
+        "uuid"
+      ],
+      [
+        "connection",
+        "text('connection')",
+        "connection"
+      ],
+      [
+        "queue",
+        "text('queue')",
+        "queue"
+      ],
+      [
+        "payload",
+        "longText('payload')",
+        "Serialized failed job"
+      ],
+      [
+        "exception",
+        "longText('exception')",
+        "Exception details; restrict access"
+      ],
+      [
+        "failed_at",
+        "timestamp('failed_at')->useCurrent()",
+        "Failure timestamp"
+      ]
+    ],
+    "unique": [
+      [
+        "uuid"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_000109_create_failed_jobs_table.php"
+  },
+  {
+    "name": "audit_log_units",
+    "purpose": "Normalized historical academic scope for audit evidence, retained after referenced association deletion.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "audit_log_id",
+        "unsignedBigInteger('audit_log_id')",
+        "Audit event",
+        "audit_logs"
+      ],
+      [
+        "academic_unit_id",
+        "unsignedBigInteger('academic_unit_id')",
+        "Recorded unit/ancestor at event time",
+        "academic_units"
+      ]
+    ],
+    "unique": [
+      [
+        "audit_log_id",
+        "academic_unit_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_010001_create_audit_log_units_table.php"
+  },
+  {
+    "name": "user_permission_grants",
+    "purpose": "Normalized direct user capability scope.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "user_id",
+        "foreignId('user_id')",
+        "User",
+        "users"
+      ],
+      [
+        "permission_id",
+        "foreignId('permission_id')",
+        "Capability",
+        "permissions"
+      ],
+      [
+        "scope_mode",
+        "enum('scope_mode', ['global','unit','assigned','self'])",
+        "Grant scope"
+      ],
+      [
+        "granted_by",
+        "foreignId('granted_by')",
+        "Granting actor",
+        "users"
+      ]
+    ],
+    "unique": [
+      [
+        "user_id",
+        "permission_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_020000_create_direct_permission_grants.php"
+  },
+  {
+    "name": "permission_grant_units",
+    "purpose": "Normalized direct user capability scope.",
+    "cols": [
+      [
+        "id",
+        "id()",
+        "Primary key"
+      ],
+      [
+        "user_permission_grant_id",
+        "foreignId('user_permission_grant_id')",
+        "Grant",
+        "user_permission_grants"
+      ],
+      [
+        "academic_unit_id",
+        "foreignId('academic_unit_id')",
+        "Unit",
+        "academic_units"
+      ]
+    ],
+    "unique": [
+      [
+        "user_permission_grant_id",
+        "academic_unit_id"
+      ]
+    ],
+    "checks": [],
+    "indexes": [],
+    "file": "2026_10_27_020000_create_direct_permission_grants.php"
+  }
+]

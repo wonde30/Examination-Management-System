@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "Actual HTTP login rejects an invalid CSRF token",
+    "HTTPS login rotates the session and sets Secure HttpOnly SameSite session plus readable Secure CSRF cookie",
+    "Authenticated API remains no-store with generated request identity and response security headers",
+    "Built SPA deep link and scoped audit list/detail work under the HTTPS origin",
+    "SPA history fallback, document cache policy, CSP/HSTS and private/missing-asset denial behave correctly",
+    "Student navigation and direct API requests both deny staff audit access",
+    "Unapproved credentialed CORS origin is not allowed",
+    "No browser auth persistence is used; logout invalidates authenticated access"
+  ],
+  "browser": "156.0.8078.47",
+  "certificate_validation": "LOCAL SELF-SIGNED QA EXCEPTION; public certificate not verified",
+  "uncaught_errors": []
+}

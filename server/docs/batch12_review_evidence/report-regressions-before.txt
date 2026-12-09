@@ -1,0 +1,51 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+ RUN  v4.1.12 /workspace/scratch/8b13a8a19483/output/WU_Examination_Batch12/combined/client
+
+ ❯ src/pages/ReportsPage.test.ts (3 tests | 2 failed) 165ms
+   × ignores an old report when the selected examination changes before it arrives 106ms
+   × does not label an older response as a newly selected report type 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/ReportsPage.test.ts > ignores an old report when the selected examination changes before it arrives
+AssertionError: expected 'Evidence & recordsReports & exportsRe…' not to contain 'First examination private report'
+
+Expected: "First examination private report"
+Received: "Evidence & recordsReports & exportsRead and export the same server-authorized examination scope.ExaminationFIRSTSECONDReport typeScheduleParticipationPaper historySubmitted answersPublished resultsLoad reportAuthorized report recordscsvxlsxpdfschedule records for selected examination titleFirst examination private reportPreviousPage 1 of 1NextExports contain the full authorized report within documented limits. Large answer text requires CSV or XLSX; PDF is never silently truncated."
+
+ ❯ src/pages/ReportsPage.test.ts:23:24
+     21|   resolve(report)
+     22|   await flushPromises()
+     23|   expect(w.text()).not.toContain('First examination private report')
+       |                        ^
+     24|   expect(w.find('table').exists()).toBe(false)
+     25|   w.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/ReportsPage.test.ts > does not label an older response as a newly selected report type
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/pages/ReportsPage.test.ts:36:36
+     34|   resolve(report)
+     35|   await flushPromises()
+     36|   expect(w.find('table').exists()).toBe(false)
+       |                                    ^
+     37|   w.unmount()
+     38| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  01:17:47
+   Duration  1.83s (transform 340ms, setup 0ms, import 660ms, tests 165ms, environment 723ms)
+

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "kind": "bounded synthetic write-correctness and latency probe; not a capacity certification",
+  "clients": 20,
+  "iterations": 5,
+  "acknowledged_saves": 100,
+  "p50_ms": 769.43,
+  "p95_ms": 1029.45,
+  "p99_ms": 1074.86,
+  "max_ms": 1181.47,
+  "elapsed_ms": 6971.47,
+  "approved_latency_target": null,
+  "errors": []
+}

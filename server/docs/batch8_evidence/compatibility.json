@@ -1,0 +1,8 @@
+{
+  "baseline_zip_sha256": "0d85a499458ae0a8fcfc83b3ac2ad8dcc32e77536f16bae1977207a21588a149",
+  "changed_or_added_files": 48,
+  "protected_files": 500,
+  "unchanged_migrations": 72,
+  "dependency_manifests_and_locks_unchanged": true,
+  "removed_baseline_source_files": 0
+}

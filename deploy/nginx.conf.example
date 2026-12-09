@@ -1,0 +1,46 @@
+# Reviewed single-origin template. Replace host, release paths, certificate and FPM socket.
+# Install inside the appropriate http{} context, then run nginx -t on the actual host.
+log_format examination '$request_method $uri $status $request_time';
+server {
+    listen 80;
+    server_name exam.example.edu;
+    return 301 https://exam.example.edu$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name exam.example.edu;
+    root /srv/wu-examination/current/client/dist;
+    index index.html;
+    ssl_certificate /etc/ssl/examination/fullchain.pem;
+    ssl_certificate_key /etc/ssl/examination/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    server_tokens off;
+    client_max_body_size 12m;
+    access_log /var/log/nginx/examination.access.log examination;
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+    location ~ (^|/)\. { return 404; }
+    location ~ ^/(server|storage|vendor|node_modules)(/|$) { return 404; }
+    location ~ ^/(api|sanctum)/ {
+        gzip off;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /srv/wu-examination/current/server/public/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param DOCUMENT_ROOT /srv/wu-examination/current/server/public;
+        fastcgi_param HTTPS on;
+        fastcgi_param HTTP_PROXY "";
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_read_timeout 60s;
+        fastcgi_hide_header X-Powered-By;
+        fastcgi_hide_header X-Frame-Options;
+        fastcgi_hide_header X-Content-Type-Options;
+        fastcgi_hide_header Referrer-Policy;
+    }
+    location ~ \.php($|/) { return 404; }
+    location /assets/ { try_files $uri =404; expires 1y; gzip on; gzip_types text/css application/javascript image/svg+xml; }
+    location = /index.html { expires -1; }
+    location / { try_files $uri $uri/ /index.html; }
+}

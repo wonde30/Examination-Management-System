@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "All five report types load actual scoped records through Vue",
+    "CSV/XLSX/PDF export buttons deliver actual file signatures and the selected report filename",
+    "Delayed actual schedule response cannot repopulate a newly selected result report",
+    "Announcement draft/publish/retract works through Vue and content remains escaped",
+    "Notifications, recovery, RBAC and audit workspaces open under the authorized administrator"
+  ],
+  "uncaught_errors": []
+}

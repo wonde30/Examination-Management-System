@@ -1,0 +1,11 @@
+{
+    "php": "8.4.23",
+    "laravel": "13.38.0",
+    "mysql": "8.4.6",
+    "package_tables": 70,
+    "applied_migrations": 71,
+    "roles": 8,
+    "question_types": 5,
+    "capabilities": 88,
+    "batch4_capabilities": 5
+}

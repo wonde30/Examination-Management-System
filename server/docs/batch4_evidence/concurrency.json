@@ -1,0 +1,7 @@
+{
+  "separate_php_processes_with_real_mysql": true,
+  "simultaneous_starts_return_same_attempt": true,
+  "conflicting_same_revision_saves_one_accept_one_conflict": true,
+  "stale_administrative_repeatable_read_snapshot_cannot_unpublish_after_start": true,
+  "load_or_throughput_certification": false
+}

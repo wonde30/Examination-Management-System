@@ -1,0 +1,9 @@
+{
+  "dry_run_no_mutation": true,
+  "applied_files_byte_equal": 62,
+  "repeat_idempotent": true,
+  "environment_preserved": true,
+  "custom_source_conflict_refused": true,
+  "old_migration_edit_refused": true,
+  "crlf_equivalence": true
+}

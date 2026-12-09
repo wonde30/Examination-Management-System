@@ -1,0 +1,6 @@
+
+   INFO  Seeding database.  
+
+  Database\Seeders\ExaminationReferenceSeeder ........................ RUNNING  
+  Database\Seeders\ExaminationReferenceSeeder ..................... 39 ms DONE  
+

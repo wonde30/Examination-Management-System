@@ -1,0 +1,327 @@
+{
+  "User": {
+    "roleAssignments": "HasMany",
+    "studentProfile": "HasOne",
+    "instructorProfile": "HasOne",
+    "questions": "HasMany",
+    "examinations": "HasMany",
+    "examinationReviews": "HasMany",
+    "examinationEligibilities": "HasMany",
+    "gradeRevisions": "HasMany",
+    "resultVersions": "HasMany",
+    "resultReviews": "HasMany",
+    "resultPublicationsByPublishedBy": "HasMany",
+    "resultPublicationsByRevokedBy": "HasMany",
+    "announcements": "HasMany",
+    "userNotifications": "HasMany",
+    "auditLogs": "HasMany",
+    "systemSettings": "HasMany",
+    "backupRuns": "HasMany",
+    "roles": "BelongsToMany"
+  },
+  "Role": {
+    "permissionRole": "HasMany",
+    "roleAssignments": "HasMany",
+    "announcementRoles": "HasMany",
+    "users": "BelongsToMany",
+    "permissions": "BelongsToMany"
+  },
+  "Permission": {
+    "permissionRole": "HasMany",
+    "roles": "BelongsToMany"
+  },
+  "PermissionRole": {
+    "role": "BelongsTo",
+    "permission": "BelongsTo"
+  },
+  "RoleAssignment": {
+    "user": "BelongsTo",
+    "role": "BelongsTo",
+    "userUnitScopes": "HasMany"
+  },
+  "AcademicUnitType": {
+    "academicUnits": "HasMany"
+  },
+  "AcademicUnit": {
+    "parent": "BelongsTo",
+    "academicUnits": "HasMany",
+    "academicUnitType": "BelongsTo",
+    "userUnitScopes": "HasMany",
+    "programs": "HasMany",
+    "courses": "HasMany",
+    "announcementUnits": "HasMany",
+    "children": "HasMany"
+  },
+  "UserUnitScope": {
+    "roleUser": "BelongsTo",
+    "academicUnit": "BelongsTo"
+  },
+  "Program": {
+    "academicUnit": "BelongsTo",
+    "programCourses": "HasMany",
+    "sections": "HasMany",
+    "studentProgramEnrollments": "HasMany",
+    "courses": "BelongsToMany"
+  },
+  "AcademicYear": {
+    "semesters": "HasMany"
+  },
+  "Semester": {
+    "academicYear": "BelongsTo",
+    "sectionMemberships": "HasMany",
+    "courseOfferings": "HasMany"
+  },
+  "Course": {
+    "academicUnit": "BelongsTo",
+    "programCourses": "HasMany",
+    "courseOfferings": "HasMany",
+    "questionCategories": "HasMany",
+    "programs": "BelongsToMany"
+  },
+  "ProgramCourse": {
+    "program": "BelongsTo",
+    "course": "BelongsTo"
+  },
+  "Section": {
+    "program": "BelongsTo",
+    "sectionMemberships": "HasMany",
+    "courseOfferings": "HasMany"
+  },
+  "StudentProfile": {
+    "user": "BelongsTo",
+    "studentProgramEnrollments": "HasMany",
+    "courseEnrollments": "HasMany"
+  },
+  "InstructorProfile": {
+    "user": "BelongsTo",
+    "instructorAssignments": "HasMany"
+  },
+  "StudentProgramEnrollment": {
+    "student": "BelongsTo",
+    "program": "BelongsTo",
+    "sectionMemberships": "HasMany"
+  },
+  "SectionMembership": {
+    "studentProgramEnrollment": "BelongsTo",
+    "section": "BelongsTo",
+    "semester": "BelongsTo"
+  },
+  "CourseOffering": {
+    "course": "BelongsTo",
+    "section": "BelongsTo",
+    "semester": "BelongsTo",
+    "courseEnrollments": "HasMany",
+    "instructorAssignments": "HasMany",
+    "examinations": "HasMany",
+    "announcementCourses": "HasMany"
+  },
+  "CourseEnrollment": {
+    "courseOffering": "BelongsTo",
+    "student": "BelongsTo",
+    "examinationEligibilities": "HasMany"
+  },
+  "InstructorAssignment": {
+    "courseOffering": "BelongsTo",
+    "instructor": "BelongsTo"
+  },
+  "QuestionCategory": {
+    "course": "BelongsTo",
+    "parent": "BelongsTo",
+    "questionCategories": "HasMany",
+    "questions": "HasMany"
+  },
+  "QuestionType": {
+    "questionVersions": "HasMany"
+  },
+  "Question": {
+    "questionCategory": "BelongsTo",
+    "author": "BelongsTo",
+    "questionVersions": "HasMany"
+  },
+  "QuestionVersion": {
+    "question": "BelongsTo",
+    "questionType": "BelongsTo",
+    "questionOptions": "HasMany",
+    "questionChoiceSetting": "HasOne",
+    "questionBooleanKey": "HasOne",
+    "questionMatchingSetting": "HasOne",
+    "matchingLeftItems": "HasMany",
+    "matchingRightItems": "HasMany",
+    "examinationQuestions": "HasMany"
+  },
+  "QuestionOption": {
+    "questionVersion": "BelongsTo",
+    "questionChoiceKey": "HasOne",
+    "responseChoices": "HasMany"
+  },
+  "QuestionChoiceSetting": {
+    "questionVersion": "BelongsTo"
+  },
+  "QuestionChoiceKey": {
+    "questionOption": "BelongsTo"
+  },
+  "QuestionBooleanKey": {
+    "questionVersion": "BelongsTo"
+  },
+  "QuestionMatchingSetting": {
+    "questionVersion": "BelongsTo"
+  },
+  "MatchingLeftItem": {
+    "questionVersion": "BelongsTo",
+    "matchingKey": "HasOne",
+    "responseMatches": "HasMany"
+  },
+  "MatchingRightItem": {
+    "questionVersion": "BelongsTo",
+    "matchingKeys": "HasMany",
+    "responseMatches": "HasMany"
+  },
+  "MatchingKey": {
+    "leftItem": "BelongsTo",
+    "rightItem": "BelongsTo"
+  },
+  "GradingScale": {
+    "gradingBands": "HasMany",
+    "examinationRevisions": "HasMany"
+  },
+  "GradingBand": {
+    "gradingScale": "BelongsTo"
+  },
+  "ExaminationType": {
+    "examinationRevisions": "HasMany"
+  },
+  "Examination": {
+    "courseOffering": "BelongsTo",
+    "createdBy": "BelongsTo",
+    "examinationRevisions": "HasMany",
+    "examinationEligibilities": "HasMany",
+    "userNotifications": "HasMany"
+  },
+  "ExaminationRevision": {
+    "examination": "BelongsTo",
+    "examinationType": "BelongsTo",
+    "gradingScale": "BelongsTo",
+    "examinationQuestions": "HasMany",
+    "examinationReviews": "HasMany",
+    "examinationAttempts": "HasMany"
+  },
+  "ExaminationQuestion": {
+    "examinationRevision": "BelongsTo",
+    "questionVersion": "BelongsTo",
+    "attemptQuestions": "HasMany"
+  },
+  "ExaminationReview": {
+    "examinationRevision": "BelongsTo",
+    "reviewer": "BelongsTo"
+  },
+  "ExaminationEligibility": {
+    "examination": "BelongsTo",
+    "courseEnrollment": "BelongsTo",
+    "decidedBy": "BelongsTo",
+    "examinationAttempts": "HasMany"
+  },
+  "ExaminationAttempt": {
+    "examinationEligibility": "BelongsTo",
+    "examinationRevision": "BelongsTo",
+    "attemptQuestions": "HasMany",
+    "result": "HasOne"
+  },
+  "AttemptQuestion": {
+    "examinationAttempt": "BelongsTo",
+    "examinationQuestion": "BelongsTo",
+    "response": "HasOne"
+  },
+  "Response": {
+    "attemptQuestion": "BelongsTo",
+    "responseText": "HasOne",
+    "responseBoolean": "HasOne",
+    "responseChoices": "HasMany",
+    "responseMatches": "HasMany",
+    "gradeRevisions": "HasMany"
+  },
+  "ResponseText": {
+    "response": "BelongsTo"
+  },
+  "ResponseBoolean": {
+    "response": "BelongsTo"
+  },
+  "ResponseChoice": {
+    "response": "BelongsTo",
+    "questionOption": "BelongsTo"
+  },
+  "ResponseMatch": {
+    "response": "BelongsTo",
+    "leftItem": "BelongsTo",
+    "rightItem": "BelongsTo"
+  },
+  "GradeRevision": {
+    "response": "BelongsTo",
+    "gradedBy": "BelongsTo",
+    "resultVersionGrades": "HasMany"
+  },
+  "Result": {
+    "examinationAttempt": "BelongsTo",
+    "resultVersions": "HasMany"
+  },
+  "ResultVersion": {
+    "result": "BelongsTo",
+    "calculatedBy": "BelongsTo",
+    "resultVersionGrades": "HasMany",
+    "resultReviews": "HasMany",
+    "grades": "BelongsToMany",
+    "publication": "HasOne"
+  },
+  "ResultVersionGrade": {
+    "resultVersion": "BelongsTo",
+    "gradeRevision": "BelongsTo"
+  },
+  "ResultReview": {
+    "resultVersion": "BelongsTo",
+    "reviewer": "BelongsTo"
+  },
+  "ResultPublication": {
+    "resultVersion": "BelongsTo",
+    "publishedBy": "BelongsTo",
+    "revokedBy": "BelongsTo"
+  },
+  "Announcement": {
+    "createdBy": "BelongsTo",
+    "announcementRoles": "HasMany",
+    "announcementUnits": "HasMany",
+    "announcementCourses": "HasMany",
+    "userNotifications": "HasMany"
+  },
+  "AnnouncementRole": {
+    "announcement": "BelongsTo",
+    "role": "BelongsTo"
+  },
+  "AnnouncementUnit": {
+    "announcement": "BelongsTo",
+    "academicUnit": "BelongsTo"
+  },
+  "AnnouncementCourse": {
+    "announcement": "BelongsTo",
+    "courseOffering": "BelongsTo"
+  },
+  "UserNotification": {
+    "user": "BelongsTo",
+    "examination": "BelongsTo",
+    "announcement": "BelongsTo"
+  },
+  "AuditLog": {
+    "actor": "BelongsTo",
+    "unitScopes": "HasMany"
+  },
+  "SystemSetting": {
+    "updatedBy": "BelongsTo"
+  },
+  "BackupRun": {
+    "sourceBackup": "BelongsTo",
+    "backupRuns": "HasMany",
+    "requestedBy": "BelongsTo"
+  },
+  "AuditLogUnit": {
+    "auditLog": "BelongsTo",
+    "academicUnit": "BelongsTo"
+  }
+}

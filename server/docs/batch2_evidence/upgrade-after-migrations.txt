@@ -1,0 +1,6 @@
+
+   INFO  Running migrations.  
+
+  2026_10_27_010000_add_auth_version_to_users_table ............. 95.90ms DONE
+  2026_10_27_010001_create_audit_log_units_table ................ 82.68ms DONE
+

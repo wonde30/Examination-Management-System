@@ -1,0 +1,202 @@
+
+   PASS  Tests\Unit\NativeMysqlTest
+  ✓ process success keeps stdout                                         0.15s  
+  ✓ process failure does not include sensitive stderr                    0.06s  
+  ✓ timeout terminates the native process                                1.07s  
+  ✓ missing executable fails with a sanitized exception                  0.01s  
+
+   PASS  Tests\Unit\NormalizationContractTest
+  ✓ canonical schema has no comma separated answer or duplicated studen… 0.02s  
+
+   PASS  Tests\Feature\AcademicManagementTest
+  ✓ admin can provision an entire valid academic chain using the api     6.60s  
+  ✓ all academic lists and detail routes work with explicit payloads     0.59s  
+  ✓ invalid hierarchy semester bounds and unknown fields are rejected    0.25s  
+  ✓ used structural relationships cannot be retargeted                   0.27s  
+  ✓ curriculum and student membership are checked beyond foreign keys    0.23s  
+  ✓ duplicate associations return conflict and referenced curriculum ca… 0.25s  
+  ✓ closed offering rejects new enrollment and keeps existing history    0.25s  
+  ✓ sort allowlist and pagination never generate an unknown column quer… 0.22s  
+
+   PASS  Tests\Feature\AccountsAndAccessTest
+  ✓ admin can create update and deactivate an account                    0.24s  
+  ✓ account payload cannot mass assign roles or verification             0.20s  
+  ✓ student cannot list or mutate accounts and existence is not leaked   0.20s  
+  ✓ password reset uses hashing revokes all sessions and does not audit… 0.21s  
+  ✓ self deactivation and removal of last manager are blocked atomicall… 0.22s  
+  ✓ core admin grants cannot be removed                                  0.21s  
+  ✓ scopes are validated against the eight actor responsibilities        0.24s  
+  ✓ reseeding never restores revoked role permissions                    0.22s  
+  ✓ revocation is effective on the next request without relogin          0.20s  
+  ✓ account edit permission alone cannot reset an administrator passwor… 0.22s  
+
+   PASS  Tests\Feature\ApiContractTest
+  ✓ liveness has json contract and a server generated request id         0.01s  
+  ✓ unknown resource is safe json even without accept header             0.01s  
+  ✓ method not allowed preserves allow header                            0.01s  
+  ✓ validation returns field errors without echoing input                0.01s  
+  ✓ authentication and authorization failures are distinct               0.01s  
+  ✓ server errors do not leak details when debug is enabled              0.01s  
+  ✓ rate limit response keeps retry after                                0.01s  
+  ✓ configured named limiter is effective                                0.01s  
+  ✓ cors allows only the configured frontend                             0.01s  
+  ✓ readiness failure hides connection details                           0.01s  
+  ✓ list query rejects unbounded pages and unknown sort fields           0.01s  
+  ✓ foundation routes still exist and business routes are protected      0.01s  
+  ✓ no generic storage route is registered                               0.01s  
+
+   PASS  Tests\Feature\AuthenticationTest
+  ✓ cookie login returns identity and session without tokens             0.23s  
+  ✓ wrong password unknown identity and inactive account share the erro… 0.42s  
+  ✓ login requires a stateful frontend context                           0.19s  
+  ✓ bearer header never looks up a missing token table                   0.20s  
+  ✓ login is rate limited and malformed email does not crash the limite… 1.45s  
+  ✓ logout invalidates the session                                       0.20s  
+  ✓ revoked epoch cannot resume after reactivation                       0.21s  
+  ✓ no public registration or password reset token endpoint is added     0.23s  
+
+   PASS  Tests\Feature\BatchEightWorkspaceTest
+  ✓ academic capabilities follow the manage grant instead of the view g… 0.26s  
+  ✓ referenced labels do not disclose a record outside its own read sco… 0.23s  
+  ✓ student profiles keep user primary keys and read only actions        0.22s  
+  ✓ question capabilities keep manage and key scopes separate without s… 0.32s  
+  ✓ question summary uses version number even when valid historical ids… 0.24s  
+
+   PASS  Tests\Feature\BatchFiveGradingTest
+  ✓ submission automatically grades mcq and false and keeps manual ques… 0.51s  
+  ✓ unanswered objective questions get zero without inventing a boolean… 0.41s  
+  ✓ manual grades are scoped bounded and existing marks need reasoned c… 0.50s  
+  ✓ objective override is preserved by repeated automatic grading        0.44s  
+  ✓ live or voided attempts cannot be graded or calculated               0.46s  
+  ✓ full result calculation review and publication uses exact inputs     0.58s  
+  ✓ independent reviewer cannot be the calculator or any selected manua… 0.62s  
+  ✓ students never see unpublished scores scripts keys feedback or othe… 0.76s  
+  ✓ corrections do not rewrite published snapshot and replacement is at… 0.73s  
+  ✓ stale approved result cannot publish after new grade and expected s… 0.57s  
+  ✓ revocation hides the result and cannot resurrect an older publicati… 0.61s  
+  ✓ request changes preserves review and requires a new version          0.53s  
+  ✓ staff scope and answer script permissions do not borrow unrelated g… 0.73s  
+  ✓ repeated calculation is pinned and stale input arrays are never acc… 0.57s  
+  ✓ exact decimal band selection uses unrounded ratio and configured we… 0.54s  
+  ✓ matching per pair is supported without short answer ai grading       0.45s  
+  ✓ legacy backfill command is bounded repeatable and does not overwrit… 0.42s  
+  ✓ result calculation audit failure rolls back all result rows          0.53s  
+  ✓ reseeding preserves a deliberate publication grant revocation        0.30s  
+  ✓ selected manual grader is not independent even when someone else ca… 0.49s  
+  ✓ exact pairs and repeating fraction scores use the configured rules   0.69s  
+  ✓ mcq multiple choice uses exact sets not partial credit               0.45s  
+  ✓ failed replacement publication preserves the old visible result ato… 0.77s  
+  ✓ foreign grade inputs are rejected instead of being added to a resul… 0.79s  
+  ✓ earned published results remain owned after course completion and r… 0.67s  
+
+   PASS  Tests\Feature\BatchFourDeliveryTest
+  ✓ own schedule is metadata only and other roles cannot impersonate st… 0.39s  
+  ✓ start resume and fixed snapshot do not allocate duplicate attempts   0.45s  
+  ✓ live student dto never contains any answer key or bank metadata      0.40s  
+  ✓ all five answer types are normalized and resume round trips false    0.43s  
+  ✓ retry is idempotent and conflicting stale writes are rejected        0.49s  
+  ✓ invalid later answer rolls back the entire save batch                0.42s  
+  ✓ answer clear uses empty child relations without inventing an answer  0.44s  
+  ✓ cross student and cross question ids cannot change an answer         0.61s  
+  ✓ boundary time auto submits and never persists a late answer          0.43s  
+  ✓ submit is idempotent and terminal attempt cannot accept saves        0.49s  
+  ✓ attempt count precondition prevents a retry allocating a retake      0.48s  
+  ✓ window eligibility and current academic context are rechecked        0.42s  
+  ✓ late start deadline is capped by availability end                    0.34s  
+  ✓ expiry command works without a browser and is repeatable             0.38s  
+  ✓ monitor scope has no answers and void requires a reason              0.45s  
+  ✓ deadline audit failure rolls back closure and returns failure        0.41s  
+  ✓ no client timing author or status fields are accepted                0.42s  
+  ✓ single choice boolean and matching answer validation are strict      0.46s  
+  ✓ reseeding does not restore revoked delivery permission               0.36s  
+  ✓ new attempt blocks older batch unpublish and eligibility edit        0.40s  
+  ✓ answer whitespace is preserved and legacy grades freeze response in… 0.46s  
+  ✓ a deadline crossed during answer validation commits only expiry      0.43s  
+  ✓ a revoked capability cannot borrow a global role scope               0.37s  
+  ✓ save audit failure rolls back normalized answer changes              0.39s  
+
+   PASS  Tests\Feature\BatchSevenRecoveryTest
+  ✓ api guest without json accept receives json 401 instead of a missin… 0.19s  
+  ✓ recovery metadata is global and denied to all other proposal roles   0.25s  
+  ✓ direct global view grant reads evidence without authorizing recover… 0.21s  
+  ✓ signed summary exposes only safe counts and rejects tampered proof   0.19s  
+  ✓ manifest signature and key rotation do not silently accept modified… 0.21s  
+  ✓ invalid evidence path is rejected                                    0.20s  
+  ✓ ordered insert digests cover empty tables and escaped unicode data   0.20s  
+  ✓ native failure marks run failed removes option files and releases m… 0.74s  
+  ✓ empty native dump is not registered as a successful backup           0.43s  
+  ✓ invalid or production restore target is refused before native execu… 0.22s  
+  ✓ production readiness rejects insecure configuration without leaking… 0.46s  
+  ✓ verification commands validate required identifiers                  0.20s  
+
+   PASS  Tests\Feature\BatchSixOperationsTest
+  ✓ selector endpoints apply scope and publication rechecks changed sco… 0.27s  
+  ✓ answer report options require the underlying grading capability      0.41s  
+  ✓ direct grant enforces its own scope and does not borrow a global ro… 0.24s  
+  ✓ direct grants require global manager and valid self profiles         0.20s  
+  ✓ role grant is not denied by removing a direct grant                  0.22s  
+  ✓ notifications are personal deduplicated and read is idempotent       0.21s  
+  ✓ target dimensions are intersected and retraction hides announcement  0.28s  
+  ✓ unit author cannot target another department or publish globally     0.20s  
+  ✓ examination release and reminder hooks never disclose keys or score… 0.35s  
+  ✓ reports use scoped permissions and export requires separate right    0.53s  
+  ✓ native exports are real formats and formula text is not executable   0.29s  
+  ✓ dashboard widgets follow underlying permissions and student ownersh… 0.39s  
+  ✓ notification failure rolls back release transaction                  0.35s  
+  ✓ restore refuses operational database without touching it             0.20s  
+
+   PASS  Tests\Feature\BatchThreeAuthoringTest
+  ✓ all five types use normalized keys and regular reads never expose t… 0.33s  
+  ✓ question append is immutable and stale edits are rejected            0.27s  
+  ✓ invalid keys and cross type fields do not leave partial questions    0.23s  
+  ✓ scope and capability must match and ownership prevents peer editing  0.28s  
+  ✓ category cycles cross course parents and duplicates are rejected     0.22s  
+  ✓ full independent review schedule publish unpublish and cancel seque… 0.34s  
+  ✓ unapproved or empty paper cannot be released and dates are validate… 0.27s  
+  ✓ reviewed papers are immutable and rejection requires new revision    0.40s  
+  ✓ draft optimistic concurrency and pinned question versions            0.35s  
+  ✓ eligibility checks enrollment membership and scope                   0.29s  
+  ✓ configuration is global write and scales are immutable versions      0.29s  
+  ✓ auditor sees metadata but paper and keys require separate capabilit… 0.28s  
+  ✓ seed is idempotent and preserves deliberate revocations              0.21s  
+  ✓ audit failure rolls back new question and keys                       0.22s  
+  ✓ attempt history blocks paper mutation revision clone release change… 0.28s  
+  ✓ unit scope union cannot bypass category course id filter             0.20s  
+  ✓ editor cannot review a paper created by someone else                 0.28s  
+  ✓ closed offering blocks release and eligibility even after approval   0.32s  
+  ✓ paper rejects wrong course duplicate logical question and stale sna… 0.31s  
+  ✓ review and key permissions cannot borrow a global scope from an unr… 0.27s  
+  ✓ later question changes do not leak prompt or keys into audit         0.19s  
+  ✓ incomplete legacy keys cannot enter new papers and invalid filters…  0.25s  
+  ✓ renaming a child category preserves omitted parent                   0.21s  
+
+   PASS  Tests\Feature\SchemaIntegrityTest
+  ✓ entire schema and readiness are available on mysql                   0.13s  
+  ✓ reference seeding is repeatable and has no accounts or automatic gr… 0.06s  
+  ✓ profile primary key and normalized student relationship work         0.05s  
+  ✓ duplicate course enrollment is rejected by mysql                     0.05s  
+  ✓ orphan student profile is rejected by mysql                          0.03s  
+  ✓ referenced student cannot be deleted                                 0.05s  
+  ✓ duplicate attempt number is rejected by mysql                        0.05s  
+  ✓ zero duration is rejected by an enforced check constraint            0.04s  
+  ✓ negative question mark is rejected by mysql                          0.06s  
+  ✓ reversed academic dates are rejected by mysql                        0.01s  
+  ✓ duplicate response is rejected by mysql                              0.05s  
+  ✓ linked result input does not switch to a later grade revision        0.06s  
+  ✓ sensitive authentication and key fields are hidden                   0.05s  
+  ✓ unreviewed mass assignment is rejected                               0.01s  
+  ✓ create administrator uses secret entry and audits without a passwor… 0.05s  
+  ✓ foundation verifier succeeds with seeded schema                      0.14s  
+
+   PASS  Tests\Feature\ScopeAndAuditTest
+  ✓ department and college scope lists and direct ids do not leak other… 0.26s  
+  ✓ permission cannot borrow a global scope from a different role        0.24s  
+  ✓ student only sees own profile and enrollments                        0.27s  
+  ✓ instructor scope uses assignments and does not reveal student email  0.23s  
+  ✓ unit manager cannot write to another unit even with valid foreign k… 0.24s  
+  ✓ audit is read only scoped and retains deleted association evidence   0.29s  
+  ✓ unit scoped officer can enroll only a student with matching members… 0.23s  
+
+  Tests:    170 passed (1373 assertions)
+  Duration: 57.73s
+

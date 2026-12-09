@@ -1,0 +1,4 @@
+PHP scripts/lint.php: Linted 166 PHP files; 0 failures.
+Laravel Pint --test --no-interaction: passed.
+Composer validate --strict: composer.json is valid.
+Checks executed on PHP 8.4.23 in the preparation environment.

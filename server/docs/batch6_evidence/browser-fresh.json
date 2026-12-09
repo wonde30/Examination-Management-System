@@ -1,0 +1,10 @@
+{
+  "admin_login_and_reports": true,
+  "real_csv_xlsx_pdf_downloads": true,
+  "student_login": true,
+  "student_privileged_navigation_hidden": true,
+  "student_direct_route_forbidden": true,
+  "mobile_390px_without_horizontal_overflow": true,
+  "uncaught_javascript_errors": [],
+  "browser": "131.0.6778.204"
+}

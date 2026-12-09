@@ -1,0 +1,9 @@
+
+   INFO  Seeding database.  
+
+  Database\Seeders\ExaminationReferenceSeeder ........................ RUNNING  
+  Database\Seeders\ExaminationReferenceSeeder ..................... 40 ms DONE  
+
+  Database\Seeders\BatchTwoPermissionsSeeder ......................... RUNNING  
+  Database\Seeders\BatchTwoPermissionsSeeder ...................... 76 ms DONE  
+

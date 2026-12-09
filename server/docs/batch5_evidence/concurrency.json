@@ -1,0 +1,8 @@
+{
+  "separate_php_processes_real_mysql": true,
+  "automatic_retry_creates_only_one_grade_revision_per_objective_response": true,
+  "distinct_graders_same_manual_revision_one_accept_one_conflict": true,
+  "distinct_calculators_same_result_version_one_accept_one_conflict": true,
+  "old_repeatable_read_snapshot_cannot_publish_after_grade_correction": true,
+  "load_or_throughput_certification": false
+}

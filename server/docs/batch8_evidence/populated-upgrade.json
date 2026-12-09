@@ -1,0 +1,16 @@
+{
+    "passed": true,
+    "table_count": 73,
+    "preserved_rows": 468,
+    "all_table_rows_and_hashes_preserved": true,
+    "app_key_preserved": true,
+    "included_data": [
+        "populated academic chain",
+        "hashed user credentials and auth_version",
+        "direct unit permission grant",
+        "deliberately revoked role grant",
+        "false question key and version",
+        "audit history",
+        "backup history"
+    ]
+}

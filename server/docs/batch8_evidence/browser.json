@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "All eight structural resource screens created valid records through Vue forms",
+    "Account, profiles, admission, membership, enrollment and instructor assignment created through real cookie-authenticated API",
+    "Instructor role assigned after profile creation",
+    "Duplicate association refused with draft retained",
+    "Confirmed association removal and recreation",
+    "All five question types authored and previewed; HTML escaped",
+    "Version history, false answer keys and stale-version conflict preserve contracts",
+    "390px layouts contain table scrolling without page overflow",
+    "Student self scope, read-only profile and account/question route denial"
+  ],
+  "uncaught_errors": [],
+  "browser": "156.0.8078.47",
+  "resources_created": 14,
+  "question_types_created": 5
+}

@@ -1,0 +1,13 @@
+{
+  "dry_run_no_mutation": true,
+  "installed_files_byte_equal": 49,
+  "repeat_idempotent": true,
+  "server_and_client_environments_preserved": true,
+  "untouched_baseline_model_edit_refused": true,
+  "both_dependency_lock_edits_refused": true,
+  "migration_edit_refused": true,
+  "crlf_equivalence": true,
+  "symlink_refused": true,
+  "frontend_conflict_prevents_backend_mutation": true,
+  "protected_baseline_files": 461
+}

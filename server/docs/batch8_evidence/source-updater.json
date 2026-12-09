@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "dry run made no mutations",
+    "all patch bytes installed; both actual environment files preserved",
+    "repeat application is an idempotent no-op",
+    "no mutation on customization: server/composer.lock",
+    "no mutation on customization: client/package-lock.json",
+    "no mutation on customization: server/app/Models/User.php",
+    "no mutation on customization: server/database/migrations/2026_10_27_020000_create_direct_permission_grants.php",
+    "no mutation on customization: client/src/router.ts",
+    "symlinked source refused",
+    "CRLF source accepted"
+  ]
+}

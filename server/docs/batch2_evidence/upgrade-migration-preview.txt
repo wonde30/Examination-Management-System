@@ -1,0 +1,12 @@
+
+   INFO  Running migrations.  
+
+  2026_10_27_010000_add_auth_version_to_users_table ..........................  
+  ⇂ alter table `users` add `auth_version` int unsigned not null default '1'  
+  ⇂ ALTER TABLE `users` ADD CONSTRAINT `ck_users_auth_version` CHECK (auth_version > 0)  
+  2026_10_27_010001_create_audit_log_units_table .............................  
+  ⇂ create table `audit_log_units` (`id` bigint unsigned not null auto_increment primary key, `audit_log_id` bigint unsigned not null, `academic_unit_id` bigint unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci' engine = InnoDB  
+  ⇂ alter table `audit_log_units` add unique `uq_audit_scope`(`audit_log_id`, `academic_unit_id`)  
+  ⇂ alter table `audit_log_units` add constraint `fk_audit_scope_log` foreign key (`audit_log_id`) references `audit_logs` (`id`) on delete restrict on update restrict  
+  ⇂ alter table `audit_log_units` add constraint `fk_audit_scope_unit` foreign key (`academic_unit_id`) references `academic_units` (`id`) on delete restrict on update restrict  
+

@@ -1,0 +1,10 @@
+{
+    "baseline_migrations": 71,
+    "combined_migrations": 72,
+    "unchanged_domain_tables_fingerprinted": 59,
+    "existing_domain_row_fingerprints_preserved": true,
+    "password_app_key_and_nondefault_auth_version_preserved": true,
+    "original_audit_row_preserved": true,
+    "prior_deliberate_grant_revocation_preserved": true,
+    "new_capabilities_installed": true
+}

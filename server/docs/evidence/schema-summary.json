@@ -1,0 +1,12 @@
+{
+    "php": "8.4.23",
+    "laravel": "13.38.0",
+    "mysql": "8.4.6",
+    "counts": {
+        "PRIMARY KEY": 70,
+        "UNIQUE": 51,
+        "FOREIGN KEY": 94,
+        "CHECK": 24
+    },
+    "table_count": 70
+}

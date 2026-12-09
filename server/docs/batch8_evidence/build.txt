@@ -1,0 +1,32 @@
+
+> wu-examination-client@1.0.0 build
+> npm run type-check && vite build
+
+
+> wu-examination-client@1.0.0 type-check
+> vue-tsc --noEmit
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 2053 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                0.47 kB │ gzip:  0.30 kB
+dist/assets/index-BcCvb9IJ.css                                                25.69 kB │ gzip:  5.66 kB
+dist/assets/refresh-cw-CYFKqlHc.js                                             0.34 kB │ gzip:  0.24 kB
+dist/assets/StatusPage-Dh3c2qLh.js                                             0.68 kB │ gzip:  0.46 kB
+dist/assets/DataState.vue_vue_type_script_setup_true_lang-BlxAO-98.js          1.05 kB │ gzip:  0.63 kB
+dist/assets/AcademicHubPage-LulovWno.js                                        2.00 kB │ gzip:  1.04 kB
+dist/assets/DashboardPage-B-tBMbAJ.js                                          2.13 kB │ gzip:  1.21 kB
+dist/assets/NotificationsPage-KIlaxrpQ.js                                      2.38 kB │ gzip:  1.30 kB
+dist/assets/LoginPage-QSh8dSby.js                                              2.89 kB │ gzip:  1.49 kB
+dist/assets/ReferencePicker.vue_vue_type_script_setup_true_lang-Cf5TSn2K.js    3.76 kB │ gzip:  1.71 kB
+dist/assets/ReportsPage-DqIdzL1q.js                                            5.93 kB │ gzip:  2.59 kB
+dist/assets/AnnouncementsPage-CBaophSo.js                                      5.96 kB │ gzip:  2.35 kB
+dist/assets/BackupsPage-Bm_mjdqZ.js                                            6.14 kB │ gzip:  2.70 kB
+dist/assets/AccessPage-Bhbw5mbl.js                                             6.77 kB │ gzip:  2.61 kB
+dist/assets/AcademicResourcePage-DR9upLpe.js                                  11.81 kB │ gzip:  4.54 kB
+dist/assets/AccountsPage-yvORODIy.js                                          13.42 kB │ gzip:  4.59 kB
+dist/assets/QuestionBankPage-BzWFOTNF.js                                      26.88 kB │ gzip:  8.04 kB
+dist/assets/index-DQ166Eeg.js                                                187.75 kB │ gzip: 70.62 kB
+✓ built in 2.57s

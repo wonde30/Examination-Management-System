@@ -1,0 +1,7 @@
+{
+  "checked_on": "2026-10-27",
+  "command": "composer audit --locked --no-interaction --format=json",
+  "exit_code": 0,
+  "advisories": [],
+  "abandoned": []
+}

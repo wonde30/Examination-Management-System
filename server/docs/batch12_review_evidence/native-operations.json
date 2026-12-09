@@ -1,0 +1,15 @@
+{
+    "passed": true,
+    "probe_final_responses_verified": 20,
+    "probe_final_save_revision": 5,
+    "scheduler_invocation_ms": 6178.35,
+    "disconnected_attempt_auto_submitted": true,
+    "scheduler_heartbeat_recorded": true,
+    "native_backup_ms": 4143.52,
+    "native_restore_and_verification_ms": 7672.32,
+    "restore_table_count": 73,
+    "restore_snapshot_rows": 1655,
+    "tampered_restore_failed_and_replaced_previous_proof": true,
+    "rbac_matrix_pairs": 856,
+    "rpo_rto_approved": false
+}

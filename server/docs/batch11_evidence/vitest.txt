@@ -1,0 +1,13 @@
+
+> wu-examination-client@1.0.0 test
+> vitest run --testTimeout=60000
+
+
+ RUN  v4.1.12 /workspace/scratch/8b13a8a19483/output/WU_Examination_Batch11/combined/client
+
+
+ Test Files  21 passed (21)
+      Tests  94 passed (94)
+   Start at  23:57:41
+   Duration  4.00s (transform 3.44s, setup 0ms, import 6.56s, tests 1.54s, environment 12.18s)
+

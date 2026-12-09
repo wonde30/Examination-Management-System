@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:8000/api/v1
+
+### Process liveness — expected 200
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Database/basic-schema readiness — expected 200 after setup
+GET {{baseUrl}}/ready
+Accept: application/json
+
+### Unknown resource — expected safe JSON 404
+GET {{baseUrl}}/not-a-resource
+Accept: application/json

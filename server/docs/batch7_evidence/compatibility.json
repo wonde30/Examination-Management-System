@@ -1,0 +1,9 @@
+{
+  "unchanged_migration_files": 72,
+  "new_migrations": 0,
+  "schema_tables": 72,
+  "composer_manifest_and_lock_identical": true,
+  "npm_manifest_and_lock_identical": true,
+  "protected_files": 461,
+  "patch_files": 49
+}

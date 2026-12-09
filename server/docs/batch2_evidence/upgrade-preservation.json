@@ -1,0 +1,9 @@
+{
+    "original_migrations_applied": 69,
+    "combined_migrations_applied": 71,
+    "existing_ids_password_hash_and_app_key_preserved": true,
+    "academic_question_attempt_response_counts_preserved": true,
+    "pre_batch2_audit_row_preserved": true,
+    "new_auth_version_default_is_one": true,
+    "existing_administrator_capability_bootstrapped": true
+}

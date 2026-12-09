@@ -1,0 +1,12 @@
+{
+  "prior_packages_unchanged": 108,
+  "new_packages": {
+    "dompdf/dompdf": "v3.1.6",
+    "dompdf/php-font-lib": "1.0.2",
+    "dompdf/php-svg-lib": "1.0.2",
+    "masterminds/html5": "2.12.0",
+    "sabberworm/php-css-parser": "v9.5.0"
+  },
+  "original_migrations_unchanged": 71,
+  "patch_files": 62
+}

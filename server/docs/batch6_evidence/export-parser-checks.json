@@ -1,0 +1,8 @@
+{
+  "pdf_pages": 2,
+  "ethiopic_text_extracts": true,
+  "xlsx_rows": 36,
+  "xlsx_parses": true,
+  "xlsx_no_formula_nodes": true,
+  "pdf_visual_inspection": "Rendered pages inspected; repeated headers, English and Ethiopic glyphs verified."
+}

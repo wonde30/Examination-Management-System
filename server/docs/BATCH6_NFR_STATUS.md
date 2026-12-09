@@ -1,0 +1,6 @@
+# Batch 6 nonfunctional status
+Server-side scoped authorization, session-cookie authentication, validation, transactional database effects, immutable earlier grading/result histories, private native backup files, export escaping and bounded extraction are implemented and tested. The SPA supplies typed contracts, lazy routes, permission-driven menus, responsive layout, focus/labels and explicit loading/empty/error/success states.
+
+The two new grant relations preserve third-normal-form key dependencies and unique relation pairs; earlier schema definitions are untouched. Reports join roster identity in one query but related response/result extraction still has per-attempt work. Announcement audience evaluation checks candidates individually. These bounded implementation choices require profiling and additional query optimization for production-scale workloads; no query-count/load benchmark is claimed.
+
+Operational limits and external-process failure boundaries are documented. Production secure cookies/HTTPS, CORS/session-domain configuration, restricted MySQL grants, schedulers, offsite backups, retention, monitoring, accessibility review, device coverage, RTO/RPO and UAT must be validated for the actual deployment. See BATCH6_VERIFICATION.md for measured evidence rather than assumed compliance.

@@ -1,0 +1,79 @@
+
+   INFO  Preparing database.  
+
+  Creating migration table ...................................... 21.17ms DONE
+
+   INFO  Running migrations.  
+
+  2026_10_27_000001_create_users_table .......................... 24.12ms DONE
+  2026_10_27_000002_create_roles_table .......................... 26.89ms DONE
+  2026_10_27_000003_create_permissions_table .................... 13.44ms DONE
+  2026_10_27_000004_create_permission_role_table ................ 62.63ms DONE
+  2026_10_27_000005_create_role_user_table ...................... 63.92ms DONE
+  2026_10_27_000006_create_academic_unit_types_table ............ 16.67ms DONE
+  2026_10_27_000007_create_academic_units_table ................. 62.98ms DONE
+  2026_10_27_000008_create_user_unit_scopes_table ............... 60.29ms DONE
+  2026_10_27_000009_create_programs_table ....................... 32.69ms DONE
+  2026_10_27_000010_create_academic_years_table ................. 31.03ms DONE
+  2026_10_27_000011_create_semesters_table ...................... 52.94ms DONE
+  2026_10_27_000012_create_courses_table ........................ 31.10ms DONE
+  2026_10_27_000013_create_program_courses_table ................ 53.80ms DONE
+  2026_10_27_000014_create_sections_table ....................... 59.61ms DONE
+  2026_10_27_000015_create_student_profiles_table ............... 30.86ms DONE
+  2026_10_27_000016_create_instructor_profiles_table ............ 31.53ms DONE
+  2026_10_27_000017_create_student_program_enrollments_table .... 57.48ms DONE
+  2026_10_27_000018_create_section_memberships_table ............ 82.61ms DONE
+  2026_10_27_000019_create_course_offerings_table ............... 92.59ms DONE
+  2026_10_27_000020_create_course_enrollments_table ............. 69.98ms DONE
+  2026_10_27_000021_create_instructor_assignments_table ......... 61.49ms DONE
+  2026_10_27_000022_create_question_categories_table ............ 56.19ms DONE
+  2026_10_27_000023_create_question_types_table ................. 14.74ms DONE
+  2026_10_27_000024_create_questions_table ...................... 51.36ms DONE
+  2026_10_27_000025_create_question_versions_table .............. 80.06ms DONE
+  2026_10_27_000026_create_question_options_table ............... 70.81ms DONE
+  2026_10_27_000027_create_question_choice_settings_table ....... 28.54ms DONE
+  2026_10_27_000028_create_question_choice_keys_table ........... 27.66ms DONE
+  2026_10_27_000029_create_question_boolean_keys_table .......... 25.69ms DONE
+  2026_10_27_000030_create_question_matching_settings_table ..... 24.61ms DONE
+  2026_10_27_000031_create_matching_left_items_table ............ 59.99ms DONE
+  2026_10_27_000032_create_matching_right_items_table ........... 68.22ms DONE
+  2026_10_27_000033_create_matching_keys_table .................. 80.00ms DONE
+  2026_10_27_000034_create_grading_scales_table ................. 33.01ms DONE
+  2026_10_27_000035_create_grading_bands_table .................. 54.88ms DONE
+  2026_10_27_000036_create_examination_types_table .............. 15.01ms DONE
+  2026_10_27_000037_create_examinations_table ................... 68.89ms DONE
+  2026_10_27_000038_create_examination_revisions_table ......... 320.32ms DONE
+  2026_10_27_000039_create_examination_questions_table ......... 105.40ms DONE
+  2026_10_27_000040_create_examination_reviews_table ............ 52.38ms DONE
+  2026_10_27_000041_create_examination_eligibilities_table ..... 109.28ms DONE
+  2026_10_27_000042_create_examination_attempts_table .......... 185.01ms DONE
+  2026_10_27_000043_create_attempt_questions_table .............. 97.09ms DONE
+  2026_10_27_000044_create_responses_table ...................... 57.85ms DONE
+  2026_10_27_000045_create_response_texts_table ................. 35.94ms DONE
+  2026_10_27_000046_create_response_booleans_table .............. 39.45ms DONE
+  2026_10_27_000047_create_response_choices_table ............... 68.86ms DONE
+  2026_10_27_000048_create_response_matches_table .............. 121.80ms DONE
+  2026_10_27_000049_create_grade_revisions_table ................ 99.86ms DONE
+  2026_10_27_000050_create_results_table ........................ 32.62ms DONE
+  2026_10_27_000051_create_result_versions_table ................ 81.38ms DONE
+  2026_10_27_000052_create_result_version_grades_table .......... 63.12ms DONE
+  2026_10_27_000053_create_result_reviews_table ................. 65.96ms DONE
+  2026_10_27_000054_create_result_publications_table ........... 196.85ms DONE
+  2026_10_27_000055_create_announcements_table .................. 61.03ms DONE
+  2026_10_27_000056_create_announcement_roles_table ............. 57.38ms DONE
+  2026_10_27_000057_create_announcement_units_table ............. 56.41ms DONE
+  2026_10_27_000058_create_announcement_courses_table ........... 66.26ms DONE
+  2026_10_27_000059_create_user_notifications_table ............ 102.00ms DONE
+  2026_10_27_000100_create_audit_logs_table ..................... 51.37ms DONE
+  2026_10_27_000101_create_system_settings_table ................ 30.77ms DONE
+  2026_10_27_000102_create_backup_runs_table .................... 91.23ms DONE
+  2026_10_27_000103_create_password_reset_tokens_table ........... 9.66ms DONE
+  2026_10_27_000104_create_sessions_table ....................... 28.00ms DONE
+  2026_10_27_000105_create_cache_table ........................... 7.53ms DONE
+  2026_10_27_000106_create_cache_locks_table .................... 10.54ms DONE
+  2026_10_27_000107_create_jobs_table ........................... 20.06ms DONE
+  2026_10_27_000108_create_job_batches_table .................... 10.29ms DONE
+  2026_10_27_000109_create_failed_jobs_table .................... 26.48ms DONE
+  2026_10_27_010000_add_auth_version_to_users_table ............. 99.52ms DONE
+  2026_10_27_010001_create_audit_log_units_table ............... 104.24ms DONE
+

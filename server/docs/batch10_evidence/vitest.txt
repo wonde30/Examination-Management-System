@@ -1,0 +1,86 @@
+
+> wu-examination-client@1.0.0 test
+> vitest run --testTimeout=60000 --reporter=verbose
+
+
+ RUN  v4.1.12 /workspace/scratch/8b13a8a19483/output/WU_Examination_Batch10/combined/client
+
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > keeps edits made during an older in-flight save and advances only acknowledged revisions 5ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > retries an uncertain batch byte-for-byte before sending a newer local draft 2ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > splits more than fifty changed questions into serialized bounded batches 5ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > does not acknowledge a malformed/partial acknowledgement 2ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > treats accepted=false as a closed save rather than HTTP success 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > preserves false and whitespace in actual save payloads 0ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > does not rebase and overwrite a conflicting tab without explicit choices 2ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > can accept the newer server answer without sending an overwrite 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > uses a monotonic clock and cannot save after its displayed deadline 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > honors Retry-After without automatic replay 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > flushes every acknowledged answer before submitting an empty-body request 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > does not submit if a pending save fails 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > keeps editing paused after an uncertain submission and retries only deliberately 0ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > clears protected data on authorization failure and ignores a late result after disposal 1ms
+ ✓ src/lib/attemptSession.test.ts > Serialized examination save protocol > refreshes CSRF explicitly before replaying the original save batch 0ms
+ ✓ src/lib/attemptSession.test.ts > bounds encoded request size as well as question count for long answers 55ms
+ ✓ src/components/DataState.test.ts > resource states > announces loading 64ms
+ ✓ src/components/DataState.test.ts > resource states > emits a retry without fabricating data 15ms
+ ✓ src/components/DataState.test.ts > resource states > shows a meaningful empty state 4ms
+ ✓ src/components/DataState.test.ts > resource states > renders only the successful slot 57ms
+ ✓ src/components/QuestionEditor.test.ts > Question editor integration > retains the draft on a version conflict and submits its original expected version 137ms
+ ✓ src/components/ExamSettingsForm.test.ts > Draft settings boundary > never renders or sends instructions absent from the protected DTO 135ms
+ ✓ src/components/RecoveryVerification.test.ts > RecoveryVerification > shows verified counts without claiming continuing production health 66ms
+ ✓ src/components/RecoveryVerification.test.ts > RecoveryVerification > explains missing legacy evidence 9ms
+ ✓ src/components/RecoveryVerification.test.ts > RecoveryVerification > supports retry after a failed request 22ms
+ ✓ src/components/RecoveryVerification.test.ts > RecoveryVerification > ignores a stale response after selecting another run 12ms
+ ✓ src/components/RecoveryVerification.test.ts > RecoveryVerification > does not invent row counts when a recheck is unavailable 7ms
+ ✓ src/components/QuestionEditor.test.ts > Question editor integration > escapes authored HTML in the preview 30ms
+ ✓ src/components/ExamSettingsForm.test.ts > Draft settings boundary > keeps unsaved values after a stale-token conflict 32ms
+ ✓ src/pages/ExaminationDetailPage.test.ts > Examination workspace authorization > does not mount restricted paper, reviews, settings or eligibility without record capabilities 77ms
+ ✓ src/pages/ExaminationDetailPage.test.ts > Examination workspace authorization > requires paper visibility for the informed-review UI even with a review capability 34ms
+ ✓ src/pages/AcademicResourcePage.test.ts > Scoped academic screen actions > uses each record capability instead of promoting a general manage grant 194ms
+ ✓ src/pages/AcademicResourcePage.test.ts > Scoped academic screen actions > shows a retriable service error without a fabricated empty result 26ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > converts explicit East Africa Time independently from workstation timezone 5ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > rejects invalid calendar/time input 2ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > preserves null/microsecond concurrency tokens and omits restricted instructions 2ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > pins exact question version IDs and preserves decimal marks 1ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > refuses duplicate logical questions even with different version IDs 0ms
+ ✓ src/lib/examinations.test.ts > Examination API contracts > refuses invalid marks and empty papers before mutation 1ms
+ ✓ src/lib/questions.test.ts > Question authoring contract > sends only the selected type fields for all five types 9ms
+ ✓ src/lib/questions.test.ts > Question authoring contract > revisions carry the base version and never retarget the category 1ms
+ ✓ src/lib/questions.test.ts > Question authoring contract > preserves false boolean keys 1ms
+ ✓ src/lib/questions.test.ts > Question authoring contract > converts database matching IDs into one-based positions 2ms
+ ✓ src/lib/questions.test.ts > Question authoring contract > rejects incomplete keys and unexpected right reuse 1ms
+ ✓ src/components/ReferencePicker.test.ts > Reference selectors > loads later pages and keeps a selected option from another page 90ms
+ ✓ src/components/ReferencePicker.test.ts > Reference selectors > does not request a reference without its read permission 10ms
+ ✓ src/components/StudentAnswer.test.ts > Student answer controls > emits a JSON boolean false rather than a false string or empty value 40ms
+ ✓ src/components/StudentAnswer.test.ts > Student answer controls > preserves exact typed whitespace and renders text without HTML execution 12ms
+ ✓ src/components/StudentAnswer.test.ts > Student answer controls > emits only displayed matching item IDs and permits a partial answer 16ms
+ ✓ src/components/StudentAnswer.test.ts > Student answer controls > uses single-option MCQ arrays and disables controls when editing is paused 33ms
+ ✓ src/components/ReferencePicker.test.ts > Reference selectors > ignores an in-flight response after unmount 11ms
+ ✓ src/stores/auth.test.ts > cookie authentication lifecycle > deduplicates simultaneous identity bootstrap requests 7ms
+ ✓ src/stores/auth.test.ts > cookie authentication lifecycle > requests CSRF cookie before login and never creates a token store 1ms
+ ✓ src/stores/auth.test.ts > cookie authentication lifecycle > network failure is not treated as successful anonymous bootstrap 2ms
+ ✓ src/lib/access.test.ts > capability and scope stay together > does not borrow global scope from an unrelated role 2ms
+ ✓ src/lib/access.test.ts > capability and scope stay together > accepts only the scope on the matching direct grant 0ms
+ ✓ src/lib/access.test.ts > capability and scope stay together > anonymous context never permits actions 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects https://evil.test 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects //evil.test 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects /%2f%2fevil.test 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects /%252f%252fevil.test 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects /\evil.test 0ms
+ ✓ src/lib/access.test.ts > redirect handling > rejects /login 0ms
+ ✓ src/lib/access.test.ts > redirect handling > preserves an internal report query 0ms
+ ✓ src/lib/access.test.ts > Route permission lifecycle > requires both permissions on an all-required route 0ms
+ ✓ src/lib/access.test.ts > Route permission lifecycle > preserves capability-specific global scope and fails closed on empty metadata 0ms
+ ✓ src/lib/access.test.ts > Route permission lifecycle > lets mandatory security redirects clear in-memory drafts 0ms
+ ✓ src/lib/access.test.ts > requires self scope on student delivery routes instead of accepting an unrelated global grant 0ms
+ ✓ src/lib/access.test.ts > lands a monitoring-only account in its first authorized workspace instead of an unavailable dashboard 0ms
+ ✓ src/pages/ExaminationConfigurationPage.test.ts > Grading-scale version continuation > strips stored band IDs when preparing the next immutable scale version 131ms
+ ✓ src/academic.test.ts > Academic form contracts > covers all fourteen backend resources without conflating profile IDs 3ms
+ ✓ src/academic.test.ts > Academic form contracts > does not retarget historical associations on edit 0ms
+ ✓ src/academic.test.ts > Academic form contracts > keeps explicit false and null values 1ms
+
+ Test Files  15 passed (15)
+      Tests  73 passed (73)
+   Start at  22:55:41
+   Duration  4.83s (transform 4.15s, setup 0ms, import 7.64s, tests 1.44s, environment 14.60s)
+

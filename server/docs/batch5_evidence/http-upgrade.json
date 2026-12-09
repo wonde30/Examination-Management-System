@@ -1,0 +1,21 @@
+{
+  "mode": "upgrade",
+  "checks": {
+    "real_cookie_csrf_authentication": true,
+    "submission_auto_grades_objectives": true,
+    "manual_grading": true,
+    "exact_decimal_result_calculation": true,
+    "unpublished_result_hidden": true,
+    "self_approval_rejected": true,
+    "independent_review_and_publication": true,
+    "student_dto_hides_answers_feedback_and_keys": true,
+    "correction_history_preserved": true,
+    "automatic_retry_preserves_corrections": true,
+    "published_snapshot_stays_pinned": true,
+    "atomic_replacement_publishes_new_version": true,
+    "revocation_hides_result": true,
+    "student_cannot_read_staff_script": true,
+    "logout_revokes_identity": true
+  },
+  "credentials_and_cookies_omitted": true
+}

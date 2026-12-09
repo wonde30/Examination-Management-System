@@ -1,0 +1,7 @@
+
+  2026-10-27 21:33:10 Running ['artisan' exam:expire-attempts --limit=1000]  149.24ms DONE
+  ⇂ '/workspace/scratch/8b13a8a19483/tmp/batch9_runtime/root/usr/bin/php8.4' 'artisan' exam:expire-attempts --limit=1000 > '/dev/null' 2>&1  
+  2026-10-27 21:33:10 Running ['artisan' exam:dispatch-reminders]  166.38ms DONE
+  ⇂ '/workspace/scratch/8b13a8a19483/tmp/batch9_runtime/root/usr/bin/php8.4' 'artisan' exam:dispatch-reminders > '/dev/null' 2>&1  
+  2026-10-27 21:33:10 Running [operations.scheduler-heartbeat] ... 2.98ms DONE
+

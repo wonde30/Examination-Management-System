@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_input_sha256": "9bb1a581bd96f43c5d538ba976f12e90dfa069a9e11b0f8c1a7b4ce8e645c45b",
+  "unchanged_migrations": 72,
+  "unchanged_manifests_locks": 4,
+  "original_fr_statements": 38,
+  "acceptance_register_byte_identical": true,
+  "all_fr_test_source_references_exist": true,
+  "actual_university_uat_executed": false
+}

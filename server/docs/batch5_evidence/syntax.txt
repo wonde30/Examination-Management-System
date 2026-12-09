@@ -1,0 +1,4 @@
+PHP 8.4.23: scripts/lint.php completed with 261 PHP files and zero failures.
+Standalone apply-batch5.php syntax checked separately.
+Laravel Pint --test: passed.
+Composer validate --strict --no-check-publish: valid.

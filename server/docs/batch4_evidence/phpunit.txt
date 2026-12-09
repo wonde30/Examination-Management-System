@@ -1,0 +1,139 @@
+PHPUnit 12.5.42 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.23
+Configuration: <verification-workspace>/output/WU_Examination_Batch4/combined/server/phpunit.xml
+
+...............................................................  63 / 110 ( 57%)
+...............................................                 110 / 110 (100%)
+
+Time: 00:27.486, Memory: 66.50 MB
+
+Academic Management (Tests\Feature\AcademicManagement)
+ ✔ Admin can provision an entire valid academic chain using the api
+ ✔ All academic lists and detail routes work with explicit payloads
+ ✔ Invalid hierarchy semester bounds and unknown fields are rejected
+ ✔ Used structural relationships cannot be retargeted
+ ✔ Curriculum and student membership are checked beyond foreign keys
+ ✔ Duplicate associations return conflict and referenced curriculum cannot be deleted
+ ✔ Closed offering rejects new enrollment and keeps existing history
+ ✔ Sort allowlist and pagination never generate an unknown column query
+
+Accounts And Access (Tests\Feature\AccountsAndAccess)
+ ✔ Admin can create update and deactivate an account
+ ✔ Account payload cannot mass assign roles or verification
+ ✔ Student cannot list or mutate accounts and existence is not leaked
+ ✔ Password reset uses hashing revokes all sessions and does not audit the secret
+ ✔ Self deactivation and removal of last manager are blocked atomically
+ ✔ Core admin grants cannot be removed
+ ✔ Scopes are validated against the eight actor responsibilities
+ ✔ Reseeding never restores revoked role permissions
+ ✔ Revocation is effective on the next request without relogin
+ ✔ Account edit permission alone cannot reset an administrator password
+
+Api Contract (Tests\Feature\ApiContract)
+ ✔ Liveness has json contract and a server generated request id
+ ✔ Unknown resource is safe json even without accept header
+ ✔ Method not allowed preserves allow header
+ ✔ Validation returns field errors without echoing input
+ ✔ Authentication and authorization failures are distinct
+ ✔ Server errors do not leak details when debug is enabled
+ ✔ Rate limit response keeps retry after
+ ✔ Configured named limiter is effective
+ ✔ Cors allows only the configured frontend
+ ✔ Readiness failure hides connection details
+ ✔ List query rejects unbounded pages and unknown sort fields
+ ✔ Foundation routes still exist and business routes are protected
+ ✔ No generic storage route is registered
+
+Authentication (Tests\Feature\Authentication)
+ ✔ Cookie login returns identity and session without tokens
+ ✔ Wrong password unknown identity and inactive account share the error
+ ✔ Login requires a stateful frontend context
+ ✔ Bearer header never looks up a missing token table
+ ✔ Login is rate limited and malformed email does not crash the limiter
+ ✔ Logout invalidates the session
+ ✔ Revoked epoch cannot resume after reactivation
+ ✔ No public registration or password reset token endpoint is added
+
+Batch Four Delivery (Tests\Feature\BatchFourDelivery)
+ ✔ Own schedule is metadata only and other roles cannot impersonate students
+ ✔ Start resume and fixed snapshot do not allocate duplicate attempts
+ ✔ Live student dto never contains any answer key or bank metadata
+ ✔ All five answer types are normalized and resume round trips false
+ ✔ Retry is idempotent and conflicting stale writes are rejected
+ ✔ Invalid later answer rolls back the entire save batch
+ ✔ Answer clear uses empty child relations without inventing an answer
+ ✔ Cross student and cross question ids cannot change an answer
+ ✔ Boundary time auto submits and never persists a late answer
+ ✔ Submit is idempotent and terminal attempt cannot accept saves
+ ✔ Attempt count precondition prevents a retry allocating a retake
+ ✔ Window eligibility and current academic context are rechecked
+ ✔ Late start deadline is capped by availability end
+ ✔ Expiry command works without a browser and is repeatable
+ ✔ Monitor scope has no answers and void requires a reason
+ ✔ Deadline audit failure rolls back closure and returns failure
+ ✔ No client timing author or status fields are accepted
+ ✔ Single choice boolean and matching answer validation are strict
+ ✔ Reseeding does not restore revoked delivery permission
+ ✔ New attempt blocks older batch unpublish and eligibility edit
+ ✔ Answer whitespace is preserved and legacy grades freeze response inputs
+ ✔ A deadline crossed during answer validation commits only expiry
+ ✔ A revoked capability cannot borrow a global role scope
+ ✔ Save audit failure rolls back normalized answer changes
+
+Batch Three Authoring (Tests\Feature\BatchThreeAuthoring)
+ ✔ All five types use normalized keys and regular reads never expose them
+ ✔ Question append is immutable and stale edits are rejected
+ ✔ Invalid keys and cross type fields do not leave partial questions
+ ✔ Scope and capability must match and ownership prevents peer editing
+ ✔ Category cycles cross course parents and duplicates are rejected
+ ✔ Full independent review schedule publish unpublish and cancel sequence
+ ✔ Unapproved or empty paper cannot be released and dates are validated
+ ✔ Reviewed papers are immutable and rejection requires new revision
+ ✔ Draft optimistic concurrency and pinned question versions
+ ✔ Eligibility checks enrollment membership and scope
+ ✔ Configuration is global write and scales are immutable versions
+ ✔ Auditor sees metadata but paper and keys require separate capabilities
+ ✔ Seed is idempotent and preserves deliberate revocations
+ ✔ Audit failure rolls back new question and keys
+ ✔ Attempt history blocks paper mutation revision clone release changes and eligibility changes
+ ✔ Unit scope union cannot bypass category course id filter
+ ✔ Editor cannot review a paper created by someone else
+ ✔ Closed offering blocks release and eligibility even after approval
+ ✔ Paper rejects wrong course duplicate logical question and stale snapshot
+ ✔ Review and key permissions cannot borrow a global scope from an unrelated role
+ ✔ Later question changes do not leak prompt or keys into audit
+ ✔ Incomplete legacy keys cannot enter new papers and invalid filters are rejected
+ ✔ Renaming a child category preserves omitted parent
+
+Normalization Contract (Tests\Unit\NormalizationContract)
+ ✔ Canonical schema has no comma separated answer or duplicated student fields
+
+Schema Integrity (Tests\Feature\SchemaIntegrity)
+ ✔ Entire schema and readiness are available on mysql
+ ✔ Reference seeding is repeatable and has no accounts or automatic grants
+ ✔ Profile primary key and normalized student relationship work
+ ✔ Duplicate course enrollment is rejected by mysql
+ ✔ Orphan student profile is rejected by mysql
+ ✔ Referenced student cannot be deleted
+ ✔ Duplicate attempt number is rejected by mysql
+ ✔ Zero duration is rejected by an enforced check constraint
+ ✔ Negative question mark is rejected by mysql
+ ✔ Reversed academic dates are rejected by mysql
+ ✔ Duplicate response is rejected by mysql
+ ✔ Linked result input does not switch to a later grade revision
+ ✔ Sensitive authentication and key fields are hidden
+ ✔ Unreviewed mass assignment is rejected
+ ✔ Create administrator uses secret entry and audits without a password
+ ✔ Foundation verifier succeeds with seeded schema
+
+Scope And Audit (Tests\Feature\ScopeAndAudit)
+ ✔ Department and college scope lists and direct ids do not leak other units
+ ✔ Permission cannot borrow a global scope from a different role
+ ✔ Student only sees own profile and enrollments
+ ✔ Instructor scope uses assignments and does not reveal student email
+ ✔ Unit manager cannot write to another unit even with valid foreign keys
+ ✔ Audit is read only scoped and retains deleted association evidence
+ ✔ Unit scoped officer can enroll only a student with matching membership
+
+OK (110 tests, 876 assertions)

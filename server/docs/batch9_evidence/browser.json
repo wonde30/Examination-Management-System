@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "Examination type, two immutable scale versions and typed operational rules configured through Vue",
+    "Draft creation converts explicit EAT to UTC and escapes instructions",
+    "Pinned historical question version, exact decimal total and stale-token conflict with retained composition",
+    "Scoped enrollment eligibility and creator review action denied",
+    "Independent reviewer reads exact paper without edit rights and requests changes",
+    "Requested changes create a new revision preserving paper bindings; independent approval and review history",
+    "Schedule, publication, unpublication and republication require explicit confirmed commands",
+    "Confirmed cancellation closes an unused draft while retaining its history",
+    "390px layouts contain controls and long content without page overflow",
+    "Metadata-only actor cannot fetch paper, read instructions or use create route",
+    "Student preparation routes and navigation denied",
+    "Revoked session clears a dirty draft and redirects to login without a discard-blocking prompt"
+  ],
+  "browser": "156.0.8078.47",
+  "uncaught_errors": []
+}

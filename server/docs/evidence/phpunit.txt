@@ -1,0 +1,46 @@
+PHPUnit 12.5.42 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.23
+Configuration: /workspace/scratch/8b13a8a19483/output/WU_Examination_Batch1/server/phpunit.xml
+
+..............................                                    30 / 30 (100%)
+
+Time: 00:04.833, Memory: 56.50 MB
+
+Api Contract (Tests\Feature\ApiContract)
+ ✔ Liveness has json contract and a server generated request id
+ ✔ Unknown resource is safe json even without accept header
+ ✔ Method not allowed preserves allow header
+ ✔ Validation returns field errors without echoing input
+ ✔ Authentication and authorization failures are distinct
+ ✔ Server errors do not leak details when debug is enabled
+ ✔ Rate limit response keeps retry after
+ ✔ Configured named limiter is effective
+ ✔ Cors allows only the configured frontend
+ ✔ Readiness failure hides connection details
+ ✔ List query rejects unbounded pages and unknown sort fields
+ ✔ Only foundation api routes are published
+ ✔ No generic storage route is registered
+
+Normalization Contract (Tests\Unit\NormalizationContract)
+ ✔ Canonical schema has no comma separated answer or duplicated student fields
+
+Schema Integrity (Tests\Feature\SchemaIntegrity)
+ ✔ Entire schema and readiness are available on mysql
+ ✔ Reference seeding is repeatable and has no accounts or automatic grants
+ ✔ Profile primary key and normalized student relationship work
+ ✔ Duplicate course enrollment is rejected by mysql
+ ✔ Orphan student profile is rejected by mysql
+ ✔ Referenced student cannot be deleted
+ ✔ Duplicate attempt number is rejected by mysql
+ ✔ Zero duration is rejected by an enforced check constraint
+ ✔ Negative question mark is rejected by mysql
+ ✔ Reversed academic dates are rejected by mysql
+ ✔ Duplicate response is rejected by mysql
+ ✔ Linked result input does not switch to a later grade revision
+ ✔ Sensitive authentication and key fields are hidden
+ ✔ Unreviewed mass assignment is rejected
+ ✔ Create administrator uses secret entry and audits without a password
+ ✔ Foundation verifier succeeds with seeded schema
+
+OK (30 tests, 240 assertions)

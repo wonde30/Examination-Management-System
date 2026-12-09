@@ -1,0 +1,18 @@
+> Historical Batch 4 checkpoint. In the combined Batch 5 backend, closing an attempt also creates missing supported objective grades. See BATCH5_API.md for grading/results and the meaning of empty grading response aggregates. Students still cannot see unpublished scores.
+
+# Connect the future student examination UI
+
+The backend is implemented; this file is the integration contract, not a completed Vue screen. Use the established Laravel/Vue cookie flow and current permission context. The backend remains authoritative if navigation controls are bypassed.
+
+1. Load /student/examinations. Render metadata cards, convert UTC dates for display, and use attempt_count as the start precondition. Upcoming cards do not load questions. Resuming uses the same start route and active attempt.
+2. POST start, inspect accepted, then GET the returned attempt ID. Render only the returned student DTO. Treat prompt/option/answer text as text; do not inject untrusted HTML.
+3. Maintain one acknowledged save_revision and one dirty answer per displayed question. Never use bank question/version IDs. Capture the intended dirty snapshot and expected revision when enqueueing a save.
+4. Serialize save batches per attempt, combine changed answers (up to 50) and save around every 10 seconds, on sensible navigation/blur and before deliberate submission. Do not launch overlapping per-keystroke requests. Keep newer local edits dirty while an older snapshot is in flight; an acknowledgment clears only the exact snapshot it acknowledged.
+5. Apply server acknowledgments to revision tracking. accepted=false means closed, even with HTTP 200. A 409 requires reload/reconciliation and an explicit choice; do not rebase and overwrite blindly. For an uncertain network outcome, retry the identical original body; the backend recognizes an identical one-revision-old replay. A different edit should use the acknowledged revision.
+6. Display time from server_now/deadline_at, advancing the displayed interval with a monotonic local clock such as performance.now. Periodically resync at a restrained rate. Client time is only display; changing Date.now or pausing the tab cannot extend server acceptance. Account for background-tab timer throttling and refresh status when visibility returns.
+7. At zero, disable editing and refresh/submit as appropriate. The server independently closes the attempt. Do not claim unsent local text was saved. Show a clear connection/pending-save indicator and last acknowledged save time.
+8. For manual submission, await all acknowledged saves, confirm the intended final action, POST an empty object to submit, then show its receipt. Do not send raw answers inside submit. If a save failed, keep that visible; expiry still uses the last server state.
+9. On reload, resume from the server's exact persisted order, answers and revisions. Closed responses contain receipts only. No local offline-persistence/recovery layer or post-exam question/answer review UI is supplied in this batch.
+10. Handle 401/419 with the existing session/CSRF flow, 422 as field validation, 403 as authorization/context changes, and 429 using Retry-After. Never automatically start a fresh retake after receiving a closed receipt; refresh the count and obtain the student's deliberate action.
+
+MCQ uses displayed option IDs, matching uses displayed item IDs, and true/false must transmit JSON booleans (false must not be filtered as an empty value). Text answer whitespace is preserved. Empty string/null clears text; null clears booleans; null/[] clears choice or matching relations. All five question types require accessible controls and keyboard/focus behavior when the frontend is implemented. No keyboard/mobile/screen-reader result is claimed here.

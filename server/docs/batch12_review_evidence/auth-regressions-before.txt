@@ -1,0 +1,59 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+ RUN  v4.1.12 /workspace/scratch/8b13a8a19483/output/WU_Examination_Batch12/combined/client
+
+ ❯ src/stores/auth.test.ts (5 tests | 2 failed) 53ms
+     × does not restore a cleared identity from a delayed refresh 37ms
+     × does not clear a new login from a delayed anonymous refresh 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/stores/auth.test.ts > cookie authentication lifecycle > does not restore a cleared identity from a delayed refresh
+AssertionError: expected { id: 1, name: 'Old session', …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "id": 1,
+  "name": "Old session",
+  "permissions": [],
+  "roles": [],
+}
+
+ ❯ src/stores/auth.test.ts:15:20
+     13|     resolve({ data: { data: { id: 1, name: 'Old session', roles: [], p…
+     14|     await refreshing
+     15|     expect(a.user).toBeNull()
+       |                    ^
+     16|   })
+     17|   it('does not clear a new login from a delayed anonymous refresh', as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/stores/auth.test.ts > cookie authentication lifecycle > does not clear a new login from a delayed anonymous refresh
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ❯ src/stores/auth.test.ts:29:24
+     27|     reject({ response: { status: 401 } })
+     28|     await refreshing
+     29|     expect(a.user?.id).toBe(2)
+       |                        ^
+     30|   })
+     31|   it('deduplicates simultaneous identity bootstrap requests', async ()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  01:16:20
+   Duration  2.66s (transform 295ms, setup 0ms, import 879ms, tests 53ms, environment 1.32s)
+

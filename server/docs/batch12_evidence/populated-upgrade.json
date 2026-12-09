@@ -1,0 +1,22 @@
+{
+    "passed": true,
+    "table_count": 73,
+    "preserved_rows": 514,
+    "all_table_rows_and_hashes_preserved": true,
+    "app_key_preserved": true,
+    "included_data": [
+        "academic chain",
+        "hashed credentials and auth_version",
+        "direct unit permission grant",
+        "deliberately revoked role grant",
+        "examination and pinned question version",
+        "eligibility and closed attempt",
+        "recorded response",
+        "audit history",
+        "backup history",
+        "append-only grade correction",
+        "pinned result versions and input rows",
+        "independent review",
+        "revoked publication history"
+    ]
+}

@@ -1,0 +1,40 @@
+{
+  "backend": {
+    "laravel/framework": "v13.38.0",
+    "laravel/sanctum": "v4.3.3",
+    "phpunit/phpunit": "12.5.42",
+    "laravel/pint": "v1.32.1",
+    "dompdf/dompdf": "v3.1.6"
+  },
+  "frontend": {
+    "vue": "3.5.44",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vue-router": "4.6.4",
+    "pinia": "3.0.4",
+    "axios": "1.21.0",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/vite": "4.3.3",
+    "@lucide/vue": "1.62.0",
+    "eslint": "10.13.0",
+    "prettier": "3.9.10",
+    "@vue/test-utils": "2.5.1",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.64.1"
+  },
+  "runtime_observed": {
+    "php": "8.4.27",
+    "mysql": "8.4.13",
+    "node": "24.22.1",
+    "npm": "11.9.0",
+    "chromium": "156.0.8078.47"
+  },
+  "auth": "Sanctum first-party SPA session cookies, not bearer tokens",
+  "database_driver": "pdo_mysql",
+  "new_dependencies": 0,
+  "dependency_manifests_and_locks_unchanged": true,
+  "new_migrations": 0,
+  "preserved_migration_files": 72,
+  "api_routes": 160,
+  "source_baseline_zip_sha256": "bf2ef72aae186b34e812875d88bfd163022b5487495a0463ca8416b00e520ac6"
+}

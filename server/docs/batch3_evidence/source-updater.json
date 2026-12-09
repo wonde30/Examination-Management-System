@@ -1,0 +1,9 @@
+{
+  "dry_run_no_changes": true,
+  "local_source_conflict_refused": true,
+  "CRLF_only_difference_accepted": true,
+  "actual_environment_preserved": true,
+  "installed_files_match_combined_source": true,
+  "repeat_application_no_op": true,
+  "modified_original_migration_refused": true
+}

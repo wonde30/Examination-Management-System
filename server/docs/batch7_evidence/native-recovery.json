@@ -1,0 +1,17 @@
+{
+    "verified_restore_id": 2,
+    "real_native_dump_import_and_automatic_signed_verification": true,
+    "verified_snapshot_tables": 73,
+    "verified_snapshot_rows": 528,
+    "changed_restored_row_detected": true,
+    "restored_foreign_key_orphan_detected": true,
+    "tampered_manifest_rejected": true,
+    "missing_new_manifest_cannot_downgrade_to_legacy": true,
+    "tampered_sql_rejected": true,
+    "native_failure_bookkeeping_and_cleanup": true,
+    "mutex_contention_refused": true,
+    "subsequent_verify_passed": true,
+    "failed_recheck_replaces_stale_pass_with_unavailable": true,
+    "local_readiness_passed": true,
+    "insecure_production_config_refused": true
+}

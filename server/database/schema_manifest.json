@@ -1,0 +1,497 @@
+{
+  "users": [
+    "id",
+    "name",
+    "email",
+    "email_verified_at",
+    "password",
+    "remember_token",
+    "is_active",
+    "created_at",
+    "updated_at",
+    "auth_version"
+  ],
+  "roles": [
+    "id",
+    "code",
+    "name"
+  ],
+  "permissions": [
+    "id",
+    "code",
+    "description"
+  ],
+  "permission_role": [
+    "id",
+    "role_id",
+    "permission_id"
+  ],
+  "role_user": [
+    "id",
+    "user_id",
+    "role_id",
+    "scope_mode",
+    "created_at",
+    "updated_at"
+  ],
+  "academic_unit_types": [
+    "id",
+    "code",
+    "name"
+  ],
+  "academic_units": [
+    "id",
+    "parent_id",
+    "academic_unit_type_id",
+    "code",
+    "name",
+    "is_active"
+  ],
+  "user_unit_scopes": [
+    "id",
+    "role_user_id",
+    "academic_unit_id"
+  ],
+  "programs": [
+    "id",
+    "academic_unit_id",
+    "code",
+    "name",
+    "is_active"
+  ],
+  "academic_years": [
+    "id",
+    "code",
+    "starts_on",
+    "ends_on"
+  ],
+  "semesters": [
+    "id",
+    "academic_year_id",
+    "code",
+    "starts_on",
+    "ends_on"
+  ],
+  "courses": [
+    "id",
+    "academic_unit_id",
+    "code",
+    "name",
+    "is_active"
+  ],
+  "program_courses": [
+    "id",
+    "program_id",
+    "course_id"
+  ],
+  "sections": [
+    "id",
+    "program_id",
+    "code",
+    "cohort_year",
+    "is_active"
+  ],
+  "student_profiles": [
+    "user_id",
+    "student_number"
+  ],
+  "instructor_profiles": [
+    "user_id",
+    "employee_number"
+  ],
+  "student_program_enrollments": [
+    "id",
+    "student_id",
+    "program_id",
+    "entry_year",
+    "status"
+  ],
+  "section_memberships": [
+    "id",
+    "student_program_enrollment_id",
+    "section_id",
+    "semester_id"
+  ],
+  "course_offerings": [
+    "id",
+    "course_id",
+    "section_id",
+    "semester_id",
+    "status"
+  ],
+  "course_enrollments": [
+    "id",
+    "course_offering_id",
+    "student_id",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "instructor_assignments": [
+    "id",
+    "course_offering_id",
+    "instructor_id",
+    "created_at",
+    "updated_at"
+  ],
+  "question_categories": [
+    "id",
+    "course_id",
+    "parent_id",
+    "name"
+  ],
+  "question_types": [
+    "id",
+    "code",
+    "name"
+  ],
+  "questions": [
+    "id",
+    "question_category_id",
+    "author_id",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "question_versions": [
+    "id",
+    "question_id",
+    "version_no",
+    "question_type_id",
+    "prompt",
+    "explanation",
+    "created_at"
+  ],
+  "question_options": [
+    "id",
+    "question_version_id",
+    "position",
+    "body"
+  ],
+  "question_choice_settings": [
+    "question_version_id",
+    "allow_multiple",
+    "grading_method"
+  ],
+  "question_choice_keys": [
+    "question_option_id"
+  ],
+  "question_boolean_keys": [
+    "question_version_id",
+    "correct_answer"
+  ],
+  "question_matching_settings": [
+    "question_version_id",
+    "allow_right_reuse",
+    "grading_method"
+  ],
+  "matching_left_items": [
+    "id",
+    "question_version_id",
+    "position",
+    "body"
+  ],
+  "matching_right_items": [
+    "id",
+    "question_version_id",
+    "position",
+    "body"
+  ],
+  "matching_keys": [
+    "left_item_id",
+    "right_item_id"
+  ],
+  "grading_scales": [
+    "id",
+    "code",
+    "version_no",
+    "name"
+  ],
+  "grading_bands": [
+    "id",
+    "grading_scale_id",
+    "label",
+    "lower_percent",
+    "upper_percent"
+  ],
+  "examination_types": [
+    "id",
+    "code",
+    "name",
+    "is_active"
+  ],
+  "examinations": [
+    "id",
+    "course_offering_id",
+    "code",
+    "created_by",
+    "created_at",
+    "updated_at"
+  ],
+  "examination_revisions": [
+    "id",
+    "examination_id",
+    "revision_no",
+    "title",
+    "instructions",
+    "examination_type_id",
+    "starts_at",
+    "ends_at",
+    "duration_seconds",
+    "attempt_limit",
+    "question_order",
+    "weight_percent",
+    "grading_scale_id",
+    "rounding_places",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "examination_questions": [
+    "id",
+    "examination_revision_id",
+    "question_version_id",
+    "position",
+    "max_mark"
+  ],
+  "examination_reviews": [
+    "id",
+    "examination_revision_id",
+    "reviewer_id",
+    "decision",
+    "comments",
+    "reviewed_at"
+  ],
+  "examination_eligibilities": [
+    "id",
+    "examination_id",
+    "course_enrollment_id",
+    "status",
+    "reason",
+    "decided_by",
+    "decided_at"
+  ],
+  "examination_attempts": [
+    "id",
+    "examination_eligibility_id",
+    "examination_revision_id",
+    "attempt_no",
+    "started_at",
+    "deadline_at",
+    "submitted_at",
+    "status"
+  ],
+  "attempt_questions": [
+    "id",
+    "examination_attempt_id",
+    "examination_question_id",
+    "position"
+  ],
+  "responses": [
+    "id",
+    "attempt_question_id",
+    "save_revision",
+    "saved_at"
+  ],
+  "response_texts": [
+    "response_id",
+    "answer"
+  ],
+  "response_booleans": [
+    "response_id",
+    "answer"
+  ],
+  "response_choices": [
+    "id",
+    "response_id",
+    "question_option_id"
+  ],
+  "response_matches": [
+    "id",
+    "response_id",
+    "left_item_id",
+    "right_item_id"
+  ],
+  "grade_revisions": [
+    "id",
+    "response_id",
+    "revision_no",
+    "score",
+    "method",
+    "graded_by",
+    "feedback",
+    "graded_at"
+  ],
+  "results": [
+    "id",
+    "examination_attempt_id"
+  ],
+  "result_versions": [
+    "id",
+    "result_id",
+    "version_no",
+    "status",
+    "calculated_by",
+    "calculated_at"
+  ],
+  "result_version_grades": [
+    "id",
+    "result_version_id",
+    "grade_revision_id"
+  ],
+  "result_reviews": [
+    "id",
+    "result_version_id",
+    "reviewer_id",
+    "decision",
+    "comments",
+    "reviewed_at"
+  ],
+  "result_publications": [
+    "id",
+    "result_version_id",
+    "published_by",
+    "published_at",
+    "revoked_by",
+    "revoked_at",
+    "revocation_reason"
+  ],
+  "announcements": [
+    "id",
+    "created_by",
+    "title",
+    "body",
+    "audience_mode",
+    "published_at",
+    "expires_at",
+    "created_at",
+    "updated_at"
+  ],
+  "announcement_roles": [
+    "id",
+    "announcement_id",
+    "role_id"
+  ],
+  "announcement_units": [
+    "id",
+    "announcement_id",
+    "academic_unit_id"
+  ],
+  "announcement_courses": [
+    "id",
+    "announcement_id",
+    "course_offering_id"
+  ],
+  "user_notifications": [
+    "id",
+    "user_id",
+    "event_key",
+    "type",
+    "subject",
+    "body",
+    "examination_id",
+    "announcement_id",
+    "read_at",
+    "created_at"
+  ],
+  "audit_logs": [
+    "id",
+    "actor_id",
+    "action",
+    "subject_table",
+    "subject_key",
+    "request_id",
+    "before_data",
+    "after_data",
+    "metadata",
+    "created_at"
+  ],
+  "system_settings": [
+    "key",
+    "value",
+    "updated_by",
+    "updated_at"
+  ],
+  "backup_runs": [
+    "id",
+    "operation",
+    "source_backup_id",
+    "artifact_reference",
+    "sha256",
+    "status",
+    "requested_by",
+    "started_at",
+    "completed_at",
+    "error_message"
+  ],
+  "password_reset_tokens": [
+    "email",
+    "token",
+    "created_at"
+  ],
+  "sessions": [
+    "id",
+    "user_id",
+    "ip_address",
+    "user_agent",
+    "payload",
+    "last_activity"
+  ],
+  "cache": [
+    "key",
+    "value",
+    "expiration"
+  ],
+  "cache_locks": [
+    "key",
+    "owner",
+    "expiration"
+  ],
+  "jobs": [
+    "id",
+    "queue",
+    "payload",
+    "attempts",
+    "reserved_at",
+    "available_at",
+    "created_at"
+  ],
+  "job_batches": [
+    "id",
+    "name",
+    "total_jobs",
+    "pending_jobs",
+    "failed_jobs",
+    "failed_job_ids",
+    "options",
+    "cancelled_at",
+    "created_at",
+    "finished_at"
+  ],
+  "failed_jobs": [
+    "id",
+    "uuid",
+    "connection",
+    "queue",
+    "payload",
+    "exception",
+    "failed_at"
+  ],
+  "audit_log_units": [
+    "id",
+    "audit_log_id",
+    "academic_unit_id"
+  ],
+  "user_permission_grants": [
+    "id",
+    "user_id",
+    "permission_id",
+    "scope_mode",
+    "granted_by"
+  ],
+  "permission_grant_units": [
+    "id",
+    "user_permission_grant_id",
+    "academic_unit_id"
+  ]
+}

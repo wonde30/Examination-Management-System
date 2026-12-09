@@ -1,0 +1,23 @@
+PASS PHP >= 8.4
+PASS Extension bcmath
+PASS Extension curl
+PASS Extension dom
+PASS Extension fileinfo
+PASS Extension mbstring
+PASS Extension openssl
+PASS Extension pdo_mysql
+PASS Extension tokenizer
+PASS Extension xml
+PASS Extension zip
+PASS Dependency lockfile present
+PASS Application key configured
+PASS Application uses UTC
+PASS MySQL connection
+PASS MySQL 8.4.x server
+PASS Database session uses UTC
+PASS All package tables and expected columns exist
+PASS Eight proposal actors seeded
+PASS Five proposal question types seeded
+PASS 38 FR capability references seeded
+PASS Configured cache can store and retrieve
+Foundation verification passed. This does not certify authentication, examination workflows, load capacity or recovery.

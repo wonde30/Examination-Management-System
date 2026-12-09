@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "College, department, program, year, semester, course, curriculum, section and offering created through Vue with generated IDs",
+    "Two accounts, scoped roles, student/instructor profiles, admission, membership, enrollment and teaching assignment created through Vue",
+    "All five question types authored through Vue and actual API, with separately revealed keys and escaped prompts",
+    "Authorized support-assisted account password reset executes through Vue"
+  ],
+  "uncaught_errors": []
+}

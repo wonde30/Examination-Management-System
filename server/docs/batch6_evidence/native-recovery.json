@@ -1,0 +1,9 @@
+{
+    "native_dump_and_isolated_restore": true,
+    "matching_table_fingerprints": 63,
+    "production_and_nonempty_targets_refused": true,
+    "metadata_status": [
+        "succeeded",
+        "succeeded"
+    ]
+}

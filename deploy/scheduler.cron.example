@@ -1,0 +1,3 @@
+# Replace checkout path and choose one scheduler host. Install in the application OS user's crontab.
+# PHP must be the same configured PHP 8.4+ executable used by this release.
+* * * * * cd /srv/wu-examination/current/server && /usr/bin/php8.4 artisan schedule:run >> /var/log/wu-examination/scheduler.log 2>&1

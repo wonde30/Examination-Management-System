@@ -1,0 +1,14 @@
+{
+  "batch": "7",
+  "runtime_drill": "final7",
+  "backend_tests": 165,
+  "backend_assertions": 1341,
+  "frontend_tests": 22,
+  "new_migrations": 0,
+  "new_dependencies": 0,
+  "api_routes": 156,
+  "verified_tables": 73,
+  "legacy_backup_compatible_without_false_verification": true,
+  "populated_upgrade_fingerprinted_tables": 64,
+  "observed_at_utc": "2026-10-27T13:51:38.504136+00:00"
+}

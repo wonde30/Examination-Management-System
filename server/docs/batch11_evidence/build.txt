@@ -1,0 +1,59 @@
+
+> wu-examination-client@1.0.0 build
+> npm run type-check && vite build
+
+
+> wu-examination-client@1.0.0 type-check
+> vue-tsc --noEmit
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 2113 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                    0.47 kB │ gzip:  0.30 kB
+dist/assets/index-D9r1PCMv.css                                                    28.40 kB │ gzip:  6.15 kB
+dist/assets/refresh-cw-B-Amwz5S.js                                                 0.34 kB │ gzip:  0.24 kB
+dist/assets/draftGuard-9fKMy8je.js                                                 0.39 kB │ gzip:  0.28 kB
+dist/assets/StatusPage-uPR4YNjh.js                                                 0.68 kB │ gzip:  0.46 kB
+dist/assets/RecordPager.vue_vue_type_script_setup_true_lang-Bp76QYOu.js            0.70 kB │ gzip:  0.43 kB
+dist/assets/usePagedRows-_KbvL7ZQ.js                                               0.90 kB │ gzip:  0.53 kB
+dist/assets/grading-BjN9Egjb.js                                                    0.99 kB │ gzip:  0.58 kB
+dist/assets/DataState.vue_vue_type_script_setup_true_lang-DkGeDjQu.js              1.05 kB │ gzip:  0.63 kB
+dist/assets/delivery-gJVc_PDo.js                                                   1.09 kB │ gzip:  0.51 kB
+dist/assets/ExaminationCreatePage-U68mR4ts.js                                      1.15 kB │ gzip:  0.69 kB
+dist/assets/ResultTotals.vue_vue_type_script_setup_true_lang-DFvW6n6h.js           1.54 kB │ gzip:  0.70 kB
+dist/assets/AttemptReceipt.vue_vue_type_script_setup_true_lang-eN5ZFpYH.js         1.72 kB │ gzip:  0.77 kB
+dist/assets/AcademicHubPage-BLXoAF0L.js                                            2.01 kB │ gzip:  1.04 kB
+dist/assets/WorkflowHistory.vue_vue_type_script_setup_true_lang-CECHLbJb.js        2.06 kB │ gzip:  1.04 kB
+dist/assets/examinations-D8xa5HGO.js                                               2.06 kB │ gzip:  0.98 kB
+dist/assets/DashboardPage-DWvczO_f.js                                              2.13 kB │ gzip:  1.21 kB
+dist/assets/StudentAttemptsPage-DENDiTuL.js                                        2.16 kB │ gzip:  1.14 kB
+dist/assets/NotificationsPage-BcnaKo5q.js                                          2.38 kB │ gzip:  1.30 kB
+dist/assets/AttemptMonitoringPage-GLv06FLJ.js                                      2.42 kB │ gzip:  1.25 kB
+dist/assets/StudentResultsPage-C9zHTkBW.js                                         2.43 kB │ gzip:  1.24 kB
+dist/assets/StudentResultPage-Ckl_hnca.js                                          2.73 kB │ gzip:  1.46 kB
+dist/assets/LoginPage-lvgMHNv9.js                                                  2.87 kB │ gzip:  1.49 kB
+dist/assets/GradingQueuePage-6vdh07Xx.js                                           3.44 kB │ gzip:  1.59 kB
+dist/assets/ReferencePicker.vue_vue_type_script_setup_true_lang-DfFsDq1y.js        3.82 kB │ gzip:  1.74 kB
+dist/assets/ExaminationsPage-BoK11E96.js                                           3.83 kB │ gzip:  1.75 kB
+dist/assets/AttemptMonitorDetailPage-B_InKCpC.js                                   4.33 kB │ gzip:  2.08 kB
+dist/assets/StaffAttemptPage-WhcOBnlN.js                                           4.36 kB │ gzip:  2.06 kB
+dist/assets/QuestionVersionView.vue_vue_type_script_setup_true_lang-JAKKGX_R.js    4.50 kB │ gzip:  1.80 kB
+dist/assets/StudentExaminationsPage-COVoMMkS.js                                    5.08 kB │ gzip:  2.27 kB
+dist/assets/ReportsPage-fcZObykd.js                                                5.93 kB │ gzip:  2.59 kB
+dist/assets/AnnouncementsPage-BMBtgxnc.js                                          5.96 kB │ gzip:  2.35 kB
+dist/assets/ExamSettingsForm.vue_vue_type_script_setup_true_lang-CQKx36Un.js       6.09 kB │ gzip:  2.25 kB
+dist/assets/BackupsPage-D8bY6YcO.js                                                6.14 kB │ gzip:  2.70 kB
+dist/assets/AttemptResultsPage-B5iVrRVs.js                                         6.26 kB │ gzip:  2.66 kB
+dist/assets/AccessPage-M6j11IPV.js                                                 6.77 kB │ gzip:  2.61 kB
+dist/assets/ResultVersionPage-CAQxHl8E.js                                          9.42 kB │ gzip:  3.69 kB
+dist/assets/AcademicResourcePage-C4lbKNii.js                                      11.82 kB │ gzip:  4.55 kB
+dist/assets/ExaminationConfigurationPage-DjgYKOJR.js                              12.39 kB │ gzip:  4.31 kB
+dist/assets/AccountsPage-DhDX2Mqg.js                                              13.44 kB │ gzip:  4.61 kB
+dist/assets/GradingScriptPage-DRx4PHxN.js                                         14.20 kB │ gzip:  5.02 kB
+dist/assets/QuestionBankPage-Cxaqj-8z.js                                          22.67 kB │ gzip:  6.82 kB
+dist/assets/StudentAttemptPage-Dd-7zc3R.js                                        25.14 kB │ gzip:  8.19 kB
+dist/assets/ExaminationDetailPage-C2L05YGJ.js                                     26.59 kB │ gzip:  8.52 kB
+dist/assets/index-DRuSZpt3.js                                                    196.43 kB │ gzip: 72.88 kB
+✓ built in 3.22s

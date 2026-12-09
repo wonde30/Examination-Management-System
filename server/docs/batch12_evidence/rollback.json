@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "exact_batch11_baseline_files_restored": 677,
+  "previous_source_booted_and_verified": true,
+  "all_table_fingerprints_and_app_key_preserved": true,
+  "batch12_reapplied_after_rollback": true
+}

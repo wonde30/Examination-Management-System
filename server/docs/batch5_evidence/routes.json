@@ -1,0 +1,2092 @@
+[
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/academic-unit-types",
+    "name": "api.v1.unit-types.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@unitTypes",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/academic-units",
+    "name": "api.v1.academic-units.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicUnitController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/academic-units",
+    "name": "api.v1.academic-units.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicUnitController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/academic-units/{id}",
+    "name": "api.v1.academic-units.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicUnitController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/academic-units/{id}",
+    "name": "api.v1.academic-units.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicUnitController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/academic-years",
+    "name": "api.v1.academic-years.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicYearController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/academic-years",
+    "name": "api.v1.academic-years.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicYearController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/academic-years/{id}",
+    "name": "api.v1.academic-years.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicYearController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/academic-years/{id}",
+    "name": "api.v1.academic-years.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicYearController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/academic-years/{id}",
+    "name": "api.v1.academic-years.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AcademicYearController@destroy",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/attempts/{id}",
+    "name": "api.v1.batch4.AttemptMonitorController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AttemptMonitorController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/attempts/{id}/void",
+    "name": "api.v1.batch4.AttemptMonitorController.void",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AttemptMonitorController@void",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/audit-logs",
+    "name": "api.v1.audit.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AuditController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/audit-logs/{id}",
+    "name": "api.v1.audit.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AuditController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/auth/login",
+    "name": "api.v1.auth.login",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AuthController@login",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession:login",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:login"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/auth/logout",
+    "name": "api.v1.auth.logout",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AuthController@logout",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/auth/me",
+    "name": "api.v1.auth.me",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AuthController@me",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/course-enrollments",
+    "name": "api.v1.course-enrollments.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseEnrollmentController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/course-enrollments",
+    "name": "api.v1.course-enrollments.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseEnrollmentController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/course-enrollments/{id}",
+    "name": "api.v1.course-enrollments.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseEnrollmentController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/course-enrollments/{id}",
+    "name": "api.v1.course-enrollments.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseEnrollmentController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/course-offerings",
+    "name": "api.v1.course-offerings.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseOfferingController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/course-offerings",
+    "name": "api.v1.course-offerings.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseOfferingController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/course-offerings/{id}",
+    "name": "api.v1.course-offerings.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseOfferingController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/course-offerings/{id}",
+    "name": "api.v1.course-offerings.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseOfferingController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/courses",
+    "name": "api.v1.courses.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/courses",
+    "name": "api.v1.courses.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/courses/{id}",
+    "name": "api.v1.courses.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/courses/{id}",
+    "name": "api.v1.courses.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\CourseController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examination-revisions/{id}",
+    "name": "api.v1.batch3.ExaminationController.revision",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@revision",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/examination-revisions/{id}",
+    "name": "api.v1.batch3.ExaminationController.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/cancel",
+    "name": "api.v1.batch3.ExaminationController.cancel",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@cancel",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/clone",
+    "name": "api.v1.batch3.ExaminationController.clone",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@clone",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examination-revisions/{id}/paper",
+    "name": "api.v1.batch3.ExaminationController.paperRead",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@paperRead",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/examination-revisions/{id}/paper",
+    "name": "api.v1.batch3.ExaminationController.paper",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@paper",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/publish",
+    "name": "api.v1.batch3.ExaminationController.publish",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@publish",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/review",
+    "name": "api.v1.batch3.ExaminationController.review",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@review",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examination-revisions/{id}/reviews",
+    "name": "api.v1.batch3.ExaminationController.reviews",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@reviews",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/schedule",
+    "name": "api.v1.batch3.ExaminationController.schedule",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@schedule",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/submit",
+    "name": "api.v1.batch3.ExaminationController.submit",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@submit",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-revisions/{id}/unpublish",
+    "name": "api.v1.batch3.ExaminationController.unpublish",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@unpublish",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examination-rules",
+    "name": "api.v1.batch3.ExaminationConfigurationController.rules",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@rules",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/examination-rules",
+    "name": "api.v1.batch3.ExaminationConfigurationController.rulesUpdate",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@rulesUpdate",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examination-types",
+    "name": "api.v1.batch3.ExaminationConfigurationController.types",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@types",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examination-types",
+    "name": "api.v1.batch3.ExaminationConfigurationController.typeStore",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@typeStore",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/examination-types/{id}",
+    "name": "api.v1.batch3.ExaminationConfigurationController.typeUpdate",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@typeUpdate",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examinations",
+    "name": "api.v1.batch3.ExaminationController.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/examinations",
+    "name": "api.v1.batch3.ExaminationController.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examinations/{id}",
+    "name": "api.v1.batch3.ExaminationController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examinations/{id}/attempts",
+    "name": "api.v1.batch4.AttemptMonitorController.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AttemptMonitorController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/examinations/{id}/eligibilities",
+    "name": "api.v1.batch3.ExaminationController.eligibility",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@eligibility",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/examinations/{id}/eligibilities",
+    "name": "api.v1.batch3.ExaminationController.eligibilityStore",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationController@eligibilityStore",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/grading-scales",
+    "name": "api.v1.batch3.ExaminationConfigurationController.scales",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@scales",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/grading-scales",
+    "name": "api.v1.batch3.ExaminationConfigurationController.scaleStore",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@scaleStore",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/grading-scales/{id}",
+    "name": "api.v1.batch3.ExaminationConfigurationController.scale",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ExaminationConfigurationController@scale",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/grading/attempts/{id}",
+    "name": "api.v1.batch5.GradingController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\GradingController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/grading/attempts/{id}/automatic",
+    "name": "api.v1.batch5.GradingController.automatic",
+    "action": "App\\Http\\Controllers\\Api\\V1\\GradingController@automatic",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/grading/attempts/{id}/corrections",
+    "name": "api.v1.batch5.GradingController.correction",
+    "action": "App\\Http\\Controllers\\Api\\V1\\GradingController@correction",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/grading/attempts/{id}/manual",
+    "name": "api.v1.batch5.GradingController.manual",
+    "action": "App\\Http\\Controllers\\Api\\V1\\GradingController@manual",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/grading/attempts/{id}/questions/{question}/history",
+    "name": "api.v1.batch5.GradingController.history",
+    "action": "App\\Http\\Controllers\\Api\\V1\\GradingController@history",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/grading/attempts/{id}/result-versions",
+    "name": "api.v1.batch5.ResultController.versions",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@versions",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/grading/attempts/{id}/result-versions",
+    "name": "api.v1.batch5.ResultController.calculate",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@calculate",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/health",
+    "name": "api.v1.health",
+    "action": "App\\Http\\Controllers\\HealthController@live",
+    "middleware": [
+      "api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/instructor-assignments",
+    "name": "api.v1.instructor-assignments.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorAssignmentController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/instructor-assignments",
+    "name": "api.v1.instructor-assignments.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorAssignmentController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/instructor-assignments/{id}",
+    "name": "api.v1.instructor-assignments.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorAssignmentController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/instructor-assignments/{id}",
+    "name": "api.v1.instructor-assignments.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorAssignmentController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/instructor-assignments/{id}",
+    "name": "api.v1.instructor-assignments.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorAssignmentController@destroy",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/instructors",
+    "name": "api.v1.instructors.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorProfileController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/instructors",
+    "name": "api.v1.instructors.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorProfileController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/instructors/{id}",
+    "name": "api.v1.instructors.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorProfileController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/instructors/{id}",
+    "name": "api.v1.instructors.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\InstructorProfileController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/permissions",
+    "name": "api.v1.permissions.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@permissions",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/program-courses",
+    "name": "api.v1.program-courses.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramCourseController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/program-courses",
+    "name": "api.v1.program-courses.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramCourseController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/program-courses/{id}",
+    "name": "api.v1.program-courses.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramCourseController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/program-courses/{id}",
+    "name": "api.v1.program-courses.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramCourseController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/program-courses/{id}",
+    "name": "api.v1.program-courses.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramCourseController@destroy",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/programs",
+    "name": "api.v1.programs.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/programs",
+    "name": "api.v1.programs.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/programs/{id}",
+    "name": "api.v1.programs.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/programs/{id}",
+    "name": "api.v1.programs.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ProgramController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/question-categories",
+    "name": "api.v1.batch3.QuestionBankController.categories",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@categories",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/question-categories",
+    "name": "api.v1.batch3.QuestionBankController.categoryStore",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@categoryStore",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/question-categories/{id}",
+    "name": "api.v1.batch3.QuestionBankController.categoryUpdate",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@categoryUpdate",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/question-types",
+    "name": "api.v1.batch3.QuestionBankController.types",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@types",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/questions",
+    "name": "api.v1.batch3.QuestionBankController.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/questions",
+    "name": "api.v1.batch3.QuestionBankController.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/questions/{id}",
+    "name": "api.v1.batch3.QuestionBankController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/questions/{id}/archive",
+    "name": "api.v1.batch3.QuestionBankController.archive",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@archive",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/questions/{id}/versions",
+    "name": "api.v1.batch3.QuestionBankController.revise",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@revise",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/questions/{id}/versions/{version}",
+    "name": "api.v1.batch3.QuestionBankController.version",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@version",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/questions/{id}/versions/{version}/keys",
+    "name": "api.v1.batch3.QuestionBankController.keys",
+    "action": "App\\Http\\Controllers\\Api\\V1\\QuestionBankController@keys",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/ready",
+    "name": "api.v1.ready",
+    "action": "App\\Http\\Controllers\\HealthController@ready",
+    "middleware": [
+      "api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/result-versions/{id}",
+    "name": "api.v1.batch5.ResultController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/result-versions/{id}/publish",
+    "name": "api.v1.batch5.ResultController.publish",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@publish",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/result-versions/{id}/review",
+    "name": "api.v1.batch5.ResultController.review",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@review",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/result-versions/{id}/reviews",
+    "name": "api.v1.batch5.ResultController.reviews",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@reviews",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/result-versions/{id}/revoke",
+    "name": "api.v1.batch5.ResultController.revoke",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@revoke",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/result-versions/{id}/submit",
+    "name": "api.v1.batch5.ResultController.submit",
+    "action": "App\\Http\\Controllers\\Api\\V1\\ResultController@submit",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/roles",
+    "name": "api.v1.roles.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@roles",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/roles/{id}/permissions",
+    "name": "api.v1.roles.permissions",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@setPermissions",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/section-memberships",
+    "name": "api.v1.section-memberships.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionMembershipController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/section-memberships",
+    "name": "api.v1.section-memberships.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionMembershipController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/section-memberships/{id}",
+    "name": "api.v1.section-memberships.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionMembershipController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/section-memberships/{id}",
+    "name": "api.v1.section-memberships.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionMembershipController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/section-memberships/{id}",
+    "name": "api.v1.section-memberships.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionMembershipController@destroy",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/sections",
+    "name": "api.v1.sections.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/sections",
+    "name": "api.v1.sections.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/sections/{id}",
+    "name": "api.v1.sections.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/sections/{id}",
+    "name": "api.v1.sections.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SectionController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/semesters",
+    "name": "api.v1.semesters.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SemesterController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/semesters",
+    "name": "api.v1.semesters.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SemesterController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/semesters/{id}",
+    "name": "api.v1.semesters.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SemesterController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/semesters/{id}",
+    "name": "api.v1.semesters.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SemesterController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/semesters/{id}",
+    "name": "api.v1.semesters.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\SemesterController@destroy",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student-program-enrollments",
+    "name": "api.v1.student-program-enrollments.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProgramEnrollmentController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/student-program-enrollments",
+    "name": "api.v1.student-program-enrollments.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProgramEnrollmentController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student-program-enrollments/{id}",
+    "name": "api.v1.student-program-enrollments.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProgramEnrollmentController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/student-program-enrollments/{id}",
+    "name": "api.v1.student-program-enrollments.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProgramEnrollmentController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student/attempts",
+    "name": "api.v1.batch4.StudentExaminationController.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student/attempts/{id}",
+    "name": "api.v1.batch4.StudentExaminationController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/student/attempts/{id}/answers",
+    "name": "api.v1.batch4.StudentExaminationController.save",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@save",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/student/attempts/{id}/submit",
+    "name": "api.v1.batch4.StudentExaminationController.submit",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@submit",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student/examinations",
+    "name": "api.v1.batch4.StudentExaminationController.schedules",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@schedules",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/student/examinations/{id}/attempts",
+    "name": "api.v1.batch4.StudentExaminationController.start",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentExaminationController@start",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student/results",
+    "name": "api.v1.batch5.StudentResultController.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentResultController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/student/results/{id}",
+    "name": "api.v1.batch5.StudentResultController.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentResultController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/students",
+    "name": "api.v1.students.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProfileController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/students",
+    "name": "api.v1.students.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProfileController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/students/{id}",
+    "name": "api.v1.students.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProfileController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/students/{id}",
+    "name": "api.v1.students.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\StudentProfileController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/users",
+    "name": "api.v1.users.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\UserController@index",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/users",
+    "name": "api.v1.users.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\UserController@store",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/users/{id}",
+    "name": "api.v1.users.show",
+    "action": "App\\Http\\Controllers\\Api\\V1\\UserController@show",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PATCH",
+    "uri": "api/v1/users/{id}",
+    "name": "api.v1.users.update",
+    "action": "App\\Http\\Controllers\\Api\\V1\\UserController@update",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "PUT",
+    "uri": "api/v1/users/{id}/password",
+    "name": "api.v1.users.password",
+    "action": "App\\Http\\Controllers\\Api\\V1\\UserController@password",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "GET|HEAD",
+    "uri": "api/v1/users/{id}/role-assignments",
+    "name": "api.v1.assignments.index",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@assignments",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "POST",
+    "uri": "api/v1/users/{id}/role-assignments",
+    "name": "api.v1.assignments.store",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@assign",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  },
+  {
+    "domain": null,
+    "method": "DELETE",
+    "uri": "api/v1/users/{id}/role-assignments/{assignment}",
+    "name": "api.v1.assignments.destroy",
+    "action": "App\\Http\\Controllers\\Api\\V1\\AccessController@remove",
+    "middleware": [
+      "api",
+      "App\\Http\\Middleware\\RequireBrowserSession",
+      "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+      "App\\Http\\Middleware\\EnsureActiveSession",
+      "Illuminate\\Routing\\Middleware\\ThrottleRequests:api"
+    ],
+    "path": null
+  }
+]

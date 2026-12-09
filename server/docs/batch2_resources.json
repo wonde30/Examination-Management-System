@@ -1,0 +1,132 @@
+{
+  "academic-units": [
+    "AcademicUnit",
+    "academic_units",
+    [
+      "academic_unit_type_id",
+      "parent_id",
+      "code",
+      "name",
+      "is_active"
+    ]
+  ],
+  "programs": [
+    "Program",
+    "programs",
+    [
+      "academic_unit_id",
+      "code",
+      "name",
+      "is_active"
+    ]
+  ],
+  "academic-years": [
+    "AcademicYear",
+    "academic_periods",
+    [
+      "code",
+      "starts_on",
+      "ends_on"
+    ]
+  ],
+  "semesters": [
+    "Semester",
+    "academic_periods",
+    [
+      "academic_year_id",
+      "code",
+      "starts_on",
+      "ends_on"
+    ]
+  ],
+  "courses": [
+    "Course",
+    "courses",
+    [
+      "academic_unit_id",
+      "code",
+      "name",
+      "is_active"
+    ]
+  ],
+  "program-courses": [
+    "ProgramCourse",
+    "program_courses",
+    [
+      "program_id",
+      "course_id"
+    ]
+  ],
+  "sections": [
+    "Section",
+    "sections",
+    [
+      "program_id",
+      "code",
+      "cohort_year",
+      "is_active"
+    ]
+  ],
+  "students": [
+    "StudentProfile",
+    "students",
+    [
+      "user_id",
+      "student_number"
+    ]
+  ],
+  "instructors": [
+    "InstructorProfile",
+    "instructors",
+    [
+      "user_id",
+      "employee_number"
+    ]
+  ],
+  "student-program-enrollments": [
+    "StudentProgramEnrollment",
+    "program_enrollments",
+    [
+      "student_id",
+      "program_id",
+      "entry_year",
+      "status"
+    ]
+  ],
+  "section-memberships": [
+    "SectionMembership",
+    "section_memberships",
+    [
+      "student_program_enrollment_id",
+      "section_id",
+      "semester_id"
+    ]
+  ],
+  "course-offerings": [
+    "CourseOffering",
+    "course_offerings",
+    [
+      "course_id",
+      "section_id",
+      "semester_id",
+      "status"
+    ]
+  ],
+  "course-enrollments": [
+    "CourseEnrollment",
+    "course_enrollments",
+    [
+      "course_offering_id",
+      "student_id",
+      "status"
+    ]
+  ],
+  "instructor-assignments": [
+    "InstructorAssignment",
+    "instructor_assignments",
+    [
+      "course_offering_id",
+      "instructor_id"
+    ]
+  ]
+}
