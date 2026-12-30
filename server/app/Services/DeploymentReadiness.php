@@ -78,7 +78,20 @@ final class DeploymentReadiness
             $actual = array_keys(app(RecoveryEvidence::class)->schema(DB::connection()));
             $expected = array_column(json_decode(file_get_contents(base_path('docs/schema.json')), true), 'name');
             $add('all_package_tables_present', array_diff($expected, $actual) === []);
-            $add('innodb_base_tables_with_primary_keys', true);
+            $schemaName = (string) DB::connection()->getDatabaseName();
+            $engines = DB::table('information_schema.TABLES')
+                ->where('TABLE_SCHEMA', $schemaName)
+                ->where('TABLE_TYPE', 'BASE TABLE')
+                ->whereIn('TABLE_NAME', $expected)
+                ->pluck('ENGINE', 'TABLE_NAME');
+            $primaryKeys = DB::table('information_schema.TABLE_CONSTRAINTS')
+                ->where('TABLE_SCHEMA', $schemaName)
+                ->where('CONSTRAINT_TYPE', 'PRIMARY KEY')
+                ->whereIn('TABLE_NAME', $expected)
+                ->pluck('CONSTRAINT_TYPE', 'TABLE_NAME');
+            $add('innodb_base_tables_with_primary_keys', collect($expected)->every(
+                fn ($table) => ($engines[$table] ?? null) === 'InnoDB' && ($primaryKeys[$table] ?? null) === 'PRIMARY KEY'
+            ));
         } catch (\Throwable) {
             $add('database_schema_checks', false);
         }

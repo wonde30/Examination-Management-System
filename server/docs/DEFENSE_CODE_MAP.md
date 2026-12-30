@@ -64,6 +64,5 @@ these locations.
 ## Companion reading (defense-supporting)
 
 - `server/docs/FR_TRACEABILITY.md` — final FR-01..38 register with corrected test filenames.
-- `AUDIT_REPORT_VERIFIED.md` (repo root, two directories above `server/docs/`) — hostile audit narrative and the post-cleanup execution record appended as its final section.
 - `server/app/Services/AuditService.php` lines 14-32 (`record`, `sanitize`) — audit writes without sensitive payloads.
 - `server/app/Services/DatabaseRecovery.php` lines 15-29 (`authorize`), 30-48 (`lock`), 74-103 (`dump`), 131-end (`backup`/restore/verify orchestration) — backup/restore security (credentials never on command lines).

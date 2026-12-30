@@ -11,8 +11,8 @@ WU Examination is a full-stack web application for managing the complete examina
 
 The system enforces dynamic role-based access control (RBAC) across eight actor types, implements 38 documented functional requirements, and is designed for university-scale concurrent use.
 
-**Engineering status:** All 38 functional requirements implemented and verified in isolated QA.
-**University approval status:** NOT approved for production deployment. See `server/docs/BATCH12_ACCEPTANCE.md` and `GO_LIVE_STATUS.json`.
+**Engineering status:** 37 of 38 functional requirements implemented and verified in isolated QA; FR-34 backup/recovery remains PARTIAL (legacy manifest-less backups cannot auto-verify).
+**University approval status:** NOT approved for production deployment. See `server/docs/FR_TRACEABILITY.md` for the current requirement register and limits.
 
 ---
 
@@ -20,7 +20,7 @@ The system enforces dynamic role-based access control (RBAC) across eight actor 
 
 | Layer | Technology |
 |-------|-----------|
-| Backend | Laravel 13 / PHP 8.5+ |
+| Backend | Laravel 13 / PHP 8.4+ |
 | Database | MySQL 8.4+ |
 | ORM | Eloquent |
 | Authentication | Laravel Sanctum — SPA session-cookie |
@@ -76,7 +76,7 @@ combined/
 
 ## 4. Backend Setup
 
-Requires PHP 8.5+, Composer 2, and MySQL 8.4+. Work from the `server/` directory.
+Requires PHP 8.4+, Composer 2, and MySQL 8.4+. Work from the `server/` directory.
 
 ```bash
 cd server
@@ -187,7 +187,7 @@ Run the PHP syntax linter:
 php scripts/lint.php
 ```
 
-**Known baseline results:** 197 tests, 1738 assertions (from `GO_LIVE_STATUS.json`).
+**Known baseline results:** 218 tests — all passing (213 Feature, 5 Unit).
 
 Feature tests use `RefreshDatabase` and require MySQL access to `wu_examination_test`.
 
@@ -249,12 +249,10 @@ See `deploy/production.env.reference` for the production environment template. I
 Comprehensive engineering documentation is in `server/docs/`:
 
 - `API_CONTRACT.md` — API endpoint reference
-- `BATCH12_VERIFICATION.md` — final engineering verification
-- `BATCH12_ACCEPTANCE.md` — acceptance criteria
 - `SCHEMA_DICTIONARY.md` — database schema reference
 - `FR_TRACEABILITY.md` — functional requirement traceability
 - `RBAC_INITIAL_DEFAULTS.csv` — role and permission defaults
 - `UAT_ENVIRONMENT.md` — UAT environment plan
 - `docs/uat-evidence/` — UAT evidence directory
 
-**Production approval status:** See `GO_LIVE_STATUS.json`. Six external blockers remain unresolved before university production deployment.
+**Production approval status:** Not approved for university production deployment; acceptance remains external to the repository.

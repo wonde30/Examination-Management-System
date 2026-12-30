@@ -281,7 +281,7 @@ The original 38 FR statements above are unchanged. Batch 11 adds authorized scri
 
 The original 38 FR statements are retained. Current whole-system test/acceptance mapping is FR_ACCEPTANCE.csv; original proposal wording is preserved there verbatim. Batch 12 closes the audit-reading UI gap, keeps report discovery SQL-paginated and strengthens operational proxy/session/schema/scheduler readiness. All academic, preparation/delivery, grading/publication, student-result, reporting/notification/export and recovery work remains. Historical status paragraphs above record earlier checkpoints; use BATCH12_VERIFICATION.md and the final acceptance registers for current evidence. The engineering package does not invent university UAT, capacity thresholds, RPO/RTO or actual host approval. GO_LIVE_STATUS.json lists external blockers.
 
-## Final verified FR register — post Phase-01B cleanup (2027-01-15)
+## Final verified FR register — post Phase-01B cleanup (2026-12-31)
 
 The unbilled Phase-01B question-pool / per-attempt MCQ-option-randomization experiment was **removed in full** (OPTION A): pool controller, policy, service, models (`QuestionPool`, `ExaminationRevisionPool`, `AttemptQuestionOption`), the seven `2027_01_15_*` migrations, pool tests/fixtures, pool routes, pool schema-manifest entries, and the frontend pool page/store/API/type modules. No FR between FR-01 and FR-38 required pools; FR-10/13/17 are satisfied by the fixed-paper path (FR-13 keeps fixed/random question order with **no option-order randomization**, exactly as stated above).
 
