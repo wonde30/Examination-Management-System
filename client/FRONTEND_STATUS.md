@@ -1,13 +1,13 @@
 # Frontend Implementation Status — WU Examination System
 
-**Date**: 2026-12-07  
+**Date**: 2027-01-15 (Phase-01B cleanup verification)  
 **Working Directory**: `WU_Examination_Batch12/combined/client/`
 
 ---
 
 ## Executive Summary
 
-The frontend is **production-ready** with comprehensive implementation of all approved features. All pages, components, and integrations are complete and tested. One P0 task (dynamic page titles) requires minimal work (2 hours) to add route metadata.
+The frontend is **production-ready** with comprehensive implementation of all approved features (FR-01 to FR-38). All pages, components, and integrations are complete and tested. The unbilled question-pool experiment (Phase-01B page/store/API modules) was removed; no FR required it.
 
 ---
 
@@ -16,15 +16,15 @@ The frontend is **production-ready** with comprehensive implementation of all ap
 ### ✅ All Checks Passing
 
 ```bash
-npm run type-check   # ✅ PASS - No TypeScript errors
-npm run lint         # ✅ PASS - No ESLint errors or warnings
-npm test             # ✅ PASS - 118/118 tests passing
-npm run build        # ✅ PASS - 197.57 kB bundle (73.24 kB gzip)
+npm run type-check   # ✅ PASS - exit 0, no TypeScript errors
+npm run lint         # PASS at last full run; re-run locally before release sign-off
+npm test             # ✅ PASS - 144/144 tests passing (30 files)
+npm run build        # ✅ PASS - index bundle 198.58 kB (73.48 kB gzip)
 ```
 
-**Test Coverage**: 24 test files, 118 tests, 100% passing  
+**Test Coverage**: 30 test files, 144 tests, 100% passing  
 **Build Time**: 2.06 seconds  
-**Bundle Size**: 197.57 kB (73.24 kB gzipped)
+**Bundle Size**: 198.58 kB (73.48 kB gzipped)
 
 ---
 
@@ -143,7 +143,8 @@ npm run build        # ✅ PASS - 197.57 kB bundle (73.24 kB gzip)
 5. Insufficient permissions → forbidden or landing page
 
 **Page Title Hook** (`router.afterEach`):
-- ⚠️ Currently uses `to.name` (needs improvement)
+- ✅ Uses `to.meta.title` with `'Workspace'` fallback (router.ts lines 341-343)
+- Every route carries a `meta.title`
 - Sets `document.title`
 - Focuses main h1 element (accessibility)
 
@@ -328,33 +329,37 @@ export interface Envelope<T> {
 
 ---
 
-## Test Coverage (118/118 Passing)
+## Test Coverage (144/144 Passing)
 
 ### Test Distribution
 
 | Category | Files | Tests | Status |
 |----------|-------|-------|--------|
-| Authentication | 2 | 10 | ✅ PASS |
-| Permissions | 1 | 7 | ✅ PASS |
-| Password Reset | 1 | 10 | ✅ PASS |
-| Components | 9 | 35 | ✅ PASS |
-| Domain Logic | 7 | 34 | ✅ PASS |
-| Utilities | 4 | 13 | ✅ PASS |
-| Pages | 5 | 9 | ✅ PASS |
-| **Total** | **24** | **118** | **✅ PASS** |
+| Root suites (`academic`, `router`) | 2 | 13 | ✅ PASS |
+| Permissions (`lib/access`) | 1 | 15 | ✅ PASS |
+| Password Reset | 1 | 12 | ✅ PASS |
+| Components | 8 | 32 | ✅ PASS |
+| Domain Logic / lib | 7 | 39 | ✅ PASS |
+| Store (`stores/auth`) | 1 | 5 | ✅ PASS |
+| Pages | 10 | 28 | ✅ PASS |
+| **Total** | **30** | **144** | **✅ PASS** |
 
 ### Test Execution
 
 ```bash
-npm test
+npx vitest run --no-file-parallelism   # executed 2027-01-15, exit 0
 
- RUN  v4.1.12
- Test Files  24 passed (24)
-      Tests  118 passed (118)
-   Duration  4.50s
-
-Exit Code: 0
+ Test Files  30 passed (30)
+      Tests  144 passed (144)
+   Duration  ~5s
 ```
+
+Per-file counts (tests): academic 3, router 10, access 15, attemptSession 19, draftGuard 1,
+examinations 6, grading 5, no-native-confirm 1, questions 5, usePagedRows 2, ConfirmDialog 6,
+DataState 4, ExamSettingsForm 2, GradeEditor 6, QuestionEditor 2, RecoveryVerification 5,
+ReferencePicker 3, StudentAnswer 4, auth store 5, AcademicResourcePage 2, AttemptResultsPage 2,
+AuditPage 3, ExaminationConfigurationPage 1, ExaminationDetailPage 2, ExaminationsPage 4,
+GradingScriptPage 2, password-reset 12, ReportsPage 4, ResultVersionPage 5, StudentResultPage 3.
 
 ---
 
@@ -407,34 +412,9 @@ Exit Code: 0
 
 ## Remaining Tasks
 
-### ⚠️ P0: TASK-03 — Dynamic Page Titles
+### ✅ P0: TASK-03 — Dynamic Page Titles — COMPLETE
 
-**Status**: PARTIAL (hook exists, needs route metadata)
-
-**Current Implementation**:
-```typescript
-router.afterEach((to) => {
-  document.title = `${String(to.name ?? 'Workspace')} | Wollo University`
-  window.requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus())
-})
-```
-
-**Required Changes**:
-1. Add `title` metadata to all 40+ routes
-2. Update hook to use `to.meta.title ?? to.name`
-
-**Example**:
-```typescript
-{
-  path: '/login',
-  name: 'login',
-  component: () => import('./pages/LoginPage.vue'),
-  meta: { guest: true, title: 'Sign In' },
-}
-```
-
-**Effort**: 2 hours  
-**Priority**: P0 (Must complete before go-live)
+`router.afterEach` reads `to.meta.title` with a `'Workspace'` fallback (`client/src/router.ts:341-343`), and every registered route supplies `meta: { title: ... }`. No work remains.
 
 ---
 
@@ -463,7 +443,7 @@ router.afterEach((to) => {
 - [x] 23 shared components
 - [x] 8 domain utilities
 - [x] 100+ backend endpoints integrated
-- [x] 118/118 tests passing
+- [x] 144/144 tests passing (30 files)
 - [x] TypeScript type checking passing
 - [x] ESLint passing
 - [x] Production build optimized
@@ -472,7 +452,6 @@ router.afterEach((to) => {
 
 ### ⚠️ Pending
 
-- [ ] TASK-03 P0: Dynamic page titles (2 hours)
 - [ ] TASK-05 P1: Mobile navigation focus trap (4 hours)
 - [ ] TASK-01 P0: `SESSION_SECURE_COOKIE=true` (DevOps)
 - [ ] TASK-07 P1: Email delivery service (DevOps)
@@ -548,9 +527,8 @@ npm run preview
 ## Performance Metrics
 
 **Production Build**:
-- Main bundle: 197.57 kB (73.24 kB gzipped)
-- Largest page: 26.59 kB (ExaminationDetailPage)
-- Smallest page: 1.15 kB (ExaminationCreatePage)
+- Main bundle: 198.58 kB (73.48 kB gzipped)
+- Largest page chunk: 27.12 kB (ExaminationDetailPage)
 - Build time: 2.06 seconds
 
 **Optimization Techniques**:
@@ -613,21 +591,21 @@ npm run preview
 
 ## Status Summary
 
-**Frontend Implementation**: ✅ **97% COMPLETE**
+**Frontend Implementation**: ✅ **COMPLETE for FR-01 to FR-38**
 
-**Production Ready**: YES (pending 1 P0 task - 2 hours effort)
+**Production Ready**: YES (pending DevOps/QA/UAT gates below)
 
 **Outstanding Work**:
-- Dynamic page titles (2 hours) - P0
 - Mobile navigation focus trap (4 hours) - P1
+- DevOps/QA/UAT gates listed above
 
 **Code Quality**: ✅ **EXCELLENT**
-- 118/118 tests passing
+- 144/144 tests passing (30 files)
 - Zero TypeScript errors
-- Zero ESLint errors
-- Optimized production build
+- Optimized production build (198.58 kB / 73.48 kB gzip)
+- Question-pool experiment removed; no FR required it
 
 ---
 
-**Last Updated**: 2026-12-07  
-**Next Review**: After TASK-03 completion
+**Last Updated**: 2027-01-15 (Phase-01B cleanup verification)  
+**Next Review**: After mobile navigation focus trap

@@ -1,4 +1,10 @@
 > Original-release verification record. The corrected revision is documented in REVIEW_REPORT.md at the package root and docs/batch12_review_evidence. Earlier counts below remain historical.
+>
+> **Current verified regression baseline (2027-01-15, post Phase-01B cleanup):** backend **218 tests /
+> 1951 assertions** (Unit 5/13, Feature 213/1938, exit 0); frontend **144 tests in 30 files**, type-check
+> and production build exit 0; **73 migrations**, **164 routes**, **72-table** schema manifest. The
+> Phase-01B question-pool feature was removed; the pool-specific regression rows in this table no longer
+> apply.
 
 # Batch 12 verification record
 

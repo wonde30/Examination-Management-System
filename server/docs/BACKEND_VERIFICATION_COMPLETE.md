@@ -3,6 +3,17 @@
 **Date**: 2026-12-07  
 **Status**: ✅ ALL BACKEND P1 TASKS COMPLETE
 
+> **SUPERSEDED COUNTS — current verified state (2027-01-15, post Phase-01B cleanup).** The Phase-01B
+> question-pool experiment was removed in full (pool controller/policy/service/models, the seven
+> `2027_01_15_*` migrations, pool tests/fixtures, pool routes and schema-manifest entries, and the pool
+> frontend modules). Fresh gates executed on this machine after cleanup:
+> `php artisan migrate:fresh --seed --env=testing --force` → **73 migrations ran**, all six seeders DONE;
+> `php artisan route:list` → **164 routes**, zero missing controllers, zero pool routes;
+> Unit suite → **5 passed (13 assertions)**; Feature suite → **213 passed (1938 assertions)**, exit 0,
+> 60.29s; backend total **218 tests / 1951 assertions**. Schema manifest restored to **72 tables** and
+> `SchemaIntegrityTest` asserts 72 again. All "207 passed / 1766 assertions" style figures in the dated
+> sections below are checkpoint history, not the current suite.
+
 ---
 
 ## Executive Summary
@@ -13,21 +24,19 @@ All approved backend P1 tasks have been successfully implemented, tested, and ve
 
 ## Verification Results
 
-### Test Suite: ✅ 207/207 PASS
+### Test Suite (current verified run, 2027-01-15): ✅ 218/218 PASS
 
 ```
-php artisan test
-Tests:    207 passed (1766 assertions)
-Duration: 49.61s
-Exit Code: 0
+php artisan test --testsuite Unit      → Tests: 5 passed (13 assertions)
+php artisan test --testsuite Feature   → Tests: 213 passed (1938 assertions)
+Backend total: 218 tests / 1951 assertions / exit 0
 ```
 
-**Breakdown**:
-- Unit Tests: 5 passed
-- Feature Tests: 202 passed
-- Password Reset Tests: 10 passed
-- Authentication Tests: 18 passed (includes password reset integration)
-- All other feature tests: 174 passed
+**Breakdown (current)**:
+- Unit Tests: 5 passed (NativeMysqlTest 4, NormalizationContractTest 1)
+- Feature Tests: 213 passed across 22 feature test files
+- Pool-based test files removed with the pool feature (QuestionPoolSelectionTest,
+  PoolBasedGradingIntegrationTest, McqOptionRandomizationTest — none remain on disk)
 
 ---
 

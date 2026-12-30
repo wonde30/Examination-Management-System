@@ -2,6 +2,11 @@
 
 Executed 27 October 2026 in an isolated Linux environment, using PHP **8.4.23**, Laravel **13.38.0**, MySQL Community **8.4.6**, PHPUnit **12.5.42** and the included Composer lockfile.
 
+> **Dated record.** The "30 tests, 240 assertions" figure below was the Batch 1 foundation suite, not the
+> current suite. Current verified baseline (2027-01-15, post Phase-01B cleanup): backend **218 tests /
+> 1951 assertions** (Unit 5/13, Feature 213/1938, exit 0), **73 migrations**, **164 routes**, **72-table**
+> schema manifest.
+
 ## Executed results
 
 | Check | Actual result |

@@ -42,8 +42,18 @@ server/storage/*.key
 auth.json
 
 # UAT and private credentials — keep local only, NEVER commit
-server/storage/app/uat-admin-credentials.txt
+server/storage/app/uat-*.txt
+server/storage/app/private/database-backups/*.sql
+server/storage/app/private/database-backups/*.sql.*
+uat-*.txt
 uat-admin-credentials.txt
+
+# Audit scratch directories — local only, NEVER commit
+.audit_tmp/
+
+# Explicit non-local env variants (defence-in-depth)
+.env.testing
+.env.development
 
 # Private keys and certificates
 *.pem

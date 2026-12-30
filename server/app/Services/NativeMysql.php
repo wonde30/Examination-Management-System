@@ -32,15 +32,30 @@ class NativeMysql
             }
         } finally {
             if (is_resource($process)) {
-                if (proc_get_status($process)['running']) {
-                    proc_terminate($process);
-                    $until = microtime(true) + 1;
-                    do {
-                        usleep(50000);
-                        $running = proc_get_status($process)['running'];
-                    } while ($running && microtime(true) < $until);
-                    if ($running) {
-                        proc_terminate($process, 9);
+                $status = proc_get_status($process);
+                if ($status['running']) {
+                    $pid = $status['pid'];
+                    if (PHP_OS_FAMILY === 'Windows') {
+                        // On Windows, proc_terminate() calls TerminateProcess() which succeeds
+                        // immediately, but proc_get_status()['running'] continues to report true
+                        // until proc_close() reaps the handle. Skip the status-poll loop and
+                        // go directly to proc_close(), which will return immediately.
+                        proc_terminate($process);
+                        // Safety net: if the PID is still alive after terminate (unexpected),
+                        // force-kill the entire process tree before closing.
+                        if ($pid > 0) {
+                            @exec('taskkill /F /T /PID ' . (int) $pid . ' 2>NUL');
+                        }
+                    } else {
+                        proc_terminate($process);
+                        $until = microtime(true) + 1;
+                        do {
+                            usleep(50000);
+                            $running = proc_get_status($process)['running'];
+                        } while ($running && microtime(true) < $until);
+                        if ($running) {
+                            proc_terminate($process, 9);
+                        }
                     }
                 }
                 proc_close($process);

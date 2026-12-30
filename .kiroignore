@@ -1,0 +1,28 @@
+﻿# ============================================================
+# WU Examination Management System — combined/ root .kiroignore
+# Keeps the agent out of dependencies, secrets, dumps, logs,
+# build artifacts, and audit scratch output.
+# ============================================================
+
+# Dependencies
+vendor/
+node_modules/
+
+# Frontend build artifacts
+client/dist/
+
+# Backend runtime logs and private storage
+server/storage/logs/
+server/storage/app/private/database-backups/
+server/storage/app/uat-*.txt
+
+# Audit scratch directories
+.audit_tmp/
+
+# Database dumps and logs (anywhere)
+*.sql
+*.log
+
+# Local environment and secrets — NEVER read or edit via agent
+.env
+.env.testing

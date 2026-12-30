@@ -33,3 +33,7 @@ Thumbs.db
 /.phpunit.cache/
 /bootstrap/cache/*.php
 /storage/logs/*.log
+/storage/app/uat-*.txt
+/storage/app/private/database-backups/*.sql
+/storage/app/private/database-backups/*.sql.*
+.audit_tmp/

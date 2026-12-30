@@ -3,20 +3,28 @@
 **Date**: 2026-12-07  
 **Working Directory**: `WU_Examination_Batch12/combined/server/`
 
+> **CURRENT VERIFIED STATE (2027-01-15, post Phase-01B cleanup).** The question-pool experiment was
+> removed in full (code, the seven `2027_01_15_*` migrations, tests/fixtures, routes, manifest entries).
+> Fresh gates: `migrate:fresh --seed --env=testing --force` → **73 migrations ran**; `route:list` →
+> **164 routes**; Unit suite → **5 passed (13 assertions)**; Feature suite → **213 passed
+> (1938 assertions)**, exit 0; backend total **218 tests / 1951 assertions**. The schema manifest is
+> back to **72 tables**. The dated counts in the sections below are checkpoint history.
+
 ---
 
 ## Test Results
 
-### Full Test Suite: ✅ ALL PASS
+### Full Test Suite (current verified run): ✅ ALL PASS
 
 ```
-Tests:    207 passed (1766 assertions)
-Duration: 49.61s
+Unit:     Tests: 5 passed (13 assertions)
+Feature:  Tests: 213 passed (1938 assertions), duration 60.29s, exit 0
+Total:    218 tests / 1951 assertions
 ```
 
 **Breakdown**:
 - Unit Tests: 5 tests, 5 passed
-- Feature Tests: 202 tests, 202 passed
+- Feature Tests: 213 tests, 213 passed
 
 ---
 

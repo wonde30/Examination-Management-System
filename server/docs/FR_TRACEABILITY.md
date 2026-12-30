@@ -280,3 +280,56 @@ The original 38 FR statements above are unchanged. Batch 11 adds authorized scri
 ## Batch 12 final engineering acceptance checkpoint
 
 The original 38 FR statements are retained. Current whole-system test/acceptance mapping is FR_ACCEPTANCE.csv; original proposal wording is preserved there verbatim. Batch 12 closes the audit-reading UI gap, keeps report discovery SQL-paginated and strengthens operational proxy/session/schema/scheduler readiness. All academic, preparation/delivery, grading/publication, student-result, reporting/notification/export and recovery work remains. Historical status paragraphs above record earlier checkpoints; use BATCH12_VERIFICATION.md and the final acceptance registers for current evidence. The engineering package does not invent university UAT, capacity thresholds, RPO/RTO or actual host approval. GO_LIVE_STATUS.json lists external blockers.
+
+## Final verified FR register — post Phase-01B cleanup (2027-01-15)
+
+The unbilled Phase-01B question-pool / per-attempt MCQ-option-randomization experiment was **removed in full** (OPTION A): pool controller, policy, service, models (`QuestionPool`, `ExaminationRevisionPool`, `AttemptQuestionOption`), the seven `2027_01_15_*` migrations, pool tests/fixtures, pool routes, pool schema-manifest entries, and the frontend pool page/store/API/type modules. No FR between FR-01 and FR-38 required pools; FR-10/13/17 are satisfied by the fixed-paper path (FR-13 keeps fixed/random question order with **no option-order randomization**, exactly as stated above).
+
+Register extracted from the removed root report `SYSTEM_IMPLEMENTATION_AND_REQUIREMENTS_AUDIT.md`, corrected: the four nonexistent test filenames it cited are replaced by the real files (`AuthenticationAdditionalTest.php` → `AuthenticationAdminE2ETest.php`; `PoolBasedGradingTest.php` → `BatchFiveGradingTest.php`; `NormalizationConsistencyTest.php` → `tests/Unit/NormalizationContractTest.php`; `AttemptPresenterTest.php` → `AttemptPresenterQueryCountTest.php`), and every pool-only reference is dropped.
+
+| FR | Requirement summary | Backend implementation | Frontend | Test files (verified on disk) | Status |
+|---|---|---|---|---|---|
+| 01 | Authentication (login/logout/reset) | `AuthController` login/me/logout/forgot/reset | `LoginPage.vue`, `ForgotPasswordPage.vue`, `ResetPasswordPage.vue` | `AuthenticationTest.php`, `AuthenticationAdminE2ETest.php`, `PasswordResetTest.php` | VERIFIED IN CODE |
+| 02 | User management | `UserController` | `AccountsPage.vue` | `AccountsAndAccessTest.php` | VERIFIED IN CODE |
+| 03 | RBAC for 8 actors | `AccessController`, `DirectPermissions`, `AccessControl`, policies | `AccessPage.vue`, `UserRoleAssignments.vue` | `AccountsAndAccessTest.php`, `ScopeAndAuditTest.php`, `BatchTwelveReleaseTest.php` | VERIFIED IN CODE |
+| 04 | Student management | `StudentProfileController` | `AcademicResourcePage.vue` | `AcademicManagementTest.php` | VERIFIED IN CODE |
+| 05 | Instructor management | `InstructorProfileController`, `InstructorAssignmentController` | `AcademicResourcePage.vue` | `AcademicManagementTest.php` | VERIFIED IN CODE |
+| 06 | Department/program hierarchy | `AcademicUnitController`, `ProgramController`, `SectionController` | `AcademicHubPage.vue`, `AcademicResourcePage.vue` | `AcademicManagementTest.php` | VERIFIED IN CODE |
+| 07 | Course management | `CourseController`, `CourseOfferingController`, `ProgramCourseController`, `CourseEnrollmentController` | `AcademicResourcePage.vue` | `AcademicManagementTest.php` | VERIFIED IN CODE |
+| 08 | Examination scheduling | `ExaminationController::schedule`, window validation in `ExaminationAuthoring` | `ExaminationDetailPage.vue` | `BatchNineWorkspaceTest.php` | VERIFIED IN CODE |
+| 09 | Examination creation | `ExaminationController::store` → `ExaminationAuthoring::create` | `ExaminationCreatePage.vue`, `ExaminationDetailPage.vue` | `BatchThreeAuthoringTest.php` | VERIFIED IN CODE |
+| 10 | Question bank | `QuestionBankController`, `QuestionBank` (categories, immutable versions) | `QuestionBankPage.vue`, `QuestionEditor.vue` | `BatchThreeAuthoringTest.php`, `BatchEightWorkspaceTest.php` | VERIFIED IN CODE (fixed-paper path only) |
+| 11 | Five question types | `QuestionBank::revise/assertComplete/version` type graphs | `QuestionEditor.vue`, `StudentAnswer.vue`, `ScriptAnswer.vue` | `BatchThreeAuthoringTest.php` | VERIFIED IN CODE |
+| 12 | Paper preparation | `ExaminationController::paper/paperRead` → `ExaminationAuthoring::paper` | `ExaminationPaper.vue` | `BatchNineWorkspaceTest.php` | VERIFIED IN CODE |
+| 13 | Exam configuration | `ExaminationConfigurationController`, validation parity | `ExamSettingsForm.vue`, `ExaminationConfigurationPage.vue` | `BatchFourDeliveryTest.php`, `ExaminationConfigurationPage.test.ts` | VERIFIED IN CODE (no option-order randomization) |
+| 14 | Eligibility | `ExaminationController::eligibility/eligibilityStore` | `ExaminationEligibility.vue` | `BatchFourDeliveryTest.php` | VERIFIED IN CODE |
+| 15 | Publication lifecycle | `ExaminationAuthoring::transition` submit/review/schedule/publish/unpublish/cancel | `ExaminationDetailPage.vue`, `WorkflowHistory.vue` | `BatchNineWorkspaceTest.php` | VERIFIED IN CODE |
+| 16 | Student exam access | `StudentExaminationController::schedules` | `StudentExaminationsPage.vue` | `BatchTenDeliveryWorkspaceTest.php` | VERIFIED IN CODE |
+| 17 | Online delivery | `ExaminationAttempts::start/read`, `AttemptPresenter::live` | `StudentAttemptPage.vue`, `StudentAnswer.vue` | `BatchFourDeliveryTest.php` | VERIFIED IN CODE (fixed-paper path) |
+| 18 | Timer + auto expiry | synchronous `window()`/`expire()`, `ExpireExaminationAttempts` command | `AttemptSession` (`src/lib/attemptSession.ts`) | `BatchFourDeliveryTest.php`, `src/lib/attemptSession.test.ts` | VERIFIED IN CODE (cron-independent enforcement) |
+| 19 | Answer submission | `StudentExaminationController::save/submit` | `StudentAttemptPage.vue` | `BatchFourDeliveryTest.php` | VERIFIED IN CODE |
+| 20 | Autosave | optimistic `save_revision` batch saves + replay tolerance | `AttemptSession` periodic loop | `BatchFourDeliveryTest.php`, `src/lib/attemptSession.test.ts` | VERIFIED IN CODE |
+| 21 | Attempt management | `ExaminationAttempts` allocation/resume/limit/void, `AttemptMonitorController` | `StudentAttemptsPage.vue`, `AttemptMonitoringPage.vue`, `AttemptMonitorDetailPage.vue`, `StaffAttemptPage.vue` | `BatchTenDeliveryWorkspaceTest.php`, `AttemptPresenterQueryCountTest.php` | VERIFIED IN CODE |
+| 22 | Automatic grading | `AutomaticGrading`, `GradingController::automatic`, `GradeObjectiveAttempts` | `GradingScriptPage.vue` | `BatchFiveGradingTest.php`, `GradingScriptQueryCountTest.php` | VERIFIED IN CODE |
+| 23 | Manual grading/corrections | `GradeBook::manual`, `GradingController::manual/correction/history` | `GradeEditor.vue`, `GradingScriptPage.vue`, `ScriptAnswer.vue` | `BatchElevenResultsWorkspaceTest.php`, `src/components/GradeEditor.test.ts` | VERIFIED IN CODE |
+| 24 | Result calculation | `ResultWorkflow::calculate`, `ResultMath` exact decimals | `AttemptResultsPage.vue`, `ResultVersionPage.vue`, `ResultTotals.vue` | `BatchFiveGradingTest.php`, `StudentResultsQueryCountTest.php` | VERIFIED IN CODE |
+| 25 | Review/approval | `ResultWorkflow::transition(review)` + `independent()` | `ResultVersionPage.vue`, `WorkflowHistory.vue` | `BatchFiveGradingTest.php` | VERIFIED IN CODE |
+| 26 | Publication/revocation | `ResultWorkflow::transition(publish/revoke)` atomic replace | `ResultVersionPage.vue` | `BatchElevenResultsWorkspaceTest.php` | VERIFIED IN CODE |
+| 27 | Student result access | `StudentResultController` own-published-only | `StudentResultsPage.vue`, `StudentResultPage.vue` | `BatchElevenResultsWorkspaceTest.php`, `src/pages/StudentResultPage.test.ts` | VERIFIED IN CODE |
+| 28 | Reports | `OperationsController::report/reportOptions`, `ExaminationReports` | `ReportsPage.vue` | `BatchSixOperationsTest.php`, `src/pages/ReportsPage.test.ts` | VERIFIED IN CODE |
+| 29 | Participation tracking | attempt status tracking + monitoring endpoints | monitoring pages | `BatchTenDeliveryWorkspaceTest.php` | VERIFIED IN CODE |
+| 30 | Notifications/announcements | `CommunicationController`, `NotificationDispatch`, `DispatchExaminationReminders` | `NotificationsPage.vue`, `AnnouncementsPage.vue` | `BatchSixOperationsTest.php` | VERIFIED IN CODE |
+| 31 | Record retention | full versioned schema, **72 tables** | history components | `SchemaIntegrityTest.php`, `tests/Unit/NormalizationContractTest.php` | VERIFIED IN CODE |
+| 32 | Audit trail | `AuditService`, `AuditController` | `AuditPage.vue` | `ScopeAndAuditTest.php`, `BatchTwelveReleaseTest.php`, `src/pages/AuditPage.test.ts` | VERIFIED IN CODE |
+| 33 | Security | closed-script gating, key isolation, own-result enforcement | server-enforced | `ScopeAndAuditTest.php`, `BatchFiveGradingTest.php` | VERIFIED IN CODE |
+| 34 | Backup/recovery | `DatabaseRecovery`, backup/restore/verify commands + endpoints | `BackupsPage.vue`, `RecoveryVerification.vue` | `BatchSevenRecoveryTest.php`, `src/components/RecoveryVerification.test.ts` | PARTIAL — legacy manifest-less backups cannot auto-verify (explicit refusal path) |
+| 35 | Dashboards | `OperationsController::dashboard` scoped widgets | `DashboardPage.vue` | `BatchSixOperationsTest.php` | VERIFIED IN CODE |
+| 36 | Exports | `OperationsController::export`, `ReportExport` CSV/XLSX/PDF | `ReportsPage.vue` | `BatchSixOperationsTest.php` | VERIFIED IN CODE |
+| 37 | History | versioned revisions/grades/results + history report | `WorkflowHistory.vue`, `ResultVersionPage.vue` | `BatchElevenResultsWorkspaceTest.php` | VERIFIED IN CODE |
+| 38 | System configuration | `AcademicYearController`, `SemesterController`, `ExaminationConfigurationController` | `ExaminationConfigurationPage.vue` | `BatchEightWorkspaceTest.php`, `src/pages/ExaminationConfigurationPage.test.ts` | VERIFIED IN CODE |
+
+Execution evidence for this register (same machine, same cleanup commit state): backend Feature suite
+**213 passed (1938 assertions)** plus Unit suite **5 passed (13 assertions)**; frontend **30 Vitest files /
+144 tests passed**, `vue-tsc --noEmit` exit 0, production build exit 0 (index bundle 198.58 kB / 73.48 kB gzip);
+**73 migrations** ran under `migrate:fresh --seed --env=testing --force`; `route:list` shows **164 routes**
+with zero missing controllers and zero pool routes.
