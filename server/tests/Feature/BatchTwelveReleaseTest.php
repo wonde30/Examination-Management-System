@@ -78,6 +78,36 @@ class BatchTwelveReleaseTest extends BatchTwoTestCase
         $this->assertFalse($this->checks()['scheduler_recent_heartbeat']);
     }
 
+    public function test_readiness_innodb_and_primary_key_check_reads_the_real_mysql_schema(): void
+    {
+        $c = $this->checks();
+        $this->assertArrayHasKey('innodb_base_tables_with_primary_keys', $c);
+        $this->assertTrue($c['innodb_base_tables_with_primary_keys']);
+
+        $expected = array_column(json_decode(file_get_contents(base_path('docs/schema.json')), true), 'name');
+        $rows = DB::table('information_schema.TABLES')
+            ->where('TABLE_SCHEMA', DB::connection()->getDatabaseName())
+            ->whereIn('TABLE_NAME', $expected)
+            ->get(['TABLE_NAME', 'TABLE_TYPE', 'ENGINE']);
+        $this->assertSame(count($expected), $rows->count());
+        foreach ($rows as $row) {
+            $this->assertSame('BASE TABLE', $row->TABLE_TYPE, $row->TABLE_NAME);
+            $this->assertSame('InnoDB', $row->ENGINE, $row->TABLE_NAME);
+        }
+
+        $dropped = false;
+        try {
+            DB::statement('ALTER TABLE `roles` DROP PRIMARY KEY, ADD UNIQUE KEY `roles_id_key` (`id`)');
+            $dropped = true;
+            $this->assertFalse($this->checks()['innodb_base_tables_with_primary_keys']);
+        } finally {
+            if ($dropped) {
+                DB::statement('ALTER TABLE `roles` DROP INDEX `roles_id_key`, ADD PRIMARY KEY (`id`)');
+            }
+        }
+        $this->assertTrue($this->checks()['innodb_base_tables_with_primary_keys']);
+    }
+
     public function test_report_discovery_is_paginated_in_sql_without_materializing_all_authorized_ids(): void
     {
         $this->travelTo(Carbon::parse('2026-03-01 10:00:00', 'UTC'));

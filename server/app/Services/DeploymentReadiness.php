@@ -75,11 +75,33 @@ final class DeploymentReadiness
             $applied = DB::table('migrations')->pluck('migration')->all();
             $files = array_map(fn ($file) => basename($file, '.php'), glob(database_path('migrations/*.php')));
             $add('all_package_migrations_applied', array_diff($files, $applied) === []);
-            $actual = array_keys(app(RecoveryEvidence::class)->schema(DB::connection()));
             $expected = array_column(json_decode(file_get_contents(base_path('docs/schema.json')), true), 'name');
-            $add('all_package_tables_present', array_diff($expected, $actual) === []);
-            $add('innodb_base_tables_with_primary_keys', true);
+            // Isolate the PK-sensitive recovery snapshot walk: a missing primary key must surface as
+            // innodb_base_tables_with_primary_keys => false, never as an absent check key.
+            try {
+                $actual = array_keys(app(RecoveryEvidence::class)->schema(DB::connection()));
+                $add('all_package_tables_present', array_diff($expected, $actual) === []);
+            } catch (\Throwable) {
+                $add('all_package_tables_present', false);
+            }
+            $schemaName = (string) DB::connection()->getDatabaseName();
+            $engines = DB::table('information_schema.TABLES')
+                ->where('TABLE_SCHEMA', $schemaName)
+                ->where('TABLE_TYPE', 'BASE TABLE')
+                ->whereIn('TABLE_NAME', $expected)
+                ->pluck('ENGINE', 'TABLE_NAME');
+            $primaryKeys = DB::table('information_schema.TABLE_CONSTRAINTS')
+                ->where('TABLE_SCHEMA', $schemaName)
+                ->where('CONSTRAINT_TYPE', 'PRIMARY KEY')
+                ->whereIn('TABLE_NAME', $expected)
+                ->pluck('CONSTRAINT_TYPE', 'TABLE_NAME');
+            $add('innodb_base_tables_with_primary_keys', collect($expected)->every(
+                fn ($table) => ($engines[$table] ?? null) === 'InnoDB' && ($primaryKeys[$table] ?? null) === 'PRIMARY KEY'
+            ));
         } catch (\Throwable) {
+            // Total database failure must still expose both schema check keys as failed.
+            $add('all_package_tables_present', false);
+            $add('innodb_base_tables_with_primary_keys', false);
             $add('database_schema_checks', false);
         }
         foreach (['dump_binary', 'client_binary'] as $key) {
