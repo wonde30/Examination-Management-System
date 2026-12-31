@@ -95,9 +95,16 @@ class BatchTwelveReleaseTest extends BatchTwoTestCase
             $this->assertSame('InnoDB', $row->ENGINE, $row->TABLE_NAME);
         }
 
-        DB::statement('ALTER TABLE `roles` DROP PRIMARY KEY, ADD UNIQUE KEY `roles_id_key` (`id`)');
-        $this->assertFalse($this->checks()['innodb_base_tables_with_primary_keys']);
-        DB::statement('ALTER TABLE `roles` DROP INDEX `roles_id_key`, ADD PRIMARY KEY (`id`)');
+        $dropped = false;
+        try {
+            DB::statement('ALTER TABLE `roles` DROP PRIMARY KEY, ADD UNIQUE KEY `roles_id_key` (`id`)');
+            $dropped = true;
+            $this->assertFalse($this->checks()['innodb_base_tables_with_primary_keys']);
+        } finally {
+            if ($dropped) {
+                DB::statement('ALTER TABLE `roles` DROP INDEX `roles_id_key`, ADD PRIMARY KEY (`id`)');
+            }
+        }
         $this->assertTrue($this->checks()['innodb_base_tables_with_primary_keys']);
     }
 
