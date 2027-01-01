@@ -29,6 +29,7 @@ final class AccessControl
         }
         $assignments = RoleAssignment::query()->with('userUnitScopes')
             ->where('user_id', $user->id)
+            ->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now('UTC')))
             ->whereHas('role.permissions', fn (Builder $q) => $q->where('code', $permission))->get();
         $assignments = $assignments->concat(app(DirectPermissions::class)->grants($user, $permission));
         request()->attributes->set($key, $assignments);

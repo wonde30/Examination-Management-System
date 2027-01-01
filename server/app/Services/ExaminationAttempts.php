@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\ExaminationAttempt;
 use App\Models\User;
 use App\Support\AuthoringInput as Input;
+use App\Support\NetworkAddresses;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -37,6 +38,7 @@ final class ExaminationAttempts
                     return ['accepted' => false, 'reason' => 'deadline_elapsed', 'resumed' => true, 'attempt' => $this->presenter->receipt($a)];
                 }
                 $bound = DB::table('examination_revisions')->where('id', $a->examination_revision_id)->firstOrFail();
+                $this->guardLab($bound);
                 $this->access->context($actor, $elig, $exam, $bound);
                 $this->window($bound);
 
@@ -44,6 +46,7 @@ final class ExaminationAttempts
             }
             $this->access->context($actor, $elig, $exam, $revision);
             $this->window($revision);
+            $this->guardLab($revision);
             if ($attempts->count() !== (int) $d['expected_attempt_count']) {
                 abort(409, 'Attempt count changed. Refresh before starting another attempt.');
             }
@@ -61,7 +64,9 @@ final class ExaminationAttempts
             $now = CarbonImmutable::now('UTC');
             $this->window($revision, $now);
             $deadline = $now->addSeconds($revision->duration_seconds)->min(CarbonImmutable::parse($revision->ends_at, 'UTC'));
-            $id = DB::table('examination_attempts')->insertGetId(['examination_eligibility_id' => $elig->id, 'examination_revision_id' => $revision->id, 'attempt_no' => 1 + (int) ($attempts->max('attempt_no') ?? 0), 'started_at' => $now->format('Y-m-d H:i:s.u'), 'deadline_at' => $deadline->format('Y-m-d H:i:s.u'), 'status' => 'in_progress']);
+            $ip = (string) (request()->ip() ?? '');
+            $userAgent = mb_substr((string) (request()->userAgent() ?? ''), 0, 1024);
+            $id = DB::table('examination_attempts')->insertGetId(['examination_eligibility_id' => $elig->id, 'examination_revision_id' => $revision->id, 'attempt_no' => 1 + (int) ($attempts->max('attempt_no') ?? 0), 'started_at' => $now->format('Y-m-d H:i:s.u'), 'deadline_at' => $deadline->format('Y-m-d H:i:s.u'), 'status' => 'in_progress', 'started_ip_address' => $ip !== '' ? $ip : null, 'started_user_agent' => $userAgent !== '' ? $userAgent : null]);
             $questions = $paper->all();
             if ($revision->question_order === 'random') {
                 for ($i = count($questions) - 1; $i > 0; $i--) {
@@ -72,7 +77,7 @@ final class ExaminationAttempts
             foreach ($questions as $i => $q) {
                 DB::table('attempt_questions')->insert(['examination_attempt_id' => $id, 'examination_question_id' => $q->id, 'position' => $i + 1]);
             }
-            $this->audit->record('attempts.started', ExaminationAttempt::query()->findOrFail($id), $actor, [], ['attempt_no' => 1 + (int) ($attempts->max('attempt_no') ?? 0), 'question_count' => count($questions)]);
+            $this->audit->record('attempts.started', ExaminationAttempt::query()->findOrFail($id), $actor, [], [], ['attempt_no' => 1 + (int) ($attempts->max('attempt_no') ?? 0), 'question_count' => count($questions), ...$this->integrityMeta(null)]);
 
             return ['accepted' => true, 'resumed' => false, 'attempt' => $this->presenter->receipt(DB::table('examination_attempts')->where('id', $id)->firstOrFail())];
         }, 3);
@@ -94,8 +99,17 @@ final class ExaminationAttempts
 
             $live = $this->presenter->live($a);
             $this->expire($a, $actor);
+            if ($a->status === 'in_progress') {
+                // Routine 30-second polling polls must not flood audit_logs; flag client drift only.
+                $meta = $this->integrityMeta($a);
+                if ($meta['ip_changed'] || $meta['user_agent_changed']) {
+                    $this->audit->record('attempts.read', ExaminationAttempt::query()->findOrFail($id), $actor, [], [], $meta);
+                }
 
-            return $a->status === 'in_progress' ? $live : $this->presenter->receipt($a);
+                return $live;
+            }
+
+            return $this->presenter->receipt($a);
         }, 3);
     }
 
@@ -168,7 +182,7 @@ final class ExaminationAttempts
                 $saved[] = ['attempt_question_id' => $p['aq']->id, 'save_revision' => $revision, 'saved_at' => CarbonImmutable::parse($at, 'UTC')->toISOString(), 'replayed' => false];
             }
             if ($changed) {
-                $this->audit->record('attempts.answers_saved', ExaminationAttempt::query()->findOrFail($id), $actor, [], ['changed_response_count' => $changed]);
+                $this->audit->record('attempts.answers_saved', ExaminationAttempt::query()->findOrFail($id), $actor, [], [], ['changed_response_count' => $changed, ...$this->integrityMeta($a)]);
             }
 
             return ['accepted' => true, 'attempt' => $this->presenter->receipt($a), 'saved' => $saved];
@@ -203,7 +217,7 @@ final class ExaminationAttempts
             $a->status = 'submitted';
             $a->submitted_at = $at->format('Y-m-d H:i:s.u');
             app(AutomaticGrading::class)->forAttempt($a, $actor);
-            $this->audit->record('attempts.submitted', ExaminationAttempt::query()->findOrFail($id), $actor, [], ['status' => 'submitted']);
+            $this->audit->record('attempts.submitted', ExaminationAttempt::query()->findOrFail($id), $actor, [], [], ['status' => 'submitted', ...$this->integrityMeta($a)]);
 
             return ['accepted' => true, 'already_submitted' => false, 'attempt' => $this->presenter->receipt($a)];
         }, 3);
@@ -216,6 +230,32 @@ final class ExaminationAttempts
         $exam = DB::table('examinations')->where('id', $v->examination_id)->firstOrFail();
         $this->access->context($u, $elig, $exam, $v);
         $this->window($v);
+        $this->guardLab($v);
+    }
+
+    /** Optional lab allowlist on the bound revision: a non-empty list restricts the client address. */
+    private function guardLab(object $revision): void
+    {
+        $list = json_decode((string) ($revision->allowed_ip_cidrs ?? ''), true);
+        $list = is_array($list) ? array_values(array_filter($list, 'is_string')) : [];
+        if ($list === []) {
+            return;
+        }
+        abort_unless(NetworkAddresses::contains($list, (string) (request()->ip() ?? '')), 403, 'This examination is restricted to the configured laboratory address range.');
+    }
+
+    /** Client address/agent evidence for attempt audit entries, flagging drift from the attempt's initial values. */
+    private function integrityMeta(?object $attempt): array
+    {
+        $ip = (string) (request()->ip() ?? '');
+        $userAgent = mb_substr((string) (request()->userAgent() ?? ''), 0, 1024);
+
+        return [
+            'ip_address' => $ip !== '' ? $ip : null,
+            'user_agent' => $userAgent !== '' ? $userAgent : null,
+            'ip_changed' => $attempt !== null && $attempt->started_ip_address !== null && $ip !== '' && $ip !== $attempt->started_ip_address,
+            'user_agent_changed' => $attempt !== null && $attempt->started_user_agent !== null && $userAgent !== '' && $userAgent !== $attempt->started_user_agent,
+        ];
     }
 
     private function window(object $v, ?CarbonImmutable $now = null): void
@@ -241,7 +281,7 @@ final class ExaminationAttempts
         $a->submitted_at = $deadline->format('Y-m-d H:i:s.u');
         DB::table('examination_attempts')->where('id', $a->id)->update(['status' => $a->status, 'submitted_at' => $a->submitted_at]);
         app(AutomaticGrading::class)->forAttempt($a, $actor);
-        $this->audit->record('attempts.auto_submitted', ExaminationAttempt::query()->findOrFail($a->id), $actor, [], ['status' => 'auto_submitted', 'source' => 'server_deadline']);
+        $this->audit->record('attempts.auto_submitted', ExaminationAttempt::query()->findOrFail($a->id), $actor, [], [], ['status' => 'auto_submitted', 'source' => 'server_deadline', ...$this->integrityMeta($a)]);
 
         return true;
     }

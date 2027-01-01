@@ -9,6 +9,7 @@ use App\Models\ExaminationEligibility;
 use App\Models\ExaminationRevision;
 use App\Models\User;
 use App\Support\AuthoringInput as Input;
+use App\Support\NetworkAddresses;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,8 @@ final class ExaminationAuthoring
         return ['title' => $required.'|string|max:255', 'instructions' => $required.'|string|max:30000', 'examination_type_id' => $required.'|integer|exists:examination_types,id',
             'starts_at' => $required.'|date_format:Y-m-d\TH:i:s\Z', 'ends_at' => $required.'|date_format:Y-m-d\TH:i:s\Z',
             'duration_seconds' => $required.'|integer|min:1|max:86400', 'attempt_limit' => $required.'|integer|min:1|max:100', 'question_order' => $required.'|in:fixed,random',
-            'weight_percent' => $required.'|numeric|decimal:0,4|gt:0|max:100', 'grading_scale_id' => 'nullable|integer|exists:grading_scales,id', 'rounding_places' => $required.'|integer|min:0|max:4'];
+            'weight_percent' => $required.'|numeric|decimal:0,4|gt:0|max:100', 'grading_scale_id' => 'nullable|integer|exists:grading_scales,id', 'rounding_places' => $required.'|integer|min:0|max:4',
+            'allowed_ip_cidrs' => 'sometimes|nullable|array|max:64', 'allowed_ip_cidrs.*' => 'sometimes|string|max:64'];
     }
 
     private function validateSettings(array $d, int $offering): array
@@ -57,10 +59,36 @@ final class ExaminationAuthoring
         if (isset($rules['max_attempt_limit']) && $d['attempt_limit'] > $rules['max_attempt_limit']) {
             Input::fail('attempt_limit', 'Attempt limit exceeds configured examination rules.');
         }
+        $d['allowed_ip_cidrs'] = $this->encodeCidrs($d['allowed_ip_cidrs'] ?? null);
         $d['starts_at'] = $start->format('Y-m-d H:i:s.u');
         $d['ends_at'] = $end->format('Y-m-d H:i:s.u');
 
         return $d;
+    }
+
+    /** Optional lab allowlist: null/[] stored as NULL, otherwise validated JSON array of addresses/CIDR blocks. */
+    private function encodeCidrs(mixed $list): ?string
+    {
+        if (is_string($list)) {
+            return $list === '' ? null : $list;
+        }
+        $list = $list ?? [];
+        if (! is_array($list)) {
+            Input::fail('allowed_ip_cidrs', 'Provide an optional list of lab addresses or CIDR blocks.');
+        }
+        $normalized = [];
+        foreach ($list as $entry) {
+            $entry = trim((string) $entry);
+            if ($entry === '') {
+                continue;
+            }
+            if (! NetworkAddresses::valid($entry)) {
+                Input::fail('allowed_ip_cidrs', 'Each allowlist entry must be a valid IPv4/IPv6 address or CIDR block.');
+            }
+            $normalized[] = $entry;
+        }
+
+        return $normalized === [] ? null : json_encode($normalized, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }
 
     public function create(User $u, array $d): array
@@ -86,6 +114,7 @@ final class ExaminationAuthoring
         $v = (array) DB::table('examination_revisions')->where('id', $id)->firstOrFail();
         $v['questions'] = DB::table('examination_questions')->where('examination_revision_id', $id)->orderBy('position')->get(['id', 'question_version_id', 'position', 'max_mark'])->all();
         $v['total_marks'] = DB::table('examination_questions')->where('examination_revision_id', $id)->selectRaw('COALESCE(SUM(max_mark),0) AS total')->value('total');
+        $v['allowed_ip_cidrs'] = $v['allowed_ip_cidrs'] === null ? null : (json_decode((string) $v['allowed_ip_cidrs'], true) ?? []);
 
         return $v;
     }
@@ -323,7 +352,7 @@ final class ExaminationAuthoring
     public function eligibility(User $u, int $examId, array $d): array
     {
         app(AccessControl::class)->require($u, 'eligibility.manage');
-        $d = Input::data($d, ['course_enrollment_id' => 'required|integer|exists:course_enrollments,id', 'status' => 'required|in:eligible,ineligible', 'reason' => 'nullable|string|max:3000']);
+        $d = Input::data($d, ['course_enrollment_id' => 'required|integer|exists:course_enrollments,id', 'status' => 'required|in:eligible,ineligible', 'reason' => 'nullable|string|max:3000', 'override_reason' => 'nullable|string|max:3000']);
         if ($d['status'] === 'ineligible' && empty($d['reason'])) {
             Input::fail('reason', 'Explain an ineligibility decision.');
         }
@@ -351,8 +380,15 @@ final class ExaminationAuthoring
                 }
             }
             $old = DB::table('examination_eligibilities')->where('examination_id', $examId)->where('course_enrollment_id', $enrollment->id)->first();
+            $frozen = false;
             if ($old && DB::table('examination_attempts')->where('examination_eligibility_id', $old->id)->lockForUpdate()->first()) {
-                abort(409, 'Eligibility with recorded attempts cannot be changed here.');
+                $frozen = true;
+                // Once the student has started an attempt for this examination, the decision is frozen.
+                // Only a global examinations.manage actor supplying an explicit reason may override, and the reason is audited.
+                $override = trim((string) ($d['override_reason'] ?? '')) !== '' && app(AccessControl::class)->global($actor, 'examinations.manage');
+                if (! $override) {
+                    abort(409, 'Eligibility is frozen: the student already has a recorded attempt. Provide an override reason with global examinations.manage authority.');
+                }
             }
             $values = ['status' => $d['status'], 'reason' => $d['reason'] ?? null, 'decided_by' => $actor->id, 'decided_at' => now()];
             if ($old) {
@@ -367,7 +403,7 @@ final class ExaminationAuthoring
                     app(NotificationDispatch::class)->examination($released->id, 'eligible');
                 }
             }
-            $this->audit->record('examinations.eligibility_decided', ExaminationEligibility::query()->findOrFail($id), $actor, [], ['status' => $d['status']]);
+            $this->audit->record('examinations.eligibility_decided', ExaminationEligibility::query()->findOrFail($id), $actor, [], [], ['status' => $d['status'], 'frozen_override' => $frozen, 'override_reason' => $frozen ? ($d['override_reason'] ?? null) : null]);
 
             return (array) DB::table('examination_eligibilities')->where('id', $id)->firstOrFail();
         });

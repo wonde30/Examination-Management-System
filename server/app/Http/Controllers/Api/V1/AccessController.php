@@ -62,7 +62,7 @@ final class AccessController extends Controller
         $user = User::query()->findOrFail($id);
 
         return ApiResponse::success($user->roleAssignments()->with('role', 'userUnitScopes')->get()->map(fn ($a) => [
-            'id' => $a->id, 'role_id' => $a->role_id, 'role_code' => $a->role->code, 'scope_mode' => $a->scope_mode, 'unit_ids' => $a->userUnitScopes->pluck('academic_unit_id')->all(),
+            'id' => $a->id, 'role_id' => $a->role_id, 'role_code' => $a->role->code, 'scope_mode' => $a->scope_mode, 'unit_ids' => $a->userUnitScopes->pluck('academic_unit_id')->all(), 'expires_at' => $a->expires_at,
         ])->all());
     }
 
@@ -70,11 +70,11 @@ final class AccessController extends Controller
     {
         $this->access->require($r->user(), 'access.manage', true);
         $user = User::query()->findOrFail($id);
-        $this->keys($r, ['role_id', 'scope_mode', 'unit_ids']);
-        $d = $r->validate(['role_id' => ['required', 'integer', 'exists:roles,id'], 'scope_mode' => ['required', 'in:global,unit,assigned,self'], 'unit_ids' => ['sometimes', 'array', 'max:500'], 'unit_ids.*' => ['required', 'integer', 'distinct', 'exists:academic_units,id']]);
+        $this->keys($r, ['role_id', 'scope_mode', 'unit_ids', 'expires_at']);
+        $d = $r->validate(['role_id' => ['required', 'integer', 'exists:roles,id'], 'scope_mode' => ['required', 'in:global,unit,assigned,self'], 'unit_ids' => ['sometimes', 'array', 'max:500'], 'unit_ids.*' => ['required', 'integer', 'distinct', 'exists:academic_units,id'], 'expires_at' => ['sometimes', 'nullable', 'date_format:Y-m-d\TH:i:s\Z', 'after:now']]);
         $record = $this->action->assignment($r->user(), $user, $d);
 
-        return ApiResponse::success(['id' => $record->id, 'user_id' => $user->id, 'role_id' => $record->role_id, 'scope_mode' => $record->scope_mode], 'Role assignment saved.');
+        return ApiResponse::success(['id' => $record->id, 'user_id' => $user->id, 'role_id' => $record->role_id, 'scope_mode' => $record->scope_mode, 'expires_at' => $record->expires_at], 'Role assignment saved.');
     }
 
     public function remove(Request $r, int $id, int $assignment): JsonResponse

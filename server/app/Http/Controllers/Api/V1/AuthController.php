@@ -36,7 +36,17 @@ final class AuthController extends Controller
             if (! $fresh->is_active || $fresh->auth_version !== $user->auth_version || $fresh->password !== $user->password) {
                 return null;
             }
-            $audit->record('auth.login', $fresh, $fresh);
+            // A student may not hold concurrent active examination sessions on two devices.
+            // Purge prior database sessions and bump auth_version so any surviving session is
+            // rejected by EnsureActiveSession; the fresh session below stores the new version.
+            $singleSession = false;
+            if (DB::table('student_profiles')->where('user_id', $fresh->id)->exists()) {
+                DB::table('sessions')->where('user_id', $fresh->id)->delete();
+                $fresh->auth_version = (int) $fresh->auth_version + 1;
+                $fresh->save();
+                $singleSession = true;
+            }
+            $audit->record('auth.login', $fresh, $fresh, [], [], ['single_session_enforced' => $singleSession]);
 
             return $fresh;
         });

@@ -111,6 +111,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::patch('/course-offerings/{id}', [CourseOfferingController::class, 'update'])->whereNumber('id')->name('course-offerings.update');
         Route::get('/course-enrollments', [CourseEnrollmentController::class, 'index'])->name('course-enrollments.index');
         Route::post('/course-enrollments', [CourseEnrollmentController::class, 'store'])->name('course-enrollments.store');
+        Route::post('/course-offerings/{courseOffering}/enrollments/import', [CourseEnrollmentController::class, 'import'])->whereNumber('courseOffering')->name('course-enrollments.import');
         Route::get('/course-enrollments/{id}', [CourseEnrollmentController::class, 'show'])->whereNumber('id')->name('course-enrollments.show');
         Route::patch('/course-enrollments/{id}', [CourseEnrollmentController::class, 'update'])->whereNumber('id')->name('course-enrollments.update');
         Route::get('/instructor-assignments', [InstructorAssignmentController::class, 'index'])->name('instructor-assignments.index');

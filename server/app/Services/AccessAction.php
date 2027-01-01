@@ -9,6 +9,7 @@ use App\Models\Role;
 use App\Models\RoleAssignment;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
 
 final class AccessAction
@@ -50,18 +51,23 @@ final class AccessAction
             }
             $user = User::query()->lockForUpdate()->findOrFail($target->id);
             $record = RoleAssignment::query()->where('user_id', $user->id)->where('role_id', $role->id)->first();
-            $before = $record ? ['scope_mode' => $record->scope_mode, 'unit_ids' => $record->userUnitScopes()->pluck('academic_unit_id')->all()] : [];
+            $before = $record ? ['scope_mode' => $record->scope_mode, 'unit_ids' => $record->userUnitScopes()->pluck('academic_unit_id')->all(), 'expires_at' => $record->expires_at] : [];
+            $expiry = isset($data['expires_at']) && $data['expires_at'] !== null ? CarbonImmutable::parse($data['expires_at'], 'UTC') : null;
+            if ($expiry !== null && $expiry <= CarbonImmutable::now('UTC')) {
+                throw ValidationException::withMessages(['expires_at' => ['A time-bound acting assignment must expire in the future.']]);
+            }
             $record ??= new RoleAssignment;
             $record->user_id = $user->id;
             $record->role_id = $role->id;
             $record->scope_mode = $mode;
+            $record->expires_at = $expiry?->format('Y-m-d H:i:s.u');
             $record->save();
             $record->userUnitScopes()->delete();
             foreach ($units as $id) {
                 DB::table('user_unit_scopes')->insert(['role_user_id' => $record->id, 'academic_unit_id' => $id]);
             }
             $this->invariant->assertManagerRemains();
-            $this->audit->record('access.role_assignment_saved', $user, $fresh, $before, ['role_id' => $role->id, 'scope_mode' => $mode, 'unit_ids' => $units]);
+            $this->audit->record('access.role_assignment_saved', $user, $fresh, $before, ['role_id' => $role->id, 'scope_mode' => $mode, 'unit_ids' => $units, 'expires_at' => $expiry?->toISOString()]);
 
             return $record;
         }, true);
