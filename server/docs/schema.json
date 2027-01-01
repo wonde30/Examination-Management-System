@@ -175,6 +175,11 @@
         "Allowed values: global|unit|assigned|self"
       ],
       [
+        "expires_at",
+        "dateTime('expires_at', 6)->nullable()",
+        "Optional acting-assignment expiry (UTC)"
+      ],
+      [
         "created_at, updated_at",
         "timestamps(6)",
         "Laravel creation and last update timestamps (UTC)"
@@ -1383,6 +1388,11 @@
         "Allowed values: fixed|random"
       ],
       [
+        "allowed_ip_cidrs",
+        "text('allowed_ip_cidrs')->nullable()",
+        "Optional JSON lab allowlist of IPv4/IPv6 addresses or CIDR blocks"
+      ],
+      [
         "weight_percent",
         "decimal('weight_percent', 12, 4)",
         "weight percent"
@@ -1619,6 +1629,16 @@
         "status",
         "enum('status', ['in_progress', 'submitted', 'auto_submitted', 'voided'])->default('in_progress')",
         "Allowed values: in_progress|submitted|auto_submitted|voided"
+      ],
+      [
+        "started_ip_address",
+        "string('started_ip_address', 45)->nullable()",
+        "Client address captured when the attempt started"
+      ],
+      [
+        "started_user_agent",
+        "string('started_user_agent', 1024)->nullable()",
+        "Client user agent captured when the attempt started"
       ]
     ],
     "unique": [
@@ -2814,6 +2834,11 @@
         "foreignId('granted_by')",
         "Granting actor",
         "users"
+      ],
+      [
+        "expires_at",
+        "dateTime('expires_at', 6)->nullable()",
+        "Optional direct-grant expiry (UTC)"
       ]
     ],
     "unique": [

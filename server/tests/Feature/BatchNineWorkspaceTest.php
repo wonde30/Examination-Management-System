@@ -95,7 +95,8 @@ class BatchNineWorkspaceTest extends BatchTwoTestCase
         $f = ExaminationFixture::create();
         $this->browser($this->admin());
         $this->getJson('/api/v1/examination-revisions/'.$f['revision'])->assertOk()->assertJsonPath('data.capabilities.edit_settings', false)->assertJsonPath('data.capabilities.edit_paper', false)->assertJsonPath('data.capabilities.cancel', false)->assertJsonPath('data.capabilities.clone', false);
-        $this->getJson('/api/v1/examinations/'.$f['examination'].'/eligibilities')->assertOk()->assertJsonPath('data.0.can_update', false);
+        $this->getJson('/api/v1/examinations/'.$f['examination'].'/eligibilities')->assertOk()->assertJsonPath('data.0.frozen', true)->assertJsonPath('data.0.can_update', true);
+        $this->putJson('/api/v1/examinations/'.$f['examination'].'/eligibilities', ['course_enrollment_id' => $f['enrollment'], 'status' => 'ineligible', 'reason' => 'Blocked without an override reason'])->assertStatus(409);
     }
 
     public function test_all_eight_actor_metadata_and_configuration_boundaries_remain_dynamic(): void

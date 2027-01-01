@@ -136,7 +136,9 @@ final class ExaminationController extends Controller
 
         $canManage = app(ExaminationWorkspace::class)->allowed($r->user(), 'eligibility.manage', $id);
         $attempted = DB::table('examination_attempts')->whereIn('examination_eligibility_id', $p->getCollection()->pluck('id'))->pluck('examination_eligibility_id')->all();
-        $items = $p->getCollection()->map(fn ($row) => [...(array) $row, 'can_update' => $canManage && ! in_array($row->id, $attempted, true)])->all();
+        // Frozen rows stay editable for authorized actors; ExaminationAuthoring enforces the 409 unless a
+        // non-empty override_reason arrives with global examinations.manage authority.
+        $items = $p->getCollection()->map(fn ($row) => [...(array) $row, 'frozen' => in_array($row->id, $attempted, true), 'can_update' => $canManage])->all();
 
         return ApiResponse::paginated($p, $items);
     }

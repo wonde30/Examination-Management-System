@@ -31,6 +31,7 @@
     "user_id",
     "role_id",
     "scope_mode",
+    "expires_at",
     "created_at",
     "updated_at"
   ],
@@ -240,6 +241,7 @@
     "duration_seconds",
     "attempt_limit",
     "question_order",
+    "allowed_ip_cidrs",
     "weight_percent",
     "grading_scale_id",
     "rounding_places",
@@ -279,7 +281,9 @@
     "started_at",
     "deadline_at",
     "submitted_at",
-    "status"
+    "status",
+    "started_ip_address",
+    "started_user_agent"
   ],
   "attempt_questions": [
     "id",
@@ -487,7 +491,8 @@
     "user_id",
     "permission_id",
     "scope_mode",
-    "granted_by"
+    "granted_by",
+    "expires_at"
   ],
   "permission_grant_units": [
     "id",
