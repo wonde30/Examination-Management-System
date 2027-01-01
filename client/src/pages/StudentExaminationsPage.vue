@@ -5,6 +5,7 @@ import { api, message } from '../lib/http'
 import { useAuth } from '../stores/auth'
 import type { Envelope } from '../types'
 import type { Schedule, Receipt } from '../lib/delivery'
+import { durationText as formatDuration } from '../lib/delivery'
 import { showTime } from '../lib/examinations'
 import DataState from '../components/DataState.vue'
 import AttemptReceipt from '../components/AttemptReceipt.vue'
@@ -18,6 +19,7 @@ const auth = useAuth(),
   total = ref(0),
   selected = ref<Schedule | null>(null),
   busy = ref(false),
+  acknowledged = ref(false),
   startError = ref(''),
   closed = ref<Receipt | null>(null)
 let generation = 0,
@@ -49,6 +51,7 @@ async function load(next = page.value) {
 }
 function choose(row: Schedule) {
   selected.value = { ...row }
+  acknowledged.value = false
   startError.value = ''
   closed.value = null
   nextTick(() => {
@@ -157,7 +160,27 @@ onBeforeUnmount(() => {
     <h2 id="start-heading" tabindex="-1" class="text-xl font-semibold">
       {{ selected.active_attempt_id ? 'Resume' : 'Start' }} {{ selected.title }}
     </h2>
-    <p class="muted my-4">
+    <div class="my-4 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 md:grid-cols-2">
+      <p><span class="font-semibold">Examination:</span> {{ selected.code }} · {{ selected.title }}</p>
+      <p>
+        <span class="font-semibold">Duration:</span> {{ formatDuration(selected.duration_seconds) }}
+        (server-controlled)
+      </p>
+      <p>
+        <span class="font-semibold">Permitted attempts:</span> {{ selected.attempt_limit }} ·
+        {{ selected.attempt_count }} already used
+      </p>
+      <p><span class="font-semibold">Availability window:</span> {{ showTime(selected.starts_at) }} → {{ showTime(selected.ends_at) }}</p>
+      <p class="md:col-span-2">
+        <span class="font-semibold">Total marks:</span> shown with the paper once the attempt starts.
+      </p>
+      <p class="md:col-span-2">
+        <span class="font-semibold">Navigation and submission rules:</span> move between questions
+        freely; answers save only when acknowledged by the server; auto-submit applies the server
+        deadline if you do not submit first; question flags are local to this device.
+      </p>
+    </div>
+    <p class="muted mb-4">
       {{
         selected.active_attempt_id
           ? 'Resuming retains the original order and deadline.'
@@ -166,12 +189,20 @@ onBeforeUnmount(() => {
       Leaving the page or disconnecting does not pause the timer. Only acknowledged saves are
       stored; unsent work stays in this tab’s memory.
     </p>
+    <label class="mb-4 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+      <input id="integrity-ack" v-model="acknowledged" type="checkbox" class="mt-1 !w-5" />
+      <span>
+        I acknowledge the academic integrity notice: this examination is my own unaided work. I will
+        not share its content, collude, or impersonate another candidate, and I accept the
+        university’s misconduct procedure.
+      </span>
+    </label>
     <p v-if="startError" role="alert" class="mb-4 text-sm text-red-700">
       {{ startError }} Refresh the schedule before retrying a changed count or window.
     </p>
     <div class="flex flex-wrap gap-3">
       <button class="secondary" :disabled="busy" @click="selected = null">Cancel start</button
-      ><button class="primary" :disabled="busy" @click="start">
+      ><button class="primary" :disabled="busy || !acknowledged" @click="start">
         {{
           busy
             ? 'Checking server…'

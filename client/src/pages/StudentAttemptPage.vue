@@ -6,6 +6,8 @@ import { securityRedirect } from '../lib/access'
 import { useAuth } from '../stores/auth'
 import type { Envelope } from '../types'
 import { AttemptSession } from '../lib/attemptSession'
+import { totalMarks } from '../lib/examinations'
+import { loadFlags, toggleFlag, isFlagged } from '../lib/attemptFlags'
 import {
   durationText,
   answerText,
@@ -40,7 +42,8 @@ const tick = ref(0),
   confirm = ref(false),
   offline = ref(!navigator.onLine),
   initial = ref(true),
-  exitPending = ref(false)
+  exitPending = ref(false),
+  flags = ref<number[]>(loadFlags(props.attemptId))
 let resolveExit: ((ok: boolean) => void) | null = null
 let clockTimer: ReturnType<typeof setInterval> | undefined,
   saveTimer: ReturnType<typeof setInterval> | undefined,
@@ -59,6 +62,14 @@ const remaining = computed(() => {
     return session.retrySeconds
   }),
   current = computed(() => session.rows[index.value] ?? null)
+const paperTotal = computed(() =>
+  session.rows.length
+    ? totalMarks(session.rows.map((row) => ({ max_mark: row.question.max_mark })))
+    : '',
+)
+function toggleReviewFlag(id: number) {
+  flags.value = toggleFlag(props.attemptId, id)
+}
 function change(value: Answer) {
   if (current.value && editable.value)
     session.change(current.value.question.attempt_question_id, value)
@@ -263,6 +274,8 @@ onBeforeUnmount(() => {
           </div>
           <div class="text-sm">
             <p>{{ session.enteredCount }} / {{ session.data.question_count }} responses entered</p>
+            <p v-if="paperTotal">Total marks: {{ paperTotal }}</p>
+            <p>Flagged for review: {{ flags.length }}</p>
             <p role="status">
               {{
                 session.locked
@@ -345,22 +358,27 @@ onBeforeUnmount(() => {
                 v-for="(row, i) in session.rows"
                 :key="row.question.attempt_question_id"
                 class="h-10 min-w-10 rounded border px-2 text-sm"
-                :class="
+                :class="[
                   index === i
                     ? 'border-brand-700 bg-brand-700 text-white'
                     : entered(row.answer)
                       ? 'border-brand-700 bg-brand-50 text-brand-700'
-                      : 'border-slate-200'
-                "
-                :aria-label="`Question ${i + 1}, ${entered(row.answer) ? 'response entered' : 'unanswered'}${row.dirty ? ', unsaved' : ''}`"
+                      : 'border-slate-200',
+                  isFlagged(flags, row.question.attempt_question_id)
+                    ? 'ring-2 ring-amber-400'
+                    : '',
+                ]"
+                :aria-label="`Question ${i + 1}, ${entered(row.answer) ? 'response entered' : 'unanswered'}${row.dirty ? ', unsaved' : ''}${isFlagged(flags, row.question.attempt_question_id) ? ', flagged for review' : ''}`"
                 :aria-current="index === i ? 'step' : undefined"
                 @click="navigate(i)"
               >
-                {{ i + 1 }}{{ row.dirty ? '*' : '' }}
+                {{ isFlagged(flags, row.question.attempt_question_id) ? '⚑' : '' }}{{ i + 1
+                }}{{ row.dirty ? '*' : '' }}
               </button>
             </div>
             <p class="muted mt-3 text-xs">
-              * Unsaved change. Entered does not mean correct or complete.
+              * Unsaved change. Entered does not mean correct or complete. ⚑ Marked for your own
+              review; flags stay on this device and are never sent to the server.
             </p>
           </nav>
           <section v-if="current" class="panel min-w-0">
@@ -369,6 +387,23 @@ onBeforeUnmount(() => {
               {{ current.question.type.replaceAll('_', ' ') }} ·
               {{ current.question.max_mark }} marks
             </p>
+            <button
+              class="secondary mb-4"
+              type="button"
+              :aria-pressed="isFlagged(flags, current.question.attempt_question_id)"
+              :class="
+                isFlagged(flags, current.question.attempt_question_id)
+                  ? '!border-amber-400 !bg-amber-50 !text-amber-900'
+                  : ''
+              "
+              @click="toggleReviewFlag(current.question.attempt_question_id)"
+            >
+              {{
+                isFlagged(flags, current.question.attempt_question_id)
+                  ? 'Flagged for review — remove flag'
+                  : 'Flag for review'
+              }}
+            </button>
             <h2
               id="student-question-heading"
               tabindex="-1"

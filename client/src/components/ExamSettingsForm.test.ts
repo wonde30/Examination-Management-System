@@ -22,6 +22,7 @@ const revision = {
   rounding_places: 2,
   examination_type_id: 3,
   updated_at: '2026-10-27 10:00:00.123456',
+  allowed_ip_cidrs: ['192.168.10.0/24'],
 } as Revision
 beforeEach(() => vi.clearAllMocks())
 describe('Draft settings boundary', () => {
@@ -39,6 +40,32 @@ describe('Draft settings boundary', () => {
       expect.not.objectContaining({ instructions: expect.anything() }),
     )
     expect(patch.mock.calls[0]![1].expected_updated_at).toBe(revision.updated_at)
+    expect(patch.mock.calls[0]![1].allowed_ip_cidrs).toEqual(['192.168.10.0/24'])
+    expect(w.get<HTMLInputElement>('#exam-cidrs').element.value).toBe('192.168.10.0/24')
+    w.unmount()
+  })
+  it('sends an empty allowlist when the optional lab address input is cleared', async () => {
+    patch.mockResolvedValue({ data: { data: revision } })
+    const w = mount(ExamSettingsForm, {
+      props: { revision },
+      global: { stubs: { ReferencePicker: true } },
+    })
+    await w.get('#exam-cidrs').setValue('')
+    await w.get('form').trigger('submit')
+    await flushPromises()
+    expect(patch.mock.calls[0]![1].allowed_ip_cidrs).toEqual([])
+    w.unmount()
+  })
+  it('normalizes comma separated lab CIDR entries before saving', async () => {
+    patch.mockResolvedValue({ data: { data: revision } })
+    const w = mount(ExamSettingsForm, {
+      props: { revision },
+      global: { stubs: { ReferencePicker: true } },
+    })
+    await w.get('#exam-cidrs').setValue(' 10.0.0.0/24 , 10.1.0.5 , ')
+    await w.get('form').trigger('submit')
+    await flushPromises()
+    expect(patch.mock.calls[0]![1].allowed_ip_cidrs).toEqual(['10.0.0.0/24', '10.1.0.5'])
     w.unmount()
   })
   it('keeps unsaved values after a stale-token conflict', async () => {

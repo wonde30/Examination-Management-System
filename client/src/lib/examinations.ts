@@ -23,6 +23,7 @@ export interface Revision {
   rounding_places: number
   updated_at: string | null
   total_marks: string
+  allowed_ip_cidrs?: string[] | null
   is_latest: boolean
   context: ExamContext
   capabilities: Record<string, boolean>
@@ -77,6 +78,7 @@ export interface SettingsDraft {
   weight_percent: string
   grading_scale_id: number | null
   rounding_places: number
+  allowed_ip_cidrs: string
 }
 // Datetime inputs explicitly use East Africa Time (UTC+03:00), independent of the workstation timezone.
 export function localTime(utc: string): string {
@@ -98,6 +100,11 @@ export function utcTime(local: string): string {
 export function showTime(utc: string): string {
   return localTime(utc).replace('T', ' ') + ' EAT'
 }
+/** Optional grant/assignment expiry shown as a badge; accepts ISO or raw MySQL datetime strings. */
+export function expiryText(value: string | null | undefined): string {
+  const local = localTime(value ?? '')
+  return local ? `expires ${local.replace('T', ' ')} EAT` : ''
+}
 export function draftSettings(v?: Revision): SettingsDraft {
   return {
     title: v?.title ?? '',
@@ -111,6 +118,7 @@ export function draftSettings(v?: Revision): SettingsDraft {
     weight_percent: v?.weight_percent ?? '',
     grading_scale_id: v?.grading_scale_id ?? null,
     rounding_places: v?.rounding_places ?? 2,
+    allowed_ip_cidrs: v?.allowed_ip_cidrs?.length ? v.allowed_ip_cidrs.join(', ') : '',
   }
 }
 export function settingsPayload(d: SettingsDraft, v?: Revision): Record<string, unknown> {
@@ -118,6 +126,10 @@ export function settingsPayload(d: SettingsDraft, v?: Revision): Record<string, 
     ...d,
     starts_at: utcTime(d.starts_at),
     ends_at: utcTime(d.ends_at),
+    allowed_ip_cidrs: d.allowed_ip_cidrs
+      .split(',')
+      .map((entry) => entry.trim())
+      .filter((entry) => entry !== ''),
   }
   if (v) {
     result.expected_updated_at = v.updated_at

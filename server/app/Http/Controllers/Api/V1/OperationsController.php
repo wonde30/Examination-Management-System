@@ -13,6 +13,7 @@ use App\Services\ReportExport;
 use App\Services\StudentExaminationAccess;
 use App\Support\ApiResponse;
 use App\Support\AuthoringInput as Input;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -121,7 +122,7 @@ final class OperationsController extends Controller
         $this->access->require($r->user(), 'access.view', true);
         $u = User::query()->findOrFail($id);
 
-        return ApiResponse::success(app(DirectPermissions::class)->grants($u)->map(fn ($g) => ['id' => $g->id, 'permission_id' => $g->permission_id, 'code' => $g->code, 'scope_mode' => $g->scope_mode, 'unit_ids' => $g->userUnitScopes->pluck('academic_unit_id')->all()]));
+        return ApiResponse::success(app(DirectPermissions::class)->grants($u)->map(fn ($g) => ['id' => $g->id, 'permission_id' => $g->permission_id, 'code' => $g->code, 'scope_mode' => $g->scope_mode, 'unit_ids' => $g->userUnitScopes->pluck('academic_unit_id')->all(), 'expires_at' => $g->expires_at ? CarbonImmutable::parse($g->expires_at, 'UTC')->toISOString() : null]));
     }
 
     public function directSave(Request $r, int $id, int $permission)

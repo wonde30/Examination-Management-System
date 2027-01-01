@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { api, message } from '../lib/http'
 import { useAuth } from '../stores/auth'
+import { utcTime, expiryText } from '../lib/examinations'
 import type { Envelope, Role, Permission, Option, DirectGrant, Scope } from '../types'
 import DataState from '../components/DataState.vue'
 const auth = useAuth(),
@@ -20,6 +21,7 @@ const auth = useAuth(),
   permissionId = ref<number | null>(null),
   mode = ref<Scope>('unit'),
   unitIds = ref<number[]>([]),
+  grantExpires = ref(''),
   grants = ref<DirectGrant[]>([]),
   search = ref('')
 const manager = computed(() => auth.can('access.manage', 'global'))
@@ -90,6 +92,7 @@ async function grant() {
     await api.put(`/users/${userId.value}/direct-permissions/${permissionId.value}`, {
       scope_mode: mode.value,
       unit_ids: mode.value === 'unit' ? unitIds.value : [],
+      ...(grantExpires.value ? { expires_at: utcTime(grantExpires.value) } : {}),
     })
     await directLoad()
     await auth.refresh()
@@ -206,6 +209,19 @@ onMounted(load)
             </option>
           </select>
         </div>
+        <div>
+          <label for="grant-expires">Grant expires at (optional, EAT)</label
+          ><input
+            id="grant-expires"
+            v-model="grantExpires"
+            type="datetime-local"
+            step="1"
+            placeholder="Leave empty for a grant without an expiry"
+          />
+          <p class="muted mt-1 text-xs">
+            An expired grant stops applying immediately; the server filters it on every request.
+          </p>
+        </div>
       </div>
       <p class="muted mt-4 text-xs">
         Self/assigned modes require the matching profile. Administrative capabilities may require
@@ -225,6 +241,9 @@ onMounted(load)
             <p class="muted text-xs">
               {{ g.scope_mode }}
               <span v-if="g.unit_ids.length">· units {{ g.unit_ids.join(', ') }}</span>
+              <span v-if="g.expires_at" class="ml-2 rounded bg-slate-100 px-2 py-1">{{
+                expiryText(g.expires_at)
+              }}</span>
             </p>
           </div>
           <button class="secondary" :disabled="busy" @click="revoke(g)">Remove direct grant</button>

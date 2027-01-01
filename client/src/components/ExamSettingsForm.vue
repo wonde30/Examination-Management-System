@@ -156,6 +156,19 @@ function reference(key: 'examination_type_id' | 'grading_scale_id', value: numbe
             <option value="random">Random</option>
           </select>
         </div>
+        <div class="md:col-span-2">
+          <label for="exam-cidrs">Allowed lab IPs / CIDRs (optional)</label
+          ><input
+            id="exam-cidrs"
+            v-model="d.allowed_ip_cidrs"
+            maxlength="4096"
+            placeholder="10.0.0.0/24, 10.1.0.5"
+          />
+          <p class="muted mt-1 text-xs">
+            Comma-separated IPv4/IPv6 addresses or CIDR blocks restricting where the paper may be
+            taken. Leave empty to allow all networks.
+          </p>
+        </div>
         <div>
           <label for="exam-weight">Weight percent *</label
           ><input

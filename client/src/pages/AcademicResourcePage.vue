@@ -177,6 +177,57 @@ function display(value: unknown) {
       ? '—'
       : String(value)
 }
+interface RosterImportSummary {
+  imported: number[]
+  skipped: number[]
+  errors: { row: number; error: string }[]
+}
+const importing = ref(false),
+  importOffering = ref<number | null>(null),
+  importBusy = ref(false),
+  importError = ref(''),
+  importSummary = ref<RosterImportSummary | null>(null),
+  rosterFile = ref<File | null>(null)
+const canImport = computed(
+  () => resource.key === 'course-enrollments' && auth.can('course_enrollments.manage'),
+)
+function openImport() {
+  importOffering.value = null
+  importSummary.value = null
+  importError.value = ''
+  rosterFile.value = null
+  importing.value = true
+}
+function closeImport() {
+  if (importBusy.value) return
+  importing.value = false
+}
+function pickRoster(event: Event) {
+  const files = (event.target as HTMLInputElement).files
+  rosterFile.value = files && files[0] ? files[0] : null
+}
+async function importRoster() {
+  if (importBusy.value || !importOffering.value || !rosterFile.value) return
+  importBusy.value = true
+  importError.value = ''
+  try {
+    const body = new FormData()
+    body.append('file', rosterFile.value)
+    importSummary.value = (
+      await api.post<Envelope<RosterImportSummary>>(
+        `/course-offerings/${importOffering.value}/enrollments/import`,
+        body,
+      )
+    ).data.data
+    importing.value = false
+    success.value = 'Roster import processed.'
+    await load(1)
+  } catch (e) {
+    importError.value = message(e)
+  } finally {
+    importBusy.value = false
+  }
+}
 </script>
 <template>
   <div class="page-heading">
@@ -197,6 +248,9 @@ function display(value: unknown) {
     <button v-if="canCreate" class="primary" :disabled="busy" @click="open()">
       Create {{ resource.singular }}
     </button>
+    <button v-if="canImport" class="secondary" :disabled="busy || importBusy" @click="openImport">
+      Import CSV roster
+    </button>
   </div>
   <p v-if="success" role="status" class="banner-success mb-5">
     {{ success }}
@@ -210,6 +264,75 @@ function display(value: unknown) {
     @confirm="confirmDiscard"
     @cancel="cancelDiscard"
   />
+  <section
+    v-if="importing"
+    id="roster-import"
+    class="panel scroll-mt-24"
+    aria-labelledby="roster-heading"
+  >
+    <div class="mb-5 flex items-start justify-between gap-3">
+      <div>
+        <p class="eyebrow">Course enrollments</p>
+        <h2 id="roster-heading" tabindex="-1" class="text-xl font-semibold">Import CSV roster</h2>
+      </div>
+      <button class="secondary" :disabled="importBusy" @click="closeImport">Close</button>
+    </div>
+    <p v-if="importError" role="alert" class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+      {{ importError }}
+    </p>
+    <form id="roster-import-form" @submit.prevent="importRoster">
+      <fieldset :disabled="importBusy" class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="roster-offering">Course offering *</label
+          ><ReferencePicker
+            id="roster-offering"
+            source="course-offerings"
+            permission="course_offerings.view"
+            :model-value="importOffering"
+            required
+            @update:model-value="importOffering = $event"
+          />
+        </div>
+        <div>
+          <label for="roster-file">CSV roster file *</label
+          ><input
+            id="roster-file"
+            type="file"
+            accept=".csv"
+            required
+            @change="pickRoster"
+          />
+          <p class="muted mt-1 text-xs">
+            Header must use student_id and/or email, optionally section_code. Duplicate or already
+            enrolled rows are skipped; invalid rows are reported without aborting the import.
+          </p>
+        </div>
+      </fieldset>
+      <button class="primary mt-5" :disabled="importBusy || !importOffering || !rosterFile">
+        {{ importBusy ? 'Importing…' : 'Import roster' }}
+      </button>
+    </form>
+  </section>
+  <section v-if="importSummary" id="roster-summary" class="panel" aria-labelledby="roster-summary-heading">
+    <h2 id="roster-summary-heading" class="text-xl font-semibold">Roster import summary</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <p class="rounded-lg bg-slate-50 p-4 text-sm">
+        <span class="font-semibold">{{ importSummary.imported.length }}</span> imported
+      </p>
+      <p class="rounded-lg bg-slate-50 p-4 text-sm">
+        <span class="font-semibold">{{ importSummary.skipped.length }}</span> skipped
+      </p>
+      <p class="rounded-lg bg-slate-50 p-4 text-sm">
+        <span class="font-semibold">{{ importSummary.errors.length }}</span> row errors
+      </p>
+    </div>
+    <ul v-if="importSummary.errors.length" class="mt-4 divide-y divide-slate-100 text-sm">
+      <li v-for="row in importSummary.errors" :key="row.row" class="py-2">
+        Row {{ row.row }}: {{ row.error }}
+      </li>
+    </ul>
+    <p v-else class="muted mt-4 text-sm">No row-level errors were reported.</p>
+  </section>
   <form class="panel mb-5 flex flex-wrap items-end gap-3" @submit.prevent="load(1)">
     <div v-if="resource.search" class="min-w-40 flex-1">
       <label for="record-search">Search</label

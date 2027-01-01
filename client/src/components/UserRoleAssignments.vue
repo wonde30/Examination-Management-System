@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { api, message } from '../lib/http'
 import { useAuth } from '../stores/auth'
+import { utcTime, expiryText } from '../lib/examinations'
 import type { Envelope, Role, Scope } from '../types'
 import ReferencePicker from './ReferencePicker.vue'
 const props = defineProps<{ userId: number }>()
@@ -11,6 +12,7 @@ interface Assignment {
   role_code: string
   scope_mode: Scope
   unit_ids: number[]
+  expires_at?: string | null
 }
 const auth = useAuth(),
   roles = ref<Role[]>([]),
@@ -19,6 +21,7 @@ const auth = useAuth(),
   scope = ref<Scope>('unit'),
   unit = ref<number | null>(null),
   units = ref<number[]>([]),
+  expires = ref(''),
   busy = ref(false),
   error = ref(''),
   success = ref(''),
@@ -54,6 +57,7 @@ async function save() {
       role_id: role.value,
       scope_mode: scope.value,
       unit_ids: scope.value === 'unit' ? units.value : [],
+      ...(expires.value ? { expires_at: utcTime(expires.value) } : {}),
     })
     await auth.refresh()
     await load()
@@ -103,6 +107,11 @@ onMounted(load)
         <span class="text-sm"
           >{{ a.role_code }} · {{ a.scope_mode }}
           <span v-if="a.unit_ids.length">· Units {{ a.unit_ids.join(', ') }}</span></span
+        >
+        <span
+          v-if="a.expires_at"
+          class="rounded bg-slate-100 px-2 py-1 text-xs text-slate-700"
+          >{{ expiryText(a.expires_at) }}</span
         ><button
           v-if="auth.can('access.manage', 'global')"
           class="secondary"
@@ -172,6 +181,20 @@ onMounted(load)
               </button>
             </li>
           </ul>
+        </div>
+        <div>
+          <label for="account-role-expires">Expires at (optional, EAT)</label
+          ><input
+            id="account-role-expires"
+            v-model="expires"
+            type="datetime-local"
+            step="1"
+            placeholder="Leave empty for a permanent acting assignment"
+          />
+          <p class="muted mt-1 text-xs">
+            Time-bound acting roles stop applying once this moment passes; the server rechecks it on
+            every request.
+          </p>
         </div>
       </fieldset>
       <button class="primary mt-5" :disabled="busy || !role || (scope === 'unit' && !units.length)">

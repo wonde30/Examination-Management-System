@@ -13,6 +13,7 @@ export interface DirectGrant {
   code: string
   scope_mode: Scope
   unit_ids: number[]
+  expires_at?: string | null
 }
 export interface Identity {
   id: number
